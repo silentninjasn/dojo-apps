@@ -177,6 +177,12 @@
   .price-card .status b { color: var(--text); }
   .price-card .fine { margin: 14px 0 0; color: var(--faint); font-size: 12px; }
   .redeem { margin-top: 14px; }
+  .dot-sep { color: var(--faint); margin: 0 2px; }
+  #my-gifts { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
+  #my-gifts h4 { margin: 0 0 8px; font-size: 14px; }
+  #my-gifts .g { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: var(--sub); }
+  #my-gifts .g code { font: 700 14px ui-monospace, Consolas, monospace; color: var(--text); letter-spacing: .04em; }
+  #my-gifts .g .btn { padding: 4px 10px; font-size: 12px; margin-left: auto; }
   .linkish { background: none; border: 0; color: var(--gold); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px; }
   .linkish:hover { text-decoration: underline; }
   #redeem-form { display: flex; gap: 8px; margin-top: 8px; }
@@ -279,11 +285,14 @@
         <p class="status" id="plan-status"></p>
         <div class="redeem">
           <button class="linkish" id="redeem-toggle" type="button">Have a gift code?</button>
+          <span class="dot-sep">·</span>
+          <button class="linkish" id="gift-buy" type="button">Gift it to a friend</button>
           <form id="redeem-form" hidden>
             <input id="redeem-code" placeholder="NINJA-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20" aria-label="Gift code">
             <button class="btn" type="submit">Redeem</button>
           </form>
         </div>
+        <div id="my-gifts" hidden></div>
         <p class="fine">Tax included. Payments are handled securely by Stripe. By subscribing you agree to the <a href="terms.html#terms">Terms</a> and <a href="terms.html#refunds">refund policy</a>.</p>
       </div>
     </div>
@@ -873,6 +882,44 @@ document.getElementById("redeem-form").onsubmit = async e => {
   b.disabled = false; b.textContent = "Redeem";
 };
 
+// Gifts bought by this visitor: $5 per month, one-time. The code shows here and the bot DMs it on Discord.
+document.getElementById("gift-buy").onclick = async e => {
+  if (!account) { toast("Sign in with Discord first, so we can give you the gift code after you pay."); signIn(); return; }
+  const b = e.target; b.disabled = true; b.textContent = "One moment…";
+  try {
+    const { url } = await api("gift-checkout", { license: store.get(LS_LICENSE) });
+    if (!/^https:\/\/checkout\.stripe\.com\//.test(url)) throw new Error("Unexpected payment page.");
+    location.href = url;
+  } catch (err) { toast(err.message); b.disabled = false; b.textContent = "Gift it to a friend"; }
+};
+async function loadMyGifts() {
+  if (!account) return [];
+  try {
+    const { gifts } = await api("my-gifts", { license: store.get(LS_LICENSE) });
+    const box = document.getElementById("my-gifts");
+    box.hidden = !gifts.length;
+    box.innerHTML = gifts.length ? `<h4>Your gift codes</h4>` + gifts.map(g => `
+      <div class="g"><code>${esc(g.code)}</code><span>${esc(Math.round(g.days / 30))} mo · ${g.redeemed_at ? (g.redeemed_name === "(refunded)" ? "refunded" : `used by ${esc(g.redeemed_name || "someone")}`) : "not used yet"}</span>
+      ${g.redeemed_at ? "" : `<button class="btn" type="button" data-copy="${esc(g.code)}">Copy</button>`}</div>`).join("") : "";
+    return gifts;
+  } catch { return []; }
+}
+document.getElementById("my-gifts").onclick = async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }
+  catch { toast("Couldn't copy. Select the code and press Ctrl+C."); }
+};
+// Back from paying for a gift: the code appears once Stripe confirms the payment (usually a few seconds).
+async function waitForGift() {
+  const fresh = gifts => gifts.some(g => Date.now() - new Date(g.created_at) < 15 * 60000);
+  toast("Thanks for your gift! Your code will appear under the price in a moment, and we'll DM it to you on Discord.");
+  for (let i = 0; i < 20; i++) {
+    if (fresh(await loadMyGifts())) { toast("Your gift code is ready. Copy it below the price and send it to your friend."); return; }
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  toast("Your payment went through, but the code is taking a while. It'll show here soon. If not, use #support on Discord.");
+}
+
 async function loadCodes() {
   try {
     const { codes } = await api("codes", { license: store.get(LS_LICENSE), action: "list" });
@@ -937,6 +984,8 @@ if (!store.get(LS_LICENSE)) renderAccount();
     } else if (store.get(LS_LICENSE)) {
       await refreshAccount({ license: store.get(LS_LICENSE) });
     }
+    if (params.has("gift")) { clean(location.hash || "#pricing"); waitForGift(); }
+    else if (account) loadMyGifts();
     if (params.has("subscribed")) {
       clean(location.hash);
       if (params.get("subscribed") === "1") {
