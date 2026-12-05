@@ -176,6 +176,31 @@
   .price-card .status { margin: 14px 0 0; color: var(--sub); font-size: 14px; min-height: 1.5em; }
   .price-card .status b { color: var(--text); }
   .price-card .fine { margin: 14px 0 0; color: var(--faint); font-size: 12px; }
+  .redeem { margin-top: 14px; }
+  .linkish { background: none; border: 0; color: var(--gold); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px; }
+  .linkish:hover { text-decoration: underline; }
+  #redeem-form { display: flex; gap: 8px; margin-top: 8px; }
+  #redeem-form input, .gift-form input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 10px 12px; font: inherit; font-size: 15px; }
+  #redeem-form input { text-transform: uppercase; letter-spacing: .05em; }
+  #redeem-form .btn { padding: 10px 16px; }
+  .owner { background: var(--card); border: 1px dashed #6B5428; border-radius: 22px; padding: 32px; }
+  .owner h2 { margin: 4px 0 6px; }
+  .owner p { color: var(--sub); margin: 0 0 20px; }
+  .gift-form { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+  .gift-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--sub); font-weight: 600; width: 110px; }
+  .gift-form label.grow { flex: 1; min-width: 200px; width: auto; }
+  .presets { display: flex; gap: 8px; width: 100%; }
+  .chip { background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .chip:hover, .chip.on { border-color: var(--gold); color: var(--gold); }
+  #gift-new { margin: 18px 0 0; display: grid; gap: 8px; }
+  .new-code { display: flex; align-items: center; gap: 12px; background: var(--gold-soft); border: 1px solid #6B5428; border-radius: 10px; padding: 10px 14px; }
+  .new-code code { font: 700 17px/1 ui-monospace, Consolas, monospace; letter-spacing: .06em; flex: 1; }
+  .gift-table-wrap { overflow-x: auto; margin-top: 22px; }
+  .gift-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .gift-table th { text-align: left; color: var(--sub); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .gift-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .gift-table td code { font-family: ui-monospace, Consolas, monospace; }
+  .gift-table .unused { color: var(--gold); font-weight: 600; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: #1A1817; border: 1px solid #6B5428; border-radius: 12px; padding: 14px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.5); max-width: min(560px, calc(100% - 32px)); display: none; }
   .toast.show { display: block; }
 
@@ -252,8 +277,39 @@
         <div class="trial">7 days free to start</div>
         <button class="btn gold" id="plan-btn" type="button">Sign in with Discord to start</button>
         <p class="status" id="plan-status"></p>
+        <div class="redeem">
+          <button class="linkish" id="redeem-toggle" type="button">Have a gift code?</button>
+          <form id="redeem-form" hidden>
+            <input id="redeem-code" placeholder="NINJA-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="20" aria-label="Gift code">
+            <button class="btn" type="submit">Redeem</button>
+          </form>
+        </div>
         <p class="fine">Tax included. Payments are handled securely by Stripe. By subscribing you agree to the <a href="terms.html#terms">Terms</a> and <a href="terms.html#refunds">refund policy</a>.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="owner" hidden>
+  <div class="wrap">
+    <div class="owner">
+      <div class="owner-head">
+        <div><div class="eyebrow">Owner only</div><h2>Gift codes</h2>
+          <p>Make codes that give someone free All Access. Each code works once.</p></div>
+      </div>
+      <form id="gift-form" class="gift-form">
+        <div class="presets">
+          <button type="button" class="chip" data-days="7">1 week</button>
+          <button type="button" class="chip" data-days="14">2 weeks</button>
+          <button type="button" class="chip" data-days="30">1 month</button>
+        </div>
+        <label>Days<input id="gift-days" type="number" min="1" max="365" value="7" required></label>
+        <label>How many<input id="gift-count" type="number" min="1" max="20" value="1" required></label>
+        <label class="grow">Note (only you see it)<input id="gift-note" maxlength="100" placeholder="e.g. giveaway winner"></label>
+        <button class="btn gold" type="submit">Generate</button>
+      </form>
+      <div id="gift-new"></div>
+      <div class="gift-table-wrap"><table class="gift-table"><thead><tr><th>Code</th><th>Days</th><th>Note</th><th>Made</th><th>Used by</th></tr></thead><tbody id="gift-list"></tbody></table></div>
     </div>
   </div>
 </section>
@@ -703,6 +759,7 @@ function planLabel(a) {
   if (a.plan === "free") return "All Access";
   if (a.plan === "member") return "All Access";
   if (a.plan === "trial") return `Free trial · ${daysLeft(a.trialEndsAt)} day${daysLeft(a.trialEndsAt) === 1 ? "" : "s"} left`;
+  if (a.plan === "gift") { const d = daysLeft(new Date(a.until).toISOString()); return `Gift · ${d} day${d === 1 ? "" : "s"} left`; }
   return a.plan === "lapsed" ? "Subscription ended" : "Trial ended";
 }
 
@@ -719,6 +776,9 @@ function renderAccount() {
   }
 
   const btn = document.getElementById("plan-btn"), status = document.getElementById("plan-status");
+  const owner = document.getElementById("owner");
+  owner.hidden = !(account && account.isOwner);
+  if (!owner.hidden && !codesLoaded) { codesLoaded = true; loadCodes(); }
   if (!account) {
     btn.textContent = "Sign in with Discord to start"; btn.dataset.act = "signin";
     status.textContent = "";
@@ -734,7 +794,9 @@ function renderAccount() {
     status.textContent = "Every app is unlocked on your account.";
   } else {
     btn.textContent = "Subscribe for $5/month"; btn.dataset.act = "checkout";
-    if (account.plan === "trial") {
+    if (account.plan === "gift") {
+      status.innerHTML = `You have free All Access until <b>${esc(fmtDate(new Date(account.until).toISOString()))}</b> from a gift code. Subscribe any time: billing only starts when it runs out.`;
+    } else if (account.plan === "trial") {
       const left = (new Date(account.trialEndsAt) - Date.now()) / 3600000;
       status.innerHTML = left > 49
         ? `Your free trial ends <b>${esc(fmtDate(account.trialEndsAt))}</b>. Subscribe now and your first payment is on that day.`
@@ -791,6 +853,59 @@ document.addEventListener("click", async e => {
     else toast(err.message);
   }
 });
+
+// ---------- Gift codes: anyone can redeem; only the owner sees the panel that makes them ----------
+let codesLoaded = false;
+document.getElementById("redeem-toggle").onclick = () => {
+  if (!account) { toast("Sign in with Discord first, then redeem your code."); signIn(); return; }
+  const f = document.getElementById("redeem-form"); f.hidden = !f.hidden; if (!f.hidden) document.getElementById("redeem-code").focus();
+};
+document.getElementById("redeem-form").onsubmit = async e => {
+  e.preventDefault();
+  const input = document.getElementById("redeem-code"), b = e.target.querySelector("button");
+  b.disabled = true; b.textContent = "Checking…";
+  try {
+    const r = await api("redeem", { license: store.get(LS_LICENSE), code: input.value });
+    input.value = ""; document.getElementById("redeem-form").hidden = true;
+    await refreshAccount({ license: store.get(LS_LICENSE) });
+    toast(`Code redeemed! You have ${r.days} days of free All Access, until ${fmtDate(r.giftUntil)}. Every app is unlocked.`);
+  } catch (err) { toast(err.message); if (err.status === 401) signOut(); }
+  b.disabled = false; b.textContent = "Redeem";
+};
+
+async function loadCodes() {
+  try {
+    const { codes } = await api("codes", { license: store.get(LS_LICENSE), action: "list" });
+    document.getElementById("gift-list").innerHTML = codes.length ? codes.map(c => `
+      <tr><td><code>${esc(c.code)}</code></td><td>${esc(c.days)}</td><td>${esc(c.note || "")}</td>
+      <td>${esc(fmtDate(c.created_at))}</td>
+      <td>${c.redeemed_at ? `${esc(c.redeemed_name || "Someone")}, ${esc(fmtDate(c.redeemed_at))}` : `<span class="unused">Not used yet</span>`}</td></tr>`).join("")
+      : `<tr><td colspan="5" style="color:var(--sub)">No codes yet.</td></tr>`;
+  } catch (e) { toast(e.message); }
+}
+document.querySelectorAll("#gift-form .chip").forEach(c => c.onclick = () => {
+  document.getElementById("gift-days").value = c.dataset.days;
+  document.querySelectorAll("#gift-form .chip").forEach(x => x.classList.toggle("on", x === c));
+});
+document.getElementById("gift-days").oninput = () => document.querySelectorAll("#gift-form .chip").forEach(x => x.classList.toggle("on", x.dataset.days === document.getElementById("gift-days").value));
+document.getElementById("gift-form").onsubmit = async e => {
+  e.preventDefault();
+  const b = e.target.querySelector('button[type="submit"]'); b.disabled = true; b.textContent = "Making…";
+  try {
+    const r = await api("codes", { license: store.get(LS_LICENSE), action: "create",
+      days: +document.getElementById("gift-days").value, count: +document.getElementById("gift-count").value, note: document.getElementById("gift-note").value });
+    document.getElementById("gift-new").innerHTML = r.codes.map(c => `
+      <div class="new-code"><code>${esc(c)}</code><span style="color:var(--sub);font-size:13px">${esc(r.days)} days</span>
+      <button class="btn" type="button" data-copy="${esc(c)}">Copy</button></div>`).join("");
+    loadCodes();
+  } catch (err) { toast(err.message); }
+  b.disabled = false; b.textContent = "Generate";
+};
+document.getElementById("gift-new").onclick = async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); }
+  catch { toast("Couldn't copy. Select the code and press Ctrl+C."); }
+};
 
 // Start-up: finish a Discord sign-in, or refresh a saved license; show a thank-you after checkout.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
