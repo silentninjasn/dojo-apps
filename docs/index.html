@@ -726,7 +726,9 @@ function renderAccount() {
   }
   if (account.subscribed) {
     btn.textContent = "Manage subscription"; btn.dataset.act = "portal";
-    status.innerHTML = account.periodEnd ? `You're a member. Renews <b>${esc(fmtDate(account.periodEnd))}</b>.` : "You're a member.";
+    status.innerHTML = account.cancelAt
+      ? `Cancelled: your All Access ends <b>${esc(fmtDate(account.cancelAt))}</b> and you won't be charged again. Changed your mind? Press Manage subscription to keep it.`
+      : account.periodEnd ? `You're a member. Renews <b>${esc(fmtDate(account.periodEnd))}</b>.` : "You're a member.";
   } else if (account.plan === "free") {
     btn.textContent = "You have free access"; btn.dataset.act = "";
     status.textContent = "Every app is unlocked on your account.";
