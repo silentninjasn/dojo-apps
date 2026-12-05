@@ -178,6 +178,13 @@
   .price-card .fine { margin: 14px 0 0; color: var(--faint); font-size: 12px; }
   .redeem { margin-top: 14px; }
   .dot-sep { color: var(--faint); margin: 0 2px; }
+  #invite { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
+  #invite h4 { margin: 0 0 4px; font-size: 14px; }
+  #invite p { margin: 0 0 10px; color: var(--sub); font-size: 13px; line-height: 1.5; }
+  .invite-row { display: flex; gap: 8px; }
+  .invite-row input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 9px; padding: 8px 10px; font: 13px ui-monospace, Consolas, monospace; }
+  .invite-row .btn { padding: 8px 14px; font-size: 13px; }
+  .invite-stats { margin-top: 8px; font-size: 12px; color: var(--faint); }
   #my-gifts { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
   #my-gifts h4 { margin: 0 0 8px; font-size: 14px; }
   #my-gifts .g { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; color: var(--sub); }
@@ -293,6 +300,12 @@
           </form>
         </div>
         <div id="my-gifts" hidden></div>
+        <div id="invite" hidden>
+          <h4>Invite friends</h4>
+          <p>Friends who join with your link get <b>14 days free</b> instead of 7. When one subscribes, you get <b>a free week</b>.</p>
+          <div class="invite-row"><input id="invite-link" readonly aria-label="Your invite link"><button class="btn" type="button" id="invite-copy">Copy</button></div>
+          <div class="invite-stats" id="invite-stats"></div>
+        </div>
         <p class="fine">Tax included. Payments are handled securely by Stripe. By subscribing you agree to the <a href="terms.html#terms">Terms</a> and <a href="terms.html#refunds">refund policy</a>.</p>
       </div>
     </div>
@@ -631,6 +644,7 @@ function render(apps) {
             <div class="meta">${esc(a.category)} &middot; Version ${esc(a.version)} &middot; Windows</div>
           </div>
           <div class="actions">
+            <a class="btn" href="apps/${esc(a.slug)}.html">App page</a>
             <a class="btn gold" href="${download(a)}" data-dl="${esc(a.slug)}">${dlIcon} Download</a>
           </div>
         </div>
@@ -785,6 +799,15 @@ function renderAccount() {
   }
 
   const btn = document.getElementById("plan-btn"), status = document.getElementById("plan-status");
+  const invite = document.getElementById("invite");
+  invite.hidden = !(account && account.refCode);
+  if (!invite.hidden) {
+    document.getElementById("invite-link").value = `${SITE}?ref=${account.refCode}`;
+    const r = account.referrals || { joined: 0, subscribed: 0 };
+    document.getElementById("invite-stats").textContent = r.joined
+      ? `${r.joined} friend${r.joined === 1 ? "" : "s"} joined · ${r.subscribed} subscribed (${r.subscribed} free week${r.subscribed === 1 ? "" : "s"} for you)`
+      : "No friends have joined with your link yet.";
+  }
   const owner = document.getElementById("owner");
   owner.hidden = !(account && account.isOwner);
   if (!owner.hidden && !codesLoaded) { codesLoaded = true; loadCodes(); }
@@ -862,6 +885,11 @@ document.addEventListener("click", async e => {
     else toast(err.message);
   }
 });
+
+document.getElementById("invite-copy").onclick = async e => {
+  try { await navigator.clipboard.writeText(document.getElementById("invite-link").value); e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1500); }
+  catch { document.getElementById("invite-link").select(); toast("Press Ctrl+C to copy your link."); }
+};
 
 // ---------- Gift codes: anyone can redeem; only the owner sees the panel that makes them ----------
 let codesLoaded = false;
@@ -960,6 +988,12 @@ if (!store.get(LS_LICENSE)) renderAccount();
 (async () => {
   const params = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.slice(1));
+  // Arrived through a friend's invite link: remember it until they sign in.
+  if (/^[A-Za-z0-9]{6}$/.test(params.get("ref") || "")) {
+    store.set("dojo.ref", params.get("ref").toUpperCase());
+    history.replaceState(null, "", SITE + (location.hash || "#pricing"));
+    if (!store.get(LS_LICENSE)) toast("A friend invited you! Sign in with Discord to get 14 days of every Ninja app free.");
+  }
   const clean = ret => history.replaceState(null, "", SITE + (ret || ""));
   try {
     if (hash.has("access_token") || hash.has("error")) {
@@ -976,7 +1010,8 @@ if (!store.get(LS_LICENSE)) renderAccount();
             store.set(LS_AVATAR, u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : null);
             renderAccount();
           }).catch(() => {});
-        const a = await refreshAccount({ discordToken: token });
+        const a = await refreshAccount({ discordToken: token, ref: store.get("dojo.ref") || "" });
+        store.set("dojo.ref", null);
         toast(a.plan === "trial" ? `Welcome, ${a.name}! Your free trial is on: every app is unlocked until ${fmtDate(a.trialEndsAt)}.` : `Welcome back, ${a.name}!`);
         const target = document.querySelector(ret);
         if (target) { target.scrollIntoView(); setTimeout(() => target.scrollIntoView(), 800); } // again once the app list has loaded
