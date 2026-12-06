@@ -82,7 +82,7 @@
   section { padding: 56px 0; }
   h2.title { font-size: clamp(26px, 3.4vw, 36px); margin: 6px 0 8px; letter-spacing: -.01em; }
   .lead { color: var(--sub); margin: 0 0 32px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     overflow: hidden; text-decoration: none; display: flex; flex-direction: column;
@@ -218,13 +218,17 @@
   .toast.show { display: block; }
 
   @media (max-width: 860px) {
-    .plan { grid-template-columns: 1fr; padding: 28px; }
+    .plan { grid-template-columns: minmax(0, 1fr); padding: 28px; }
+  }
+  @media (max-width: 420px) {
+    .plan { padding: 20px; }
+    .price-card { padding: 22px 16px; }
     .account .who span { display: none; }
-    .app-cols { grid-template-columns: 1fr; }
+    .app-cols { grid-template-columns: minmax(0, 1fr); }
     nav .links { display: none; }
     .app-head .actions { margin-left: 0; width: 100%; }
     .promo { padding: 28px; }
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 </head>
