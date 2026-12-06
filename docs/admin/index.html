@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dojo Admin">
+<meta name="theme-color" content="#0A0908">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>Dojo Admin</title>
+<style>
+  :root {
+    --bg: #0A0908; --card: #151311; --card2: #1B1916; --border: #2A2622; --text: #F4F1EC; --sub: #9A958E; --faint: #6B665F;
+    --gold: #CDA663; --gold-soft: rgba(205,166,99,.12); --green: #46A758; --red: #E5484D; --blue: #7C86FF;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body { padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px); max-width: 560px; margin: 0 auto; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  header img { width: 40px; height: 40px; border-radius: 10px; }
+  header h1 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: .02em; }
+  header h1 span { color: var(--gold); }
+  .status { display: flex; align-items: center; gap: 6px; color: var(--sub); font-size: 12.5px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  .dot.live { background: var(--green); box-shadow: 0 0 0 0 rgba(70,167,88,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(70,167,88,0); } 100% { box-shadow: 0 0 0 0 rgba(70,167,88,0); } }
+  .refresh { margin-left: auto; background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; width: 42px; height: 42px; font-size: 19px; }
+  .refresh.spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--border); border-radius: 18px; padding: 14px 14px 12px; min-width: 0; }
+  .tile .label { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+  .tile .value { font-size: 34px; font-weight: 900; line-height: 1.1; margin-top: 4px; }
+  .tile .sub { font-size: 12px; color: var(--sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile.wide { grid-column: span 2; display: flex; justify-content: space-between; gap: 12px; }
+  .tile.wide div { min-width: 0; }
+  .mini { font-size: 22px; font-weight: 900; }
+  h2 { font-size: 12px; letter-spacing: .1em; color: var(--gold); margin: 24px 4px 8px; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .links a { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 6px; text-align: center; font-size: 12.5px; font-weight: 600; }
+  .links a b { display: block; font-size: 20px; margin-bottom: 3px; }
+  .list { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-top: 1px solid var(--border); }
+  .row:first-child { border-top: 0; }
+  .av { width: 36px; height: 36px; border-radius: 50%; background: var(--card2); flex: none; display: grid; place-items: center; font-size: 17px; overflow: hidden; }
+  .av img { width: 100%; height: 100%; object-fit: cover; }
+  .app-icon { border-radius: 9px; background: none; }
+  .who { min-width: 0; flex: 1; }
+  .who b { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who span { font-size: 13px; }
+  .when { font-size: 12px; color: var(--sub); white-space: nowrap; }
+  .count { font-weight: 900; color: var(--gold); font-size: 18px; }
+  .empty { padding: 16px; color: var(--sub); font-size: 14px; }
+  .k-signup { color: var(--green); } .k-subscribed, .k-paid { color: var(--gold); } .k-cancelled { color: var(--red); } .k-joined { color: var(--blue); } .k-download { color: var(--sub); }
+  .note { background: var(--gold-soft); border: 1px solid #3A2F1E; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 14px; }
+  .error { background: rgba(229,72,77,.1); border-color: rgba(229,72,77,.35); }
+  footer { text-align: center; margin-top: 26px; font-size: 12.5px; color: var(--faint); }
+  footer button { background: none; border: 0; color: var(--sub); text-decoration: underline; font: inherit; }
+  /* Lock screen */
+  #lock { display: none; text-align: center; padding-top: 12vh; }
+  #lock img { width: 84px; height: 84px; border-radius: 20px; }
+  #lock h1 { font-size: 26px; margin: 14px 0 6px; } #lock h1 span { color: var(--gold); }
+  #lock p { color: var(--sub); margin: 0 0 22px; }
+  #lock input { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 16px; }
+  #lock button { width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px; border: 0; background: linear-gradient(180deg, #E3C07E, #B8914F); color: #1A1306; font-weight: 800; font-size: 16px; }
+  #lock .err { color: var(--red); min-height: 1.4em; margin-top: 10px; font-size: 14px; }
+  .locked #app { display: none; } .locked #lock { display: block; }
+</style>
+</head>
+<body class="locked">
+
+<div id="lock">
+  <img src="icon-180.png" alt="">
+  <h1>DOJO <span>ADMIN</span></h1>
+  <p>Owner only. Unlock with your admin key.</p>
+  <form id="lockForm">
+    <input id="keyInput" type="password" autocomplete="off" placeholder="Admin key" aria-label="Admin key">
+    <button type="submit">Unlock</button>
+  </form>
+  <div class="err" id="lockErr"></div>
+</div>
+
+<div id="app">
+  <header>
+    <img src="icon-180.png" alt="">
+    <div>
+      <h1>DOJO <span>ADMIN</span></h1>
+      <div class="status"><i class="dot" id="dot"></i><span id="updated">Loading…</span></div>
+    </div>
+    <button class="refresh" id="refreshBtn" aria-label="Refresh">↻</button>
+  </header>
+
+  <div class="note" id="install" hidden>Tip: tap <b>Share</b> then <b>Add to Home Screen</b> to install Dojo Admin like an app.</div>
+  <div class="note error" id="problem" hidden></div>
+
+  <div class="tiles">
+    <a class="tile" href="https://dashboard.stripe.com/subscriptions" target="_blank" rel="noopener">
+      <div class="label">💰 SUBSCRIBERS</div><div class="value" id="subs">–</div><div class="sub" id="subsSub">&nbsp;</div>
+    </a>
+    <a class="tile" href="https://discord.com/channels/1393728985539678238" target="_blank" rel="noopener">
+      <div class="label">💬 DISCORD</div><div class="value" id="dc">–</div><div class="sub" id="dcSub">&nbsp;</div>
+    </a>
+    <a class="tile" href="https://www.tiktok.com/@ninja_app" target="_blank" rel="noopener">
+      <div class="label">🎵 TIKTOK</div><div class="value" id="tt">–</div><div class="sub" id="ttSub">&nbsp;</div>
+    </a>
+    <div class="tile">
+      <div class="label">⬇️ DOWNLOADS</div><div class="value" id="dl">–</div><div class="sub" id="dlSub">&nbsp;</div>
+    </div>
+    <div class="tile wide">
+      <div><div class="label">FREE TRIALS</div><div class="mini" id="trials">–</div></div>
+      <div><div class="label">SIGN-UPS</div><div class="mini" id="signups">–</div></div>
+      <div><div class="label">THIS WEEK</div><div class="mini" id="signupsWeek">–</div></div>
+    </div>
+  </div>
+
+  <h2>QUICK LINKS</h2>
+  <div class="links">
+    <a href="https://silentninjasn.github.io/dojo-apps/" target="_blank" rel="noopener"><b>🌐</b>Website</a>
+    <a href="https://discord.com/channels/1393728985539678238" target="_blank" rel="noopener"><b>💬</b>Discord</a>
+    <a href="https://www.tiktok.com/@ninja_app" target="_blank" rel="noopener"><b>🎵</b>TikTok</a>
+    <a href="https://dashboard.stripe.com/" target="_blank" rel="noopener"><b>💳</b>Stripe</a>
+    <a href="https://silentninjasn.github.io/dojo-apps/uploader.html" target="_blank" rel="noopener"><b>🎬</b>Uploader</a>
+    <a href="https://bsky.app/" target="_blank" rel="noopener"><b>🦋</b>Bluesky</a>
+  </div>
+
+  <h2>LATEST ACTIVITY</h2>
+  <div class="list" id="activity"><div class="empty">Loading…</div></div>
+
+  <h2>TOP APPS</h2>
+  <div class="list" id="apps"><div class="empty">Loading…</div></div>
+
+  <footer>Only on your devices · <button id="lockBtn">Lock</button></footer>
+</div>
+
+<script>
+const API = "https://yzarcmrxrwjptzyzmnsg.supabase.co/functions/v1/admin-stats";
+const KEY = "dojo-admin-key";
+const $ = (id) => document.getElementById(id);
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+// A key can arrive in the link (#k=…) from the QR code on the PC; it's kept on this device only.
+const fromLink = new URLSearchParams(location.hash.slice(1)).get("k");
+if (fromLink) localStorage.setItem(KEY, fromLink);
+if (fromLink && standalone) history.replaceState(null, "", location.pathname);
+
+const fmt = (n) => (n == null ? "–" : Number(n).toLocaleString());
+const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? "" : "s"}`;
+function ago(iso) {
+  const s = (Date.now() - Date.parse(iso)) / 1000;
+  if (s < 60) return "just now"; if (s < 3600) return `${Math.floor(s / 60)} min`; if (s < 86400) return `${Math.floor(s / 3600)} h`;
+  if (s < 7 * 86400) return `${Math.floor(s / 86400)} d`;
+  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+const glyph = { signup: "✨", subscribed: "💰", paid: "💵", cancelled: "✖️", joined: "👋", download: "⬇️" };
+function avatar(url, kind, cls = "") {
+  const box = document.createElement("div"); box.className = "av " + cls;
+  if (url && url.startsWith("https://")) { const img = document.createElement("img"); img.src = url; img.alt = ""; img.onerror = () => { img.remove(); box.textContent = glyph[kind] || "•"; }; box.append(img); }
+  else box.textContent = glyph[kind] || "•";
+  return box;
+}
+function row(av, title, detail, detailClass, right, rightClass) {
+  const r = document.createElement("div"); r.className = "row";
+  const who = document.createElement("div"); who.className = "who";
+  const b = document.createElement("b"); b.textContent = title;
+  const s = document.createElement("span"); s.className = detailClass; s.textContent = detail;
+  who.append(b, s);
+  const w = document.createElement("div"); w.className = rightClass; w.textContent = right;
+  r.append(av, who, w); return r;
+}
+function empty(el, text) { el.replaceChildren(Object.assign(document.createElement("div"), { className: "empty", textContent: text })); }
+
+let busy = false;
+async function load() {
+  const key = localStorage.getItem(KEY);
+  if (!key) { document.body.classList.add("locked"); return; }
+  if (busy) return; busy = true; $("refreshBtn").classList.add("spin");
+  try {
+    const r = await fetch(API, { headers: { "x-admin-key": key }, cache: "no-store" });
+    if (r.status === 401) { localStorage.removeItem(KEY); document.body.classList.add("locked"); $("lockErr").textContent = "That key wasn't accepted."; return; }
+    if (!r.ok) throw new Error(`Server error (${r.status})`);
+    const d = await r.json();
+    document.body.classList.remove("locked");
+    render(d);
+    $("problem").hidden = true; $("dot").classList.add("live");
+    $("updated").textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  } catch (e) {
+    $("dot").classList.remove("live"); $("problem").hidden = false; $("problem").textContent = "Couldn't refresh: " + e.message;
+  } finally { busy = false; $("refreshBtn").classList.remove("spin"); }
+}
+
+function render(d) {
+  const s = d.subscribers || {}, dc = d.discord || {}, tt = d.tiktok, dl = d.downloads;
+  $("subs").textContent = fmt(s.subscribed);
+  $("subsSub").textContent = `$${fmt(s.mrr)}/mo · ${fmt(s.paying)} paying` + (s.cancelling ? ` · ${s.cancelling} cancelling` : "");
+  $("dc").textContent = fmt(dc.members);
+  $("dcSub").textContent = `${fmt(dc.online)} online` + (dc.joinsWeek != null ? ` · +${dc.joinsWeek} this week` : "");
+  $("tt").textContent = tt ? fmt(tt.followers) : "–";
+  $("ttSub").textContent = tt ? `${plural(tt.likes, "like")} · ${plural(tt.videos, "video")}` : "Couldn't reach TikTok";
+  $("dl").textContent = dl ? fmt(dl.total) : "–";
+  $("dlSub").textContent = dl ? `${fmt(dl.week)} this week · ${plural(dl.people, "person")}` : " ";
+  $("trials").textContent = fmt(s.trials); $("signups").textContent = fmt(s.signups); $("signupsWeek").textContent = fmt(s.signupsWeek);
+
+  const act = $("activity"); act.replaceChildren();
+  for (const a of (d.activity || []).slice(0, 25)) act.append(row(avatar(a.avatar, a.kind), a.name, a.detail, "k-" + a.kind, ago(a.at), "when"));
+  if (!act.children.length) empty(act, "Nothing yet. Sign-ups, subscribers, Discord joins and downloads show up here.");
+
+  const apps = $("apps"); apps.replaceChildren();
+  for (const a of (dl?.apps || []).slice(0, 10)) apps.append(row(avatar(a.icon, "download", "app-icon"), a.name, "downloads", "k-download", fmt(a.total), "count"));
+  if (!apps.children.length) empty(apps, "No downloads yet.");
+}
+
+$("lockForm").addEventListener("submit", (e) => {
+  e.preventDefault(); const k = $("keyInput").value.trim(); if (!k) return;
+  localStorage.setItem(KEY, k); $("keyInput").value = ""; $("lockErr").textContent = ""; load();
+});
+$("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); document.body.classList.add("locked"); });
+$("refreshBtn").addEventListener("click", load);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden) load(); }, 60_000);
+if (!standalone && /iPhone|iPad/.test(navigator.userAgent)) $("install").hidden = false;
+load();
+</script>
+</body>
+</html>
