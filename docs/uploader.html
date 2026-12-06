@@ -84,7 +84,7 @@ function render() {
       <div class="short" data-i="${i}">
         <video src="${esc(S.site)}shorts/${esc(m.file)}" muted controls preload="metadata"></video>
         <div>
-          <h3><input type="checkbox" class="pick"> ${esc(m.slug.replace(/-/g, " ").replace(/\b\w/g, x => x.toUpperCase()))}</h3>
+          <h3><input type="checkbox" class="pick"> ${esc(m.title || m.slug.replace(/-/g, " ").replace(/\b\w/g, x => x.toUpperCase()))}${/-week(\d+)\.mp4$/.test(m.file) ? ` <span style="color:#8D8983;font-weight:500">&middot; week ${m.file.match(/-week(\d+)\.mp4$/)[1]}</span>` : ""}</h3>
           <textarea class="cap" maxlength="2200">${esc(m.caption)}</textarea>
           <select class="priv"><option value="" selected disabled>Who can see this video?</option>${opts.map(o => `<option value="${o}">${PRIVACY[o] || o}</option>`).join("")}</select>
           <div class="toggles">
