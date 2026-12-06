@@ -152,6 +152,8 @@ async function load() {
   try { S = await api("info"); render(); }
   catch (e) { document.getElementById("app").innerHTML = `<div class="panel center">${esc(e.message)}</div>`; }
 }
+const note = new URLSearchParams(location.search).get("note");
+if (note) { history.replaceState(null, "", location.pathname); msg(note.replace(/\.\s*The Ninja Apps account is connected\. Go back to the Uploader to approve your Shorts\./, ": the Ninja Apps account is connected. Tick a Short below to approve it.")); }
 load();
 </script>
 </body>
