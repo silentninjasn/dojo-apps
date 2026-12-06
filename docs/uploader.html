@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ninja Apps Uploader</title>
+<link rel="icon" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png">
+<style>
+  :root { --bg:#0A0908; --card:#131211; --card2:#1A1817; --border:#262422; --text:#EEEBE6; --sub:#8D8983; --faint:#5E5A55; --gold:#CDA663; --red:#E5534B; --green:#5BB974; --tt:#FE2C55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 60px; }
+  header { display: flex; align-items: center; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--border); margin-bottom: 22px; }
+  header img { width: 38px; height: 38px; border-radius: 9px; }
+  header h1 { font-size: 22px; margin: 0; } header h1 span { color: var(--gold); }
+  header .sub { margin-left: auto; color: var(--sub); font-size: 13px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--border); background: var(--card2); color: var(--text); border-radius: 9px; padding: 10px 16px; font: 600 14px inherit; cursor: pointer; }
+  .btn.tt { background: var(--tt); border-color: var(--tt); color: #fff; }
+  .btn.gold { background: linear-gradient(180deg,#E9C987,#B88A3E); color: #1A1306; border-color: #6B5428; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .creator img { width: 48px; height: 48px; border-radius: 50%; }
+  .muted { color: var(--sub); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .short { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 120px 1fr; gap: 14px; }
+  .short.sel { border-color: var(--gold); }
+  .short video { width: 120px; aspect-ratio: 9/16; border-radius: 10px; background: #000; }
+  .short h3 { margin: 0 0 6px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  textarea, select, input[type=datetime-local], input[type=date], input[type=time] { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font: 13px inherit; }
+  textarea { height: 72px; resize: vertical; }
+  label.t { display: flex; gap: 7px; align-items: center; font-size: 13px; margin: 4px 12px 0 0; }
+  .toggles { display: flex; flex-wrap: wrap; margin-top: 6px; }
+  .disclose { margin-top: 8px; padding: 8px; border-radius: 8px; background: var(--card2); font-size: 12.5px; }
+  .note { font-size: 12px; color: var(--sub); margin-top: 6px; }
+  .note a { color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; } th { color: var(--sub); font-weight: 600; }
+  .st-scheduled { color: var(--gold); } .st-posted { color: var(--green); } .st-failed { color: var(--red); } .st-cancelled { color: var(--faint); }
+  .bar { position: sticky; bottom: 0; background: rgba(10,9,8,.95); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 14px 0; margin-top: 18px; }
+  .msg { padding: 10px 14px; border-radius: 10px; background: rgba(205,166,99,.14); border: 1px solid #6B5428; margin-bottom: 16px; display: none; } .msg.show { display: block; }
+  .center { text-align: center; padding: 60px 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png" alt=""><h1>NINJA <span>APPS</span> Uploader</h1><div class="sub">Owner only · posts to the Ninja Apps TikTok account</div></header>
+  <div id="msg" class="msg"></div>
+  <div id="app"><div class="center muted">Loading…</div></div>
+</div>
+<script>
+const API = "https://yzarcmrxrwjptzyzmnsg.supabase.co/functions/v1/tiktok-auth";
+const license = (() => { try { return localStorage.getItem("dojo.license"); } catch { return null; } })();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const msg = t => { const m = document.getElementById("msg"); m.textContent = t; m.classList.toggle("show", !!t); if (t) scrollTo({ top: 0, behavior: "smooth" }); };
+const PRIVACY = { PUBLIC_TO_EVERYONE: "Everyone", MUTUAL_FOLLOW_FRIENDS: "Friends", FOLLOWER_OF_CREATOR: "Followers", SELF_ONLY: "Only me" };
+let S = null;
+
+async function api(route, body = {}) {
+  const r = await fetch(`${API}/${route}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ license, ...body }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Something went wrong");
+  return j;
+}
+
+function localInput(d) { const p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; }
+
+function render() {
+  const app = document.getElementById("app");
+  if (!license) { app.innerHTML = `<div class="panel center">Sign in with Discord on the <a style="color:var(--gold)" href="./">Ninja Apps website</a> first (as the owner), then come back here.</div>`; return; }
+  const c = S.creator && !S.creator.error ? S.creator : null;
+  const opts = c ? (c.privacy_level_options || []) : [];
+  const queued = new Set(S.queue.filter(q => q.status === "scheduled" || q.status === "posted" || q.status === "posting").map(q => q.file));
+  app.innerHTML = `
+    <div class="panel"><div class="row">
+      ${S.connected && c ? `<div class="row creator"><img src="${esc(c.creator_avatar_url)}" alt=""><div><b>${esc(c.creator_nickname)}</b> <span class="muted">@${esc(c.creator_username)}</span><div class="muted">Posting as this TikTok account · videos up to ${esc(c.max_video_post_duration_sec)} s</div></div></div>`
+        : S.connected ? `<div class="muted">Connected, but TikTok said: ${esc(S.creator?.error || "no creator info")}</div>` : `<div class="muted">TikTok isn't connected yet.</div>`}
+      <button class="btn tt" id="connect" style="margin-left:auto">${S.connected ? "Reconnect TikTok" : "Connect TikTok"}</button>
+    </div></div>
+    ${c ? `
+    <h2 style="font-size:18px;margin:22px 0 10px">Shorts ready to post</h2>
+    <p class="muted" style="margin-top:0">Tick the ones to approve, check each caption and settings, then schedule them below. Nothing posts until you approve it.</p>
+    <div class="grid">${S.manifest.map((m, i) => queued.has(m.file) ? "" : `
+      <div class="short" data-i="${i}">
+        <video src="${esc(S.site)}shorts/${esc(m.file)}" muted controls preload="metadata"></video>
+        <div>
+          <h3><input type="checkbox" class="pick"> ${esc(m.slug.replace(/-/g, " ").replace(/\b\w/g, x => x.toUpperCase()))}</h3>
+          <textarea class="cap" maxlength="2200">${esc(m.caption)}</textarea>
+          <select class="priv"><option value="" selected disabled>Who can see this video?</option>${opts.map(o => `<option value="${o}">${PRIVACY[o] || o}</option>`).join("")}</select>
+          <div class="toggles">
+            <label class="t"><input type="checkbox" class="cm" ${c.comment_disabled ? "disabled" : ""}> Allow comments</label>
+            <label class="t"><input type="checkbox" class="du" ${c.duet_disabled ? "disabled" : ""}> Allow Duet</label>
+            <label class="t"><input type="checkbox" class="sti" ${c.stitch_disabled ? "disabled" : ""}> Allow Stitch</label>
+          </div>
+          <div class="disclose"><label class="t" style="margin:0"><input type="checkbox" class="dis"> Disclose video content</label>
+            <div class="disopts" hidden style="margin-top:4px">
+              <label class="t"><input type="checkbox" class="yb" checked> Your brand (promoting Ninja Apps)</label>
+              <div class="muted">Your video will be labeled "Promotional content".</div>
+            </div>
+          </div>
+        </div>
+      </div>`).join("")}</div>
+    <div class="bar"><div class="row">
+      <span class="muted">Post one per day starting</span>
+      <input type="datetime-local" id="start" style="width:auto" value="${localInput(new Date(Date.now() + 10 * 60000))}">
+      <button class="btn gold" id="schedule">Approve &amp; schedule selected</button>
+      <span class="muted" id="count">0 selected</span>
+    </div>
+    <div class="note">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>. After a video is posted, it can take a few minutes for TikTok to process it and show it on the profile.</div></div>` : ""}
+    <h2 style="font-size:18px;margin:26px 0 10px">Schedule</h2>
+    <div class="panel" style="overflow-x:auto">${S.queue.length ? `<table><thead><tr><th>When</th><th>Video</th><th>Who can see</th><th>Status</th><th></th></tr></thead><tbody>${S.queue.map(q => `
+      <tr><td>${esc(new Date(q.scheduled_at).toLocaleString())}</td><td>${esc(q.slug)}</td><td>${esc(PRIVACY[q.privacy] || q.privacy)}</td>
+      <td class="st-${esc(q.status)}">${esc(q.status)}${q.error ? `: ${esc(q.error)}` : ""}</td>
+      <td>${q.status === "scheduled" ? `<button class="btn" data-cancel="${q.id}">Cancel</button>` : ""}</td></tr>`).join("")}</tbody></table>` : `<div class="muted">Nothing scheduled yet.</div>`}</div>`;
+  wire();
+}
+
+function wire() {
+  const app = document.getElementById("app");
+  const btn = document.getElementById("connect");
+  if (btn) btn.onclick = async () => { try { location.href = (await api("connect")).url; } catch (e) { msg(e.message); } };
+  const update = () => { const n = app.querySelectorAll(".pick:checked").length; const c = document.getElementById("count"); if (c) c.textContent = `${n} selected`;
+    app.querySelectorAll(".short").forEach(s => s.classList.toggle("sel", s.querySelector(".pick").checked)); };
+  app.querySelectorAll(".pick").forEach(p => p.onchange = update);
+  app.querySelectorAll(".dis").forEach(d => d.onchange = () => { d.closest(".disclose").querySelector(".disopts").hidden = !d.checked; });
+  app.querySelectorAll("[data-cancel]").forEach(b => b.onclick = async () => { try { await api("cancel", { id: +b.dataset.cancel }); await load(); } catch (e) { msg(e.message); } });
+  const sch = document.getElementById("schedule");
+  if (sch) sch.onclick = async () => {
+    const picked = [...app.querySelectorAll(".short")].filter(s => s.querySelector(".pick").checked);
+    if (!picked.length) return msg("Tick at least one Short to approve.");
+    const start = new Date(document.getElementById("start").value);
+    if (!(start > new Date())) return msg("Pick a start time in the future.");
+    const items = [];
+    for (const [k, s] of picked.entries()) {
+      const m = S.manifest[+s.dataset.i], priv = s.querySelector(".priv").value;
+      if (!priv) return msg(`Choose who can see "${m.slug}" before scheduling it.`);
+      const dis = s.querySelector(".dis").checked;
+      if (dis && !s.querySelector(".yb").checked) return msg(`"${m.slug}": tick "Your brand" or turn off "Disclose video content".`);
+      items.push({ file: m.file, slug: m.slug, caption: s.querySelector(".cap").value, privacy: priv,
+        allow_comment: s.querySelector(".cm").checked, allow_duet: s.querySelector(".du").checked, allow_stitch: s.querySelector(".sti").checked,
+        brand_organic: dis && s.querySelector(".yb").checked, branded_content: false,
+        scheduled_at: new Date(start.getTime() + k * 86400000).toISOString() });
+    }
+    sch.disabled = true;
+    try { const r = await api("schedule", { items }); msg(`Scheduled ${r.count} Short${r.count === 1 ? "" : "s"}, one per day. Each posts automatically at its time.`); await load(); }
+    catch (e) { msg(e.message); sch.disabled = false; }
+  };
+}
+
+async function load() {
+  if (!license) { render(); return; }
+  try { S = await api("info"); render(); }
+  catch (e) { document.getElementById("app").innerHTML = `<div class="panel center">${esc(e.message)}</div>`; }
+}
+load();
+</script>
+</body>
+</html>
