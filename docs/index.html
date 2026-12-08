@@ -234,6 +234,29 @@
     .promo { padding: 28px; }
     .grid { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* Update announcement bar + details window */
+  .update-bar { background: linear-gradient(90deg, rgba(205,166,99,.16), rgba(205,166,99,.05)); border-bottom: 1px solid rgba(205,166,99,.28); }
+  .update-bar .wrap { display: flex; align-items: center; gap: 14px; min-height: 52px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+  .update-bar .pill { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #1A1306; background: var(--gold-grad); padding: 3px 9px; border-radius: 999px; }
+  .update-bar .msg { flex: 1; min-width: 220px; font-size: 14.5px; color: var(--text); }
+  .update-bar .msg span { color: var(--sub); }
+  .update-bar .see { background: none; border: 1px solid rgba(205,166,99,.45); color: var(--gold); font: 600 13.5px Inter, "Segoe UI", system-ui, sans-serif; padding: 6px 14px; border-radius: 9px; cursor: pointer; }
+  .update-bar .see:hover { background: var(--gold-soft); }
+  .update-bar .x { background: none; border: 0; color: var(--faint); font-size: 20px; line-height: 1; cursor: pointer; padding: 4px 6px; }
+  .update-bar .x:hover { color: var(--text); }
+  dialog.update { width: min(620px, calc(100vw - 32px)); max-height: calc(100vh - 64px); background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  dialog.update::backdrop { background: rgba(5,4,4,.72); backdrop-filter: blur(3px); }
+  dialog.update .in { padding: 28px 30px 24px; }
+  dialog.update h2 { margin: 6px 0 4px; font-size: 24px; }
+  dialog.update .date { color: var(--sub); font-size: 13.5px; margin: 0 0 18px; }
+  dialog.update ul { list-style: none; padding: 0; margin: 0 0 20px; }
+  dialog.update li { position: relative; padding: 0 0 14px 22px; font-size: 14.5px; line-height: 1.55; color: var(--sub); }
+  dialog.update li b { color: var(--text); display: block; font-weight: 650; }
+  dialog.update li::before { content: ""; position: absolute; left: 3px; top: 8px; width: 7px; height: 7px; border-radius: 2px; background: var(--gold); transform: rotate(45deg); }
+  dialog.update .foot { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--border); padding: 16px 30px; background: var(--card-2); }
+  dialog.update .fine { font-size: 13px; color: var(--sub); margin: 0; }
+  dialog.update .foot button.btn { color: var(--text); font-family: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -253,6 +276,51 @@
     <div class="account" id="account"></div>
   </div>
 </nav>
+
+<div class="update-bar" id="update-bar" hidden>
+  <div class="wrap">
+    <span class="pill">New update</span>
+    <div class="msg"><b>Ninja Boost 1.0.1</b> <span>· Set up your gaming layout once, and End boost puts your PC back exactly how it was.</span></div>
+    <button class="see" type="button" id="update-see">See details</button>
+    <button class="x" type="button" id="update-close" aria-label="Hide this update">×</button>
+  </div>
+</div>
+
+<dialog class="update" id="update-details" aria-labelledby="update-title">
+  <div class="in">
+    <div class="eyebrow">What's new</div>
+    <h2 id="update-title">Ninja Boost 1.0.1</h2>
+    <p class="date">December 2026 · Free for All Access members. Update from Dojo Apps, or download it from the Ninja Boost section.</p>
+    <ul>
+      <li><b>Set up from your screen</b>Arrange your windows the way you like them, click Set up from my screen, and choose Open &amp; place here, Keep open or Close for each app. Ninja Boost can be placed too.</li>
+      <li><b>End boost restores everything</b>Closes the game, closes anything the boost opened, reopens closed apps exactly where they were, and moves every window back.</li>
+      <li><b>Knows what your game needs</b>Keeps your launcher (Steam, Battle.net, Epic, EA, Ubisoft or Riot) open, and starts it first if it isn't running.</li>
+      <li><b>Steam games launch through Steam</b>Exactly like pressing Play, so games such as Call of Duty start properly.</li>
+      <li><b>A cleaner screen while you play</b>Every other window is minimised during the boost and brought back afterwards.</li>
+      <li><b>Close any app you choose</b>Including apps Ninja Boost normally leaves open, like other Ninja Apps or Discord. Your choice, saved per game.</li>
+      <li><b>Works with shortcuts</b>Programs added from a desktop or Start menu shortcut can now be placed too.</li>
+    </ul>
+    <p class="fine">All Ninja Apps are brand new. If anything doesn't work the way it should, please let us know on Discord so we can fix it.</p>
+  </div>
+  <div class="foot">
+    <a class="btn" href="https://discord.gg/QCebwgDCdS" target="_blank" rel="noopener">Report an issue</a>
+    <a class="btn gold" href="#ninja-boost" id="update-view">View Ninja Boost</a>
+    <button class="btn" type="button" id="update-done">Close</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const KEY = "dojo.update.hidden", ID = "ninja-boost-1.0.1";
+  const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
+  let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
+  if (hidden !== ID) bar.hidden = false;
+  document.getElementById("update-see").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+  document.getElementById("update-close").onclick = () => { bar.hidden = true; try { localStorage.setItem(KEY, ID); } catch {} };
+  document.getElementById("update-done").onclick = () => dlg.close();
+  document.getElementById("update-view").onclick = () => dlg.close();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 
 <header class="hero" id="top">
   <div class="wrap">
