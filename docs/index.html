@@ -280,7 +280,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New update</span>
-    <div class="msg"><b>Ninja Boost 1.0.1</b> <span>· Set up your gaming layout once, and End boost puts your PC back exactly how it was.</span></div>
+    <div class="msg"><b>Ninja Widget 1.1 &amp; Ninja Recording 1.0.1</b> <span>· 11 new widgets, layouts, and widgets that hide during full-screen games and films. Plus safer recordings.</span></div>
     <button class="see" type="button" id="update-see">See details</button>
     <button class="x" type="button" id="update-close" aria-label="Hide this update">×</button>
   </div>
@@ -289,28 +289,28 @@
 <dialog class="update" id="update-details" aria-labelledby="update-title">
   <div class="in">
     <div class="eyebrow">What's new</div>
-    <h2 id="update-title">Ninja Boost 1.0.1</h2>
-    <p class="date">December 2026 · Free for All Access members. Update from Dojo Apps, or download it from the Ninja Boost section.</p>
+    <h2 id="update-title">Ninja Widget 1.1 &amp; Ninja Recording 1.0.1</h2>
+    <p class="date">December 2026 · Free for All Access members. Update from Dojo Apps, or download them from the Ninja Widget and Ninja Recording sections.</p>
     <ul>
-      <li><b>Set up from your screen</b>Arrange your windows the way you like them, click Set up from my screen, and choose Open &amp; place here, Keep open or Close for each app. Ninja Boost can be placed too.</li>
-      <li><b>End boost restores everything</b>Closes the game, closes anything the boost opened, reopens closed apps exactly where they were, and moves every window back.</li>
-      <li><b>Knows what your game needs</b>Keeps your launcher (Steam, Battle.net, Epic, EA, Ubisoft or Riot) open, and starts it first if it isn't running.</li>
-      <li><b>Steam games launch through Steam</b>Exactly like pressing Play, so games such as Call of Duty start properly.</li>
-      <li><b>A cleaner screen while you play</b>Every other window is minimised during the boost and brought back afterwards.</li>
-      <li><b>Close any app you choose</b>Including apps Ninja Boost normally leaves open, like other Ninja Apps or Discord. Your choice, saved per game.</li>
-      <li><b>Works with shortcuts</b>Programs added from a desktop or Start menu shortcut can now be placed too.</li>
+      <li><b>11 new widgets</b>Ninja Apps (Boost on/off, record, All Access), Steam games, Discord, live streams, audio mixer, batteries, search, crypto &amp; stocks, quick links, quote of the day and a focus timer.</li>
+      <li><b>Out of the way while you play</b>Widgets hide on any screen where a game, film or video is full screen, and come back when it closes.</li>
+      <li><b>Layouts</b>Keep different sets of widgets (Main, Gaming, Stream…) and switch in one click, or automatically while Ninja Boost is boosting. Share a layout with friends as a code.</li>
+      <li><b>Batteries for your gear</b>Wireless mice, keyboards, headsets and controllers: Logitech, PlayStation, Xbox, Razer, SteelSeries, Corsair, Switch and Bluetooth devices.</li>
+      <li><b>Easier to arrange</b>Widgets snap into line with guide lines, stay on their own screen when a monitor is unplugged, and can stay faint until you point at them.</li>
+      <li><b>Alerts, hotkey and sounds</b>Notifications when your PC runs hot, a FiveM slot opens or a battery runs low. Ctrl+Alt+W hides every widget. Louder timer sounds you can choose.</li>
+      <li><b>Ninja Recording 1.0.1</b>Long recordings are no longer cut off while they finish saving, and the record key always records, even if the window you picked has closed.</li>
     </ul>
     <p class="fine">All Ninja Apps are brand new. If anything doesn't work the way it should, please let us know on Discord so we can fix it.</p>
   </div>
   <div class="foot">
     <a class="btn" href="https://discord.gg/QCebwgDCdS" target="_blank" rel="noopener">Report an issue</a>
-    <a class="btn gold" href="#ninja-boost" id="update-view">View Ninja Boost</a>
+    <a class="btn gold" href="#ninja-widget" id="update-view">View Ninja Widget</a>
     <button class="btn" type="button" id="update-done">Close</button>
   </div>
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "ninja-boost-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "ninja-widget-1.1.0+ninja-recording-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -507,9 +507,9 @@ Keep jobs and locations with screenshots, postals, what you need and every step.
 Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come over automatically. Runs as administrator (needed for the FPS counter).`
   },
   {
-    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.0.0",
+    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.0.1",
     summary: "Record, replay and share your best gaming moments",
-    setup: "NinjaRecording-Setup-1.0.0.exe",
+    setup: "NinjaRecording-Setup-1.0.1.exe",
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-recording/20261006012709-${n}.png`),
     body: `Never miss a moment. Ninja Recording records your games with sound, keeps instant replay running in the background so you can save the last few minutes with a hotkey, and keeps every clip in one tidy library.
 
@@ -601,13 +601,19 @@ It opens like an app from your phone's home screen (nothing to install from an a
 Every game gets its own reticle. Start from a preset or build one: cross, dot, circle, T or X, any colour, length, thickness, gap and opacity, a black outline and a centre dot. Nudge it for games whose aim point isn't dead centre, and test it on screen without a game. Works with games in borderless or windowed mode.`
   },
   {
-    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.0.0",
-    summary: "Desktop widgets you style your way: clock, weather, PC stats, FiveM servers and more",
-    setup: "NinjaWidget-Setup-1.0.0.exe",
+    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.0",
+    summary: "Desktop widgets you style your way: clock, weather, PC stats, Discord, Steam games, batteries and more",
+    setup: "NinjaWidget-Setup-1.1.0.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-widget/20261007012934-${n}.png`),
-    body: `Put the things you check all day right on your desktop: a clock with other time zones, a calendar, PC stats, network speed with a live graph, the weather, what's playing in Spotify or YouTube, sticky notes, an app launcher, and your FiveM servers with live player counts and one-click Join.
+    body: `Put the things you check all day right on your desktop: 27 widgets you can style your way, on any screen.
 
-Make every widget yours: pick a theme or choose your own colours, see-through level, font, corners and outline. Press Edit layout to drag widgets anywhere and resize them. They sit on your desktop behind your windows, and Show desktop leaves them right where they are.`
+- New: Ninja Apps (Boost on/off, record, All Access), Steam games, Discord, live streams, audio mixer, batteries, search, crypto & stocks, quick links, quote of the day and a focus timer
+- Widgets hide on any screen while a game, film or video is full screen there
+- Layouts you switch in one click, or automatically while Ninja Boost is boosting
+- Snap widgets into line, share a layout as a code, alerts, a hide-all hotkey and 16 themes
+- Also: clock, calendar, PC stats, network, weather, now playing, notes, to-do, timer, countdown, drives, volume, photos, app launcher and FiveM servers
+
+Make every widget yours: pick a theme or choose your own colours, see-through level, font, corners and outline. Press Edit layout to drag widgets anywhere and resize them.`
   },
   {
     slug: "silent-vault", name: "Silent Vault", category: "Tools", version: "1.0.0",
