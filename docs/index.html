@@ -224,15 +224,25 @@
   @media (max-width: 860px) {
     .plan { grid-template-columns: minmax(0, 1fr); padding: 28px; }
   }
+  /* Phones and small tablets: the nav links become a second row you can swipe. */
+  @media (max-width: 900px) {
+    nav .wrap { flex-wrap: wrap; height: auto; row-gap: 0; padding-top: 10px; }
+    nav .links { order: 3; width: 100%; margin-left: 0; overflow-x: auto; white-space: nowrap; gap: 20px; padding: 10px 0 12px; scrollbar-width: none; }
+    nav .links::-webkit-scrollbar { display: none; }
+    nav .account { margin-left: auto; }
+    nav .creator { display: none; }
+  }
+  @media (max-width: 760px) {
+    .app-cols { grid-template-columns: minmax(0, 1fr); }
+    .app-head .actions { margin-left: 0; width: 100%; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 420px) {
     .plan { padding: 20px; }
     .price-card { padding: 22px 16px; }
     .account .who span { display: none; }
-    .app-cols { grid-template-columns: minmax(0, 1fr); }
-    nav .links { display: none; }
-    .app-head .actions { margin-left: 0; width: 100%; }
     .promo { padding: 28px; }
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .hero p { font-size: 16px; }
   }
 
   /* Update announcement bar + details window */
