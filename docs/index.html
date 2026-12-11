@@ -661,13 +661,12 @@ Strong encryption (AES-256), and nothing ever leaves your PC: no account, no clo
 Ninja Library only reads your launchers' own lists of installed games; it never changes them. Everything stays on your PC: no account, and the only thing it looks up online is box art from Steam's public store (you can switch that off).`
   },
   {
-    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.0.0",
-    summary: "Make Windows yours: your own taskbar, window animations, browser new tab, Task Manager and Windows colours, all themeable",
-    setup: "NinjaControl-Setup-1.0.0.exe",
-    shots: [1,2,3,4,5].map(n => `screenshots/ninja-control/20261018174156-${n}.png`),
-    body: `Make Windows yours, all in one app. Ninja Control brings together your own taskbar and Start menu, window animations, a custom browser new tab, a themed Task Manager and a Settings hub, and every part can be styled your way.
+    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.0",
+    summary: "Make Windows yours: window animations, browser new tab, Task Manager, file explorer and Windows colours, all themeable",
+    setup: "NinjaControl-Setup-1.1.0.exe",
+    shots: [1,3,4,5].map(n => `screenshots/ninja-control/20261018174156-${n}.png`),
+    body: `Make Windows yours, all in one app. Ninja Control brings together window animations, a custom browser new tab, a themed Task Manager, a file explorer and a Settings hub, and every part can be styled your way.
 
-- Taskbar & Start: your own taskbar on every screen and a new Start menu with file search. Pick its position, size, colours, icon size and more, and turn it off any time to get Windows' own back
 - Window animations: drag any window and it wobbles, swings, stretches, spins or ripples, with trails, sparks and glow, and a different animation for each app
 - Browser new tab: your own new tab page in Chrome, Edge, Brave or Opera, with your sites, animated backgrounds, 24 themes and 15 styles
 - Task Manager: processes, live performance graphs (CPU, memory, graphics, disk, network) and startup apps. It can open instead of Windows' Task Manager on Ctrl+Shift+Esc
@@ -675,7 +674,27 @@ Ninja Library only reads your launchers' own lists of installed games; it never 
 - Windows look: dark mode, transparency and your accent colour on Windows itself, matched to your theme in one click, and put back in one click
 - Appearance: 12 ready-made themes, your own colours, any font on your PC, corner shapes, see-through cards and a background picture. Save your themes and share them with friends
 
-Replaces the separate Ninja Taskbar, Silent Flow and Ninja Browser apps, and keeps their settings. No account, and nothing is sent anywhere.`
+New in 1.1.0: the taskbar and Start menu are now their own app, Ninja Taskbar, with even more settings.
+
+Replaces the separate Silent Flow and Ninja Browser apps, and keeps their settings. No account, and nothing is sent anywhere.`
+  },
+  {
+    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.0.0",
+    summary: "Your own taskbar and Start menu on every screen, styled your way",
+    setup: "NinjaTaskbar-Setup-1.0.0.exe",
+    shots: [1,2,3,4,5].map(n => `screenshots/ninja-taskbar/20261210220000-${n}.png`),
+    body: `Your own taskbar and Start menu for Windows. Ninja Taskbar replaces Windows' taskbar with one you style your way, on every screen, and adds a new Start menu that searches your apps and files. Turn it off or exit any time and Windows' own taskbar comes straight back, exactly as it was.
+
+- Taskbar: on any edge of the screen and any size, icons only or with app names, centred or on the left, and a taskbar on every screen that shows only that screen's apps
+- Look: 7 ready-made themes, your own bar and highlight colours, see-through or solid, a rounded floating bar with the corners you like, auto-hide, icon size and spacing
+- Start: pinned apps, All apps, recent files and your folders, with search. The Windows key opens it, and shortcuts like Win+E still work
+- Start button: the Ninja logo, the Windows logo, your own picture or just text, any size, with an optional label, or no button at all
+- Clicks and scrolling: choose what middle-click does, double-click an empty spot to show the desktop or open Task Manager, and scroll over the bar to switch between apps
+- Clock and extras: 12 or 24 hours, seconds, the day, three date styles and your own clock size. A volume mixer with every speaker, your mic and each app's volume. Tray icons on every screen or tucked behind an arrow
+- Pins and icons: pin any app, drag pins into order, and give any app your own icon
+- Games: the taskbar hides under full-screen games and videos on its screen (or stays on top, if you prefer)
+
+No account, and nothing is sent anywhere: your settings and pins stay on your PC.`
   },
   {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.0",
