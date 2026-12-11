@@ -58,6 +58,22 @@
   .count { font-weight: 900; color: var(--gold); font-size: 18px; }
   .empty { padding: 16px; color: var(--sub); font-size: 14px; }
   .k-signup { color: var(--green); } .k-subscribed, .k-paid { color: var(--gold); } .k-cancelled { color: var(--red); } .k-joined { color: var(--blue); } .k-download { color: var(--sub); }
+  /* Who downloaded what */
+  .person { border-top: 1px solid var(--border); }
+  .person:first-child { border-top: 0; }
+  .person > .row { border-top: 0; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 12px 62px; margin-top: -4px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; background: var(--card2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px 3px 4px; font-size: 12px; font-weight: 600; }
+  .chip img { width: 18px; height: 18px; border-radius: 5px; }
+  .detail { display: none; padding: 0 14px 12px 62px; }
+  .open .detail { display: block; } .open .chips { display: none; }
+  .detail div { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13.5px; }
+  .detail img { width: 22px; height: 22px; border-radius: 6px; }
+  .detail span { margin-left: auto; color: var(--sub); font-size: 12px; white-space: nowrap; }
+  .detail b { font-weight: 600; }
+  .app-who { display: none; padding: 0 14px 12px 62px; color: var(--sub); font-size: 13px; }
+  .open .app-who { display: block; }
+  .more { display: block; width: 100%; background: none; border: 0; border-top: 1px solid var(--border); color: var(--gold); font: inherit; font-weight: 700; padding: 12px; }
   .note { background: var(--gold-soft); border: 1px solid #3A2F1E; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; margin-bottom: 14px; }
   .error { background: rgba(229,72,77,.1); border-color: rgba(229,72,77,.35); }
   footer { text-align: center; margin-top: 26px; font-size: 12.5px; color: var(--faint); }
@@ -128,6 +144,9 @@
     <a href="https://silentninjasn.github.io/dojo-apps/uploader.html" target="_blank" rel="noopener"><b>🎬</b>Uploader</a>
     <a href="https://bsky.app/" target="_blank" rel="noopener"><b>🦋</b>Bluesky</a>
   </div>
+
+  <h2>WHO DOWNLOADED</h2>
+  <div class="list" id="who"><div class="empty">Loading…</div></div>
 
   <h2>LATEST ACTIVITY</h2>
   <div class="list" id="activity"><div class="empty">Loading…</div></div>
@@ -210,9 +229,58 @@ function render(d) {
   for (const a of (d.activity || []).slice(0, 25)) act.append(row(avatar(a.avatar, a.kind), a.name, a.detail, "k-" + a.kind, ago(a.at), "when"));
   if (!act.children.length) empty(act, "Nothing yet. Sign-ups, subscribers, Discord joins and downloads show up here.");
 
+  renderWho(dl);
+
+  // Top apps: tap one to see who downloaded it.
   const apps = $("apps"); apps.replaceChildren();
-  for (const a of (dl?.apps || []).slice(0, 10)) apps.append(row(avatar(a.icon, "download", "app-icon"), a.name, "downloads", "k-download", fmt(a.total), "count"));
-  if (!apps.children.length) empty(apps, "No downloads yet.");
+  for (const a of (dl?.apps || []).slice(0, 15)) {
+    const people = a.people || [];
+    const box = document.createElement("div"); box.className = "person";
+    const r = row(avatar(a.icon, "download", "app-icon"), a.name, people.length ? plural(people.length, "person") + " · tap to see who" : "downloads", "k-download", fmt(a.total), "count");
+    const who = document.createElement("div"); who.className = "app-who";
+    who.textContent = (people.length ? people.join(", ") : "Nobody signed in yet") + (a.unnamed ? ` · ${plural(a.unnamed, "download")} without a name` : "");
+    r.onclick = () => box.classList.toggle("open");
+    box.append(r, who); apps.append(box);
+  }
+  if (!apps.children.length) empty(apps, "No downloads yet (yours aren't counted).");
+}
+
+// Who downloaded what: one row per person with their apps as chips; tap for each app's date and where it came from.
+let showAllWho = false;
+function chip(icon, text) {
+  const c = document.createElement("span"); c.className = "chip";
+  if (icon && icon.startsWith("https://")) { const i = document.createElement("img"); i.src = icon; i.alt = ""; c.append(i); }
+  c.append(text); return c;
+}
+function renderWho(dl) {
+  const box = $("who"); box.replaceChildren();
+  const who = dl?.who || [];
+  for (const p of showAllWho ? who : who.slice(0, 8)) {
+    const wrap = document.createElement("div"); wrap.className = "person";
+    const r = row(avatar(p.avatar, "download"), p.name, `${plural(p.apps.length, "app")} · ${plural(p.count, "download")}`, "k-download", ago(p.last), "when");
+    const chips = document.createElement("div"); chips.className = "chips";
+    for (const a of p.apps) chips.append(chip(a.icon, a.name));
+    const detail = document.createElement("div"); detail.className = "detail";
+    for (const a of p.apps) {
+      const line = document.createElement("div");
+      if (a.icon && a.icon.startsWith("https://")) { const i = document.createElement("img"); i.src = a.icon; i.alt = ""; line.append(i); }
+      const b = document.createElement("b"); b.textContent = a.name + (a.version ? ` v${a.version}` : "");
+      const s = document.createElement("span"); s.textContent = `${a.via} · ${ago(a.at)}` + (a.times > 1 ? ` · ${a.times}×` : "");
+      line.append(b, s); detail.append(line);
+    }
+    r.onclick = () => wrap.classList.toggle("open");
+    wrap.append(r, chips, detail); box.append(wrap);
+  }
+  if (!showAllWho && who.length > 8) {
+    const more = document.createElement("button"); more.className = "more"; more.textContent = `Show all ${who.length} people`;
+    more.onclick = () => { showAllWho = true; renderWho(dl); }; box.append(more);
+  }
+  if (dl?.unnamed) {
+    const n = document.createElement("div"); n.className = "empty";
+    n.textContent = `+ ${plural(dl.unnamed, "download")} without a name (straight from GitHub, or not signed in).`;
+    box.append(n);
+  }
+  if (!who.length && !dl?.unnamed) empty(box, "Nobody yet. Everyone who downloads from Dojo Apps or the website shows here with their apps. Your own downloads never count.");
 }
 
 $("lockForm").addEventListener("submit", (e) => {
