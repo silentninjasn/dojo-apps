@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -300,7 +300,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>Ninja Taskbar 1.1, Ninja Control 1.1.1 and 4 more</b> <span>· a taskbar buddy, window previews and widgets, smoother window animations, and fixes for Ninja Recording, GOXMIXER, Ninja Boost and Dojo Apps.</span></div>
+    <div class="msg"><b>Ninja Wallpaper Editor 1.1, Ninja Taskbar 1.1 and 5 more</b> <span>· a wallpaper gallery, editor and slideshow, a taskbar buddy, smoother window animations, and fixes for Ninja Recording, GOXMIXER, Ninja Boost and Dojo Apps.</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -311,6 +311,19 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-wallpaper-editor">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-wallpaper-editor/icon.png" alt="" width="40" height="40"><div><h3>Ninja Wallpaper Editor <span class="ver">1.1.0</span></h3><span class="tag">Big update</span></div><a class="btn sm" href="#ninja-wallpaper-editor" data-close>View app</a></div>
+        <ul>
+          <li><b>Wallpaper gallery</b>Animated ninja scenes that line up across three screens (Ninja Realistic and Ninja Loop), the same scenes as pictures, and three new pictures: Gold Dust, Crimson Dojo and Midnight Steel. One click puts them up.</li>
+          <li><b>Picture editor</b>Drag and zoom to choose the part you see, then add blur, brightness, contrast, colour, a tint and dim, with a live preview of exactly what your screen will show.</li>
+          <li><b>One picture across all screens</b>Spread a wide picture over every monitor and it&apos;s cut to fit each one, even when they&apos;re different sizes.</li>
+          <li><b>Slideshow</b>New pictures from a folder every few minutes, with a soft fade. Shuffle, pick which screens, or show the same picture on all of them.</li>
+          <li><b>Day and night</b>A different wallpaper for day and night on each screen, switched by the clock or by Windows&apos; light/dark mode.</li>
+          <li><b>Video look</b>Change a video&apos;s speed, dim it so your icons stand out, or turn its sound on.</li>
+          <li><b>Saves more power</b>Videos also pause while you play full screen (or Ninja Boost is boosting), on battery, and when you&apos;re away.</li>
+          <li><b>Lock screen and sharing</b>Put your wallpaper on the lock screen (or keep it matched to your main screen), and share your setup with a code.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-taskbar">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-taskbar/icon.png" alt="" width="40" height="40"><div><h3>Ninja Taskbar <span class="ver">1.1.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-taskbar" data-close>View app</a></div>
         <ul>
@@ -366,7 +379,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-11:ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-11:ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -612,13 +625,13 @@ Make it yours: pick which stats show and in what order, rename them, choose font
 Works with DirectX 9 to 12, Vulkan and OpenGL in borderless or windowed mode. Runs as administrator (needed to read frame timings and sensors). CPU temperature uses the signed PawnIO driver, which the installer can add for you.`
   },
   {
-    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.0.0",
-    summary: "A different wallpaper on every screen: pictures, videos and GIFs",
-    setup: "NinjaWallpaperEditor-Setup-1.0.0.exe",
-    shots: [1,2].map(n => `screenshots/ninja-wallpaper-editor/20261006012709-${n}.png`),
+    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.1.0",
+    summary: "A wallpaper for every screen: pictures, videos, a gallery, an editor and a slideshow",
+    setup: "NinjaWallpaperEditor-Setup-1.1.0.exe",
+    shots: [1,2,3,4,5].map(n => `screenshots/ninja-wallpaper-editor/20261211190000-${n}.png`),
     body: `Give every screen its own wallpaper. Ninja Wallpaper Editor shows all your monitors (portrait ones too) laid out the way Windows has them. Click a screen, or drop a file on it, and pick a picture, a video or a GIF.
 
-Pictures are set in Windows itself, so they stay even when the app is closed. Videos and GIFs play muted and loop behind your desktop icons, and they pause on their own when a game or a maximised window covers the screen, so they don't cost you FPS. Use one wallpaper on every screen in a click, choose how it fits (Fill, Fit, Stretch, Center), and start it with Windows so your video wallpapers come back after a restart.`
+Start from the built-in gallery (animated ninja scenes that line up across three screens), edit any picture (zoom, blur, brightness, colour, tint, dim), spread one picture across all your screens, run a slideshow with a soft fade, or switch wallpapers for day and night. Videos loop behind your desktop icons with your own speed, dim and sound, and pause when a game covers the screen, while you play, on battery or when you're away, so they don't cost you FPS. Put your wallpaper on the lock screen and share your setup with a code.`
   },
   {
     slug: "silent-iptv", name: "Silent IPTV", category: "Media", version: "1.0.0",
