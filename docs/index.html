@@ -267,6 +267,16 @@
   dialog.update .foot { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--border); padding: 16px 30px; background: var(--card-2); }
   dialog.update .fine { font-size: 13px; color: var(--sub); margin: 0; }
   dialog.update .foot button.btn { color: var(--text); font-family: inherit; cursor: pointer; }
+  dialog.update .in { max-height: calc(100vh - 150px); overflow-y: auto; }
+  dialog.update .upd-app { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 4px; margin: 0 0 14px; background: var(--card-2); }
+  dialog.update .upd-head { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+  dialog.update .upd-head img { border-radius: 9px; flex: none; }
+  dialog.update .upd-head > div { flex: 1; min-width: 0; }
+  dialog.update .upd-head h3 { margin: 0; font-size: 17px; }
+  dialog.update .upd-head .ver { color: var(--gold); font-weight: 700; font-size: 14px; margin-left: 4px; }
+  dialog.update .upd-head .tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); }
+  dialog.update .btn.sm { padding: 6px 12px; font-size: 13px; }
+  dialog.update .upd-app ul { margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -289,45 +299,81 @@
 
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
-    <span class="pill">New update</span>
-    <div class="msg"><b>Ninja Widget 1.1 &amp; Ninja Recording 1.0.1</b> <span>· 11 new widgets, layouts, and widgets that hide during full-screen games and films. Plus safer recordings.</span></div>
-    <button class="see" type="button" id="update-see">See details</button>
-    <button class="x" type="button" id="update-close" aria-label="Hide this update">×</button>
+    <span class="pill">New updates</span>
+    <div class="msg"><b>Ninja Taskbar 1.1, Ninja Control 1.1.1 and 4 more</b> <span>· a taskbar buddy, window previews and widgets, smoother window animations, and fixes for Ninja Recording, GOXMIXER, Ninja Boost and Dojo Apps.</span></div>
+    <button class="see" type="button" id="update-see">See what's new</button>
+    <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
 </div>
 
 <dialog class="update" id="update-details" aria-labelledby="update-title">
   <div class="in">
     <div class="eyebrow">What's new</div>
-    <h2 id="update-title">Ninja Widget 1.1 &amp; Ninja Recording 1.0.1</h2>
-    <p class="date">December 2026 · Free for All Access members. Update from Dojo Apps, or download them from the Ninja Widget and Ninja Recording sections.</p>
-    <ul>
-      <li><b>11 new widgets</b>Ninja Apps (Boost on/off, record, All Access), Steam games, Discord, live streams, audio mixer, batteries, search, crypto &amp; stocks, quick links, quote of the day and a focus timer.</li>
-      <li><b>Out of the way while you play</b>Widgets hide on any screen where a game, film or video is full screen, and come back when it closes.</li>
-      <li><b>Layouts</b>Keep different sets of widgets (Main, Gaming, Stream…) and switch in one click, or automatically while Ninja Boost is boosting. Share a layout with friends as a code.</li>
-      <li><b>Batteries for your gear</b>Wireless mice, keyboards, headsets and controllers: Logitech, PlayStation, Xbox, Razer, SteelSeries, Corsair, Switch and Bluetooth devices.</li>
-      <li><b>Easier to arrange</b>Widgets snap into line with guide lines, stay on their own screen when a monitor is unplugged, and can stay faint until you point at them.</li>
-      <li><b>Alerts, hotkey and sounds</b>Notifications when your PC runs hot, a FiveM slot opens or a battery runs low. Ctrl+Alt+W hides every widget. Louder timer sounds you can choose.</li>
-      <li><b>Ninja Recording 1.0.1</b>Long recordings are no longer cut off while they finish saving, and the record key always records, even if the window you picked has closed.</li>
-    </ul>
+    <h2 id="update-title">December updates</h2>
+    <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-taskbar">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-taskbar/icon.png" alt="" width="40" height="40"><div><h3>Ninja Taskbar <span class="ver">1.1.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-taskbar" data-close>View app</a></div>
+        <ul>
+          <li><b>Now its own app</b>The taskbar and Start menu moved out of Ninja Control into their own app, with lots more you can change.</li>
+          <li><b>Taskbar buddy</b>A cute animated friend lives on your taskbar: a ninja, ninja cat, slime, bot, ghost, chick, fox, panda or frog, or your own picture or animated GIF. It walks the bar, naps when you&apos;re away, dances to music and holds up a sign when an app needs you. Add a friend for it, and hats that change with the seasons.</li>
+          <li><b>Window previews</b>Hover an open app to see live pictures of its windows. Click one to bring it up, or close it from there.</li>
+          <li><b>Widgets on the bar</b>CPU, memory, graphics, network speed, the weather and what&apos;s playing, right next to the tray.</li>
+          <li><b>Pins your way</b>Pin folders and websites, group apps into one button that opens a pop-up, and see download progress and alerts on the icons.</li>
+          <li><b>Every screen, every style</b>A different look for each screen, Start as tiles, big tiles or a list, and search that answers sums, finds Windows settings and searches the web.</li>
+          <li><b>Profiles, sharing and backups</b>Switch your whole look in one click (or automatically while Ninja Boost is boosting), send your look to friends as a code, and back everything up for a new PC.</li>
+          <li><b>Out of the way while you play</b>Hides under full-screen games and videos (Netflix and YouTube in Chrome too), and the buddy pauses so it costs nothing while you play.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-control">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-control/icon.png" alt="" width="40" height="40"><div><h3>Ninja Control <span class="ver">1.1.1</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-control" data-close>View app</a></div>
+        <ul>
+          <li><b>Smoother window animations</b>No more jumping or flicker while you drag a window.</li>
+          <li><b>Same animation for every window</b>A new switch gives every window the same animation, if you&apos;d rather not pick one per app.</li>
+          <li><b>Taskbar moved to Ninja Taskbar</b>The taskbar and Start menu are now their own app (get it from Dojo Apps), so Ninja Control is half the download.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-recording">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-recording/icon.png" alt="" width="40" height="40"><div><h3>Ninja Recording <span class="ver">1.0.2</span></h3><span class="tag">Fix</span></div><a class="btn sm" href="#ninja-recording" data-close>View app</a></div>
+        <ul>
+          <li><b>Safer recordings</b>Stopping a recording while the window you&apos;re recording is minimised (for example after alt-tabbing out of a game) no longer leaves a damaged clip. It&apos;s repaired and saved automatically.</li>
+          <li><b>Clearer when nothing was recorded</b>If nothing was captured, it tells you instead of leaving an empty file.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-goxmixer">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/goxmixer/icon.png" alt="" width="40" height="40"><div><h3>GOXMIXER <span class="ver">1.1.0</span></h3><span class="tag">Fix</span></div><a class="btn sm" href="#goxmixer" data-close>View app</a></div>
+        <ul>
+          <li><b>Going back puts your game sound back</b>&quot;Go back to the official GoXLR App&quot; now also returns your game&apos;s sound (from the footsteps setup) to the GoXLR.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-boost">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-boost/icon.png" alt="" width="40" height="40"><div><h3>Ninja Boost <span class="ver">1.0.2</span></h3><span class="tag">Tidy-up</span></div><a class="btn sm" href="#ninja-boost" data-close>View app</a></div>
+        <ul>
+          <li><b>Cleaner keep-open list</b>A retired app was removed from the list of apps a boost always leaves open.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-dojo-apps">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png" alt="" width="40" height="40"><div><h3>Dojo Apps <span class="ver">1.0.1</span></h3><span class="tag">Fix</span></div><a class="btn sm" href="#dojo-apps" data-close>View app</a></div>
+        <ul>
+          <li><b>Panels close properly</b>Fixed a panel whose ✕ button didn&apos;t close it.</li>
+        </ul>
+      </section>
     <p class="fine">All Ninja Apps are brand new. If anything doesn't work the way it should, please let us know on Discord so we can fix it.</p>
   </div>
   <div class="foot">
     <a class="btn" href="https://discord.gg/QCebwgDCdS" target="_blank" rel="noopener">Report an issue</a>
-    <a class="btn gold" href="#ninja-widget" id="update-view">View Ninja Widget</a>
     <button class="btn" type="button" id="update-done">Close</button>
   </div>
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "ninja-widget-1.1.0+ninja-recording-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-11:ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
   document.getElementById("update-see").onclick = () => dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
   document.getElementById("update-close").onclick = () => { bar.hidden = true; try { localStorage.setItem(KEY, ID); } catch {} };
   document.getElementById("update-done").onclick = () => dlg.close();
-  document.getElementById("update-view").onclick = () => dlg.close();
+  dlg.querySelectorAll("[data-close]").forEach(a => a.onclick = () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
@@ -661,9 +707,9 @@ Strong encryption (AES-256), and nothing ever leaves your PC: no account, no clo
 Ninja Library only reads your launchers' own lists of installed games; it never changes them. Everything stays on your PC: no account, and the only thing it looks up online is box art from Steam's public store (you can switch that off).`
   },
   {
-    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.0",
+    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.1",
     summary: "Make Windows yours: window animations, browser new tab, Task Manager, file explorer and Windows colours, all themeable",
-    setup: "NinjaControl-Setup-1.1.0.exe",
+    setup: "NinjaControl-Setup-1.1.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-control/20261210233000-${n}.png`),
     body: `Make Windows yours, all in one app. Ninja Control brings together window animations, a custom browser new tab, a themed Task Manager, a file explorer and a Settings hub, and every part can be styled your way.
 
