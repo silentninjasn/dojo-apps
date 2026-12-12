@@ -305,7 +305,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>Every Ninja app updated</b> <span>· ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>Every Ninja app updated</b> <span>· ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, settings backups, a taskbar that stays out of your films, and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -316,6 +316,12 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-taskbar-112">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-taskbar/icon.png" alt="" width="40" height="40"><div><h3>Ninja Taskbar <span class="ver">1.1.2</span></h3><span class="tag">Fix</span></div><a class="btn sm" href="#ninja-taskbar" data-close>View app</a></div>
+        <ul>
+          <li><b>Stays out of your films and games</b>The taskbar now always hides under a full-screen film or game, even when a maximised window sits on the screen next to it.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-dojo-apps-110">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png" alt="" width="40" height="40"><div><h3>Dojo Apps <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#dojo-apps" data-close>View app</a></div>
         <ul>
@@ -327,8 +333,8 @@
       <section class="upd-app" id="upd-ninja-recording-110">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-recording/icon.png" alt="" width="40" height="40"><div><h3>Ninja Recording <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-recording" data-close>View app</a></div>
         <ul>
-          <li><b>M</b>a</li>
-          <li><b>T</b>u</li>
+          <li><b>Make it vertical</b>Turn any clip into a 9:16 video for TikTok, YouTube Shorts and Reels in one click: your game in the middle, a blurred background around it. Find it under Share.</li>
+          <li><b>Upload straight away</b>Then press TikTok or YouTube to post the vertical copy.</li>
         </ul>
       </section>
       <section class="upd-app" id="upd-ninja-stats-110">
@@ -342,15 +348,25 @@
       <section class="upd-app" id="upd-ninja-reticle-110">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-reticle/icon.png" alt="" width="40" height="40"><div><h3>Ninja Reticle <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-reticle" data-close>View app</a></div>
         <ul>
-          <li><b>R</b>e</li>
-          <li><b>C</b>o</li>
+          <li><b>Reticle codes</b>Copy your reticle as a code and paste it in Discord, or press Paste code to use a friend&apos;s.</li>
+          <li><b>Per-game aim point</b>Each game keeps its own aim-point nudge when you use a code.</li>
         </ul>
       </section>
       <section class="upd-app" id="upd-ninja-library-110">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-library/icon.png" alt="" width="40" height="40"><div><h3>Ninja Library <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-library" data-close>View app</a></div>
         <ul>
-          <li><b>P</b>l</li>
-          <li><b>G</b>a</li>
+          <li><b>Play with Ninja Boost</b>Games you&apos;ve set up in Ninja Boost now start through it when you press Play, so they get their boost.</li>
+          <li><b>Games come back as they were</b>When you&apos;re done, everything Ninja Boost changed goes back the way it was.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-more-dec12">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-boost/icon.png" alt="" width="40" height="40"><div><h3>More updates</h3><span class="tag">Update</span></div></div>
+        <ul>
+          <li><b>Ninja Boost 1.0.3</b>Works with Ninja Library&apos;s Play button, and Ninja Stats can now compare your FPS with and without a boost.</li>
+          <li><b>Ninja Toolbox 1.0.1</b>The stats overlay remembers how each session ran: FPS, 1% lows and temperatures.</li>
+          <li><b>Ninja Widget 1.1.1, Ninja Control 1.1.2, Ninja Taskbar 1.1.1</b>Back up your widget layouts, window animations and taskbar with Dojo Apps, and restore them on a new PC.</li>
+          <li><b>Ninja Wallpaper Editor 1.1.1</b>The Ninja Realistic and Ninja Loop sets are now made for three landscape screens.</li>
+          <li><b>Silent Editing 1.0.1</b>FFmpeg&apos;s licence and source details now come with the app.</li>
         </ul>
       </section>
       <section class="upd-app" id="upd-every-app-dec12">
@@ -429,7 +445,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-12:every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-12b:ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
