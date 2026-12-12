@@ -1,0 +1,99 @@
+{
+  "apps": {
+    "Ninja Recording": [
+      { "version": "1.1.0", "date": "2026-12-12", "items": [
+        { "title": "Make it vertical", "text": "Turn any clip into a 9:16 video for TikTok, YouTube Shorts and Reels in one click: your game in the middle, a blurred background around it. Find it under Share." },
+        { "title": "What's new, right here", "text": "After an update, this window shows what changed. You'll only see it once per update." },
+        { "title": "Support Ninja Apps", "text": "A heart button in the title bar lets you leave a tip if you'd like to help new apps happen." }
+      ] }
+    ],
+    "Ninja Boost": [
+      { "version": "1.0.3", "date": "2026-12-12", "items": [
+        { "title": "Works with Ninja Library", "text": "Press Play on a game in Ninja Library and it starts through Ninja Boost with that game's boost, when you've set it up here." },
+        { "title": "Ninja Stats knows when you're boosted", "text": "Ninja Stats' new History page compares your FPS with and without a boost." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Stats": [
+      { "version": "1.1.0", "date": "2026-12-12", "items": [
+        { "title": "History", "text": "Every gaming session is saved: game, how long, average FPS, 1% lows and top temperatures, with an FPS chart for each one." },
+        { "title": "Boost vs no boost", "text": "See how much faster each game runs with Ninja Boost: average FPS with a boost vs without, side by side." },
+        { "title": "Share your overlay", "text": "Copy your whole overlay (stats, colours, look and position) as a code and paste it in Discord, or use a friend's code. Your hotkeys and app list stay yours." },
+        { "title": "Support Ninja Apps", "text": "A heart button in the title bar lets you leave a tip." }
+      ] }
+    ],
+    "Ninja Toolbox": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "Session history", "text": "The stats overlay now remembers how each session ran (FPS, 1% lows, temperatures)." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Wallpaper Editor": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Wide ninja sets", "text": "The Ninja Realistic and Ninja Loop sets are now made for three landscape screens, so the right screen carries on from your main one." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "ShadowDesk": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Reticle": [
+      { "version": "1.1.0", "date": "2026-12-12", "items": [
+        { "title": "Reticle codes", "text": "Copy your reticle as a code and paste it in Discord, or press Paste code to use a friend's. Each game keeps its own aim-point nudge." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Silent IPTV": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Widget": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." },
+        { "title": "Back up your widgets", "text": "Dojo Apps can now back up your widget layouts (and every Ninja app's settings) to your account and restore them on a new PC." }
+      ] }
+    ],
+    "Ninja Taskbar": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Back up your taskbar", "text": "Dojo Apps can now back up your taskbar settings (and every Ninja app's) to your account and restore them on a new PC." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in settings lets you support Ninja Apps." }
+      ] }
+    ],
+    "Silent Vault": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps. Your vault is never part of backups: it stays on your PC." }
+      ] }
+    ],
+    "Ninja Library": [
+      { "version": "1.1.0", "date": "2026-12-12", "items": [
+        { "title": "Play with Ninja Boost", "text": "Games you've set up in Ninja Boost now start through it when you press Play, so they get their boost, and everything comes back when you're done." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Control": [
+      { "version": "1.1.2", "date": "2026-12-12", "items": [
+        { "title": "Back up your setup", "text": "Dojo Apps can now back up Ninja Control and window animation settings to your account and restore them on a new PC." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Silent Editing": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "Credits", "text": "FFmpeg's licence and source details now come with the app." },
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "Ninja Cam": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
+      ] }
+    ],
+    "GOXMIXER": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button next to Discord lets you support Ninja Apps." }
+      ] }
+    ]
+  }
+}
