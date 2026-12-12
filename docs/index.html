@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -173,6 +173,11 @@
   .plan li { position: relative; padding-left: 26px; color: #CFCBC4; }
   .plan li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2.5px solid var(--gold); border-bottom: 2.5px solid var(--gold); transform: rotate(-45deg); }
   .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; text-align: center; }
+  .billing { display: inline-flex; background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin: 0 0 18px; }
+  .billing button { background: none; border: 0; color: var(--sub); font: 600 14px Inter, "Segoe UI", system-ui, sans-serif; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+  .billing button.on { background: var(--gold-grad); color: #1A1306; }
+  .billing .save { font-size: 11px; font-weight: 800; margin-left: 4px; }
+  .price-card .per { color: var(--sub); font-size: 13.5px; margin-top: 6px; min-height: 1.4em; }
   .price-card .amount { font-size: 56px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
   .price-card .amount span { font-size: 18px; font-weight: 600; color: var(--sub); letter-spacing: 0; }
   .price-card .trial { color: var(--gold); font-weight: 700; margin: 10px 0 20px; }
@@ -300,7 +305,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>Ninja Wallpaper Editor 1.1, Ninja Taskbar 1.1 and 5 more</b> <span>· a wallpaper gallery, editor and slideshow, a taskbar buddy, smoother window animations, and fixes for Ninja Recording, GOXMIXER, Ninja Boost and Dojo Apps.</span></div>
+    <div class="msg"><b>Every Ninja app updated</b> <span>· ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -311,6 +316,51 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-dojo-apps-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png" alt="" width="40" height="40"><div><h3>Dojo Apps <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#dojo-apps" data-close>View app</a></div>
+        <ul>
+          <li><b>Ratings</b>Give every app 1 to 5 stars and see what everyone thinks, right on the store.</li>
+          <li><b>Request an app</b>Tell us what to make next. Your idea goes straight to the Ideas channel on Discord.</li>
+          <li><b>Back up your settings</b>All Access members can back up every Ninja app's settings to their account and restore them on a new PC. Passwords and private logins are never included.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-recording-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-recording/icon.png" alt="" width="40" height="40"><div><h3>Ninja Recording <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-recording" data-close>View app</a></div>
+        <ul>
+          <li><b>M</b>a</li>
+          <li><b>T</b>u</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-stats-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-stats/icon.png" alt="" width="40" height="40"><div><h3>Ninja Stats <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-stats" data-close>View app</a></div>
+        <ul>
+          <li><b>History</b>Every gaming session saved: average FPS, 1% lows, top temperatures and an FPS chart.</li>
+          <li><b>With Boost vs without</b>See how much faster each game runs with Ninja Boost.</li>
+          <li><b>Overlay codes</b>Share your whole overlay with friends as a code.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-reticle-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-reticle/icon.png" alt="" width="40" height="40"><div><h3>Ninja Reticle <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-reticle" data-close>View app</a></div>
+        <ul>
+          <li><b>R</b>e</li>
+          <li><b>C</b>o</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-library-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-library/icon.png" alt="" width="40" height="40"><div><h3>Ninja Library <span class="ver">1.1.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-library" data-close>View app</a></div>
+        <ul>
+          <li><b>P</b>l</li>
+          <li><b>G</b>a</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-every-app-dec12">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/icon.png" alt="" width="40" height="40"><div><h3>Every other app</h3><span class="tag">Small updates</span></div></div>
+        <ul>
+          <li><b>What's new, in the app</b>After an update, each app shows what changed, once.</li>
+          <li><b>Tip jar</b>A heart button in every app if you'd like to support Ninja Apps.</li>
+          <li><b>Yearly plan</b>All Access is now also <b>$50 a year</b>: two months free compared with monthly.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-wallpaper-editor">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-wallpaper-editor/icon.png" alt="" width="40" height="40"><div><h3>Ninja Wallpaper Editor <span class="ver">1.1.0</span></h3><span class="tag">Big update</span></div><a class="btn sm" href="#ninja-wallpaper-editor" data-close>View app</a></div>
         <ul>
@@ -379,7 +429,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-11:ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-12:every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -399,7 +449,7 @@
     <div class="ctas">
       <a class="btn gold" href="#pricing">Start your free trial</a>
       <a class="btn" href="#apps">See the apps</a>
-      <a class="btn" id="hero-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.0.1.exe">
+      <a class="btn" id="hero-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.1.0.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         Get Dojo Apps
       </a>
@@ -428,11 +478,17 @@
           <li>Every app on this page, plus every new app as it comes out</li>
           <li>All updates, installed in one click with Dojo Apps</li>
           <li>Support from the developer in every app and on Discord</li>
-          <li>Cancel any time from your account. You keep access until the month you paid for ends</li>
+          <li>Pay monthly, or yearly and get 2 months free</li>
+          <li>Cancel any time from your account. You keep access until the time you paid for ends</li>
         </ul>
       </div>
       <div class="price-card">
-        <div class="amount">$5<span> / month</span></div>
+        <div class="billing" role="group" aria-label="Billing">
+          <button type="button" class="on" data-billing="monthly">Monthly</button>
+          <button type="button" data-billing="yearly">Yearly <span class="save">2 MONTHS FREE</span></button>
+        </div>
+        <div class="amount" id="plan-amount">$5<span> / month</span></div>
+        <div class="per" id="plan-per">&nbsp;</div>
         <div class="trial">7 days free to start</div>
         <button class="btn gold" id="plan-btn" type="button">Sign in with Discord to start</button>
         <p class="status" id="plan-status"></p>
@@ -493,7 +549,7 @@
         <h2>Get them all with Dojo Apps</h2>
         <p>Dojo Apps is the home of every Ninja app. Install any app in one click, get updates as soon as they're out, and open your apps from a small desktop widget.</p>
       </div>
-      <a class="btn gold" id="store-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.0.1.exe">
+      <a class="btn gold" id="store-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.1.0.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         Download Dojo Apps
       </a>
@@ -523,7 +579,7 @@
   <div class="wrap" style="max-width: 820px;">
     <div class="eyebrow">Questions</div>
     <h2 class="title" style="margin-bottom: 24px;">FAQ</h2>
-    <details><summary>How much do the apps cost?</summary><p>Every app is included in <b>All Access</b> for $5 a month. Sign in with Discord to get a 7-day free trial first, no card needed. Dojo Apps itself is always free.</p></details>
+    <details><summary>How much do the apps cost?</summary><p>Every app is included in <b>All Access</b> for $5 a month, or $50 a year (2 months free). Sign in with Discord to get a 7-day free trial first, no card needed. Dojo Apps itself is always free.</p></details>
     <details><summary>If I subscribe during my free trial, do I lose the rest of it?</summary><p>No. Your first payment happens when the trial ends, not when you subscribe.</p></details>
     <details><summary>How do I cancel?</summary><p>Sign in on this page and press <b>Manage subscription</b>. You can cancel, change your card or get receipts there. You keep access until the end of the month you've paid for.</p></details>
     <details><summary>Windows says it protected my PC. Is that normal?</summary><p>Yes. The apps are new and not yet code-signed, so SmartScreen may warn you the first time. Click <b>More info</b>, then <b>Run anyway</b>.</p></details>
@@ -563,9 +619,9 @@ const DL = `https://github.com/${REPO}/releases/download/`;
 // On load the site also reads the live releases, so new apps, versions and screenshots show up on their own.
 const APPS = [
   {
-    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.0",
+    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.1",
     summary: "Everything for FiveM in one app: launcher, recording, boost, stats and more",
-    setup: "NinjaToolbox-Setup-1.0.0.exe", admin: true,
+    setup: "NinjaToolbox-Setup-1.0.1.exe", admin: true,
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-toolbox/20261006012709-${n}.png`),
     body: `Everything you use for FiveM, in one app. Save your servers and join with one click, or press PLAY to boost your PC, show your stats, start instant replay and connect in one go. Clear FiveM's cache when the game gets stuck loading.
 
@@ -576,9 +632,9 @@ Keep jobs and locations with screenshots, postals, what you need and every step.
 Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come over automatically. Runs as administrator (needed for the FPS counter).`
   },
   {
-    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.0.2",
+    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.1.0",
     summary: "Record, replay and share your best gaming moments",
-    setup: "NinjaRecording-Setup-1.0.2.exe",
+    setup: "NinjaRecording-Setup-1.1.0.exe",
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-recording/20261006012709-${n}.png`),
     body: `Never miss a moment. Ninja Recording records your games with sound, keeps instant replay running in the background so you can save the last few minutes with a hotkey, and keeps every clip in one tidy library.
 
@@ -592,9 +648,9 @@ Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come ove
 - Starts with Windows, ready for your hotkeys`
   },
   {
-    slug: "ninja-boost", name: "Ninja Boost", category: "Gaming", version: "1.0.2",
+    slug: "ninja-boost", name: "Ninja Boost", category: "Gaming", version: "1.0.3",
     summary: "One-click gaming mode: closes apps, opens your setup",
-    setup: "NinjaBoost-Setup-1.0.2.exe",
+    setup: "NinjaBoost-Setup-1.0.3.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-boost/20261006012709-${n}.png`),
     body: `One click before you play. Ninja Boost gets everything you don't need out of the way, opens your game, Discord and every other program you use, puts each window exactly where you want it, and when you're done it puts your PC back exactly how it was.
 
@@ -614,9 +670,9 @@ Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come ove
 - Support and Discord sign-in built in`
   },
   {
-    slug: "ninja-stats", name: "Ninja Stats", category: "Gaming", version: "1.0.0",
+    slug: "ninja-stats", name: "Ninja Stats", category: "Gaming", version: "1.1.0",
     summary: "Live FPS, frame times, temps and usage on top of your games",
-    setup: "NinjaStats-Setup-1.0.0.exe", admin: true,
+    setup: "NinjaStats-Setup-1.1.0.exe", admin: true,
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-stats/20261006012709-${n}.png`),
     body: `A live performance overlay for your games. See FPS, frame time, 1% lows and a frame time graph, plus CPU and GPU usage, temperatures, clocks and power, RAM and VRAM, and your internet: download and upload speed and ping, right on top of whatever you're playing.
 
@@ -625,18 +681,18 @@ Make it yours: pick which stats show and in what order, rename them, choose font
 Works with DirectX 9 to 12, Vulkan and OpenGL in borderless or windowed mode. Runs as administrator (needed to read frame timings and sensors). CPU temperature uses the signed PawnIO driver, which the installer can add for you.`
   },
   {
-    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.1.0",
+    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.1.1",
     summary: "A wallpaper for every screen: pictures, videos, a gallery, an editor and a slideshow",
-    setup: "NinjaWallpaperEditor-Setup-1.1.0.exe",
+    setup: "NinjaWallpaperEditor-Setup-1.1.1.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-wallpaper-editor/20261211190000-${n}.png`),
     body: `Give every screen its own wallpaper. Ninja Wallpaper Editor shows all your monitors (portrait ones too) laid out the way Windows has them. Click a screen, or drop a file on it, and pick a picture, a video or a GIF.
 
 Start from the built-in gallery (animated ninja scenes that line up across three screens), edit any picture (zoom, blur, brightness, colour, tint, dim), spread one picture across all your screens, run a slideshow with a soft fade, or switch wallpapers for day and night. Videos loop behind your desktop icons with your own speed, dim and sound, and pause when a game covers the screen, while you play, on battery or when you're away, so they don't cost you FPS. Put your wallpaper on the lock screen and share your setup with a code.`
   },
   {
-    slug: "silent-iptv", name: "Silent IPTV", category: "Media", version: "1.0.0",
+    slug: "silent-iptv", name: "Silent IPTV", category: "Media", version: "1.0.1",
     summary: "Watch your own IPTV with favorites, a TV guide and reminders",
-    setup: "SilentIPTV-Setup-1.0.0.exe",
+    setup: "SilentIPTV-Setup-1.0.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-iptv/20261006191544-${n}.png`),
     body: `Watch your own IPTV on your PC. Add the Xtream Codes login or M3U link your provider gave you, and your channels show up sorted into their categories, each with what's on now.
 
@@ -651,9 +707,9 @@ For the best picture it always takes the highest quality your provider offers, o
 Your login stays on your PC (the password is encrypted). Silent IPTV is a player: it doesn't come with any channels, it plays what your own IPTV provider gives you.`
   },
   {
-    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.0.0",
+    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.0.1",
     summary: "Control your PC from your phone, from anywhere, like TeamViewer",
-    setup: "ShadowDesk-Setup-1.0.0.exe", admin: true,
+    setup: "ShadowDesk-Setup-1.0.1.exe", admin: true,
     adminNote: "Asks for administrator when it starts. Windows needs this so your phone can end or pause any app and type into admin windows.",
     shots: [],
     body: `Control your PC from your phone, from anywhere, like TeamViewer. Your PC gets a ShadowDesk ID: type it on your phone with your access code and you're in. Pick which monitor to see and control, use the mouse and keyboard, see everything that's running and close, end or pause it, and lock, sleep, restart or shut down the PC.
@@ -661,18 +717,18 @@ Your login stays on your PC (the password is encrypted). Silent IPTV is a player
 It opens like an app from your phone's home screen (nothing to install from an app store). Every connection needs your access code, wrong guesses lock it out, and the PC shows a pop-up whenever a new phone connects. It can keep the PC awake so it's always reachable, and with a smart plug and Alexa or Google Home you can even turn it on. Remote access stays off until you switch it on.`
   },
   {
-    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.0.0",
+    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.1.0",
     summary: "Your own reticle on any game: on when it opens, off when it closes",
-    setup: "NinjaReticle-Setup-1.0.0.exe",
+    setup: "NinjaReticle-Setup-1.1.0.exe",
     shots: [1,2,3].map(n => `screenshots/ninja-reticle/20261006053412-${n}.png`),
     body: `Put your own reticle on top of any game. Add your games once and Ninja Reticle does the rest: it switches on when a game opens and off when it closes, and hides while you alt-tab to Discord or your browser. Turn it on or off any time with the big switch, the tray icon or a hotkey that works in game.
 
 Every game gets its own reticle. Start from a preset or build one: cross, dot, circle, T or X, any colour, length, thickness, gap and opacity, a black outline and a centre dot. Nudge it for games whose aim point isn't dead centre, and test it on screen without a game. Works with games in borderless or windowed mode.`
   },
   {
-    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.0",
+    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.1",
     summary: "Desktop widgets you style your way: clock, weather, PC stats, Discord, Steam games, batteries and more",
-    setup: "NinjaWidget-Setup-1.1.0.exe",
+    setup: "NinjaWidget-Setup-1.1.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-widget/20261007012934-${n}.png`),
     body: `Put the things you check all day right on your desktop: 27 widgets you can style your way, on any screen.
 
@@ -685,9 +741,9 @@ Every game gets its own reticle. Start from a preset or build one: cross, dot, c
 Make every widget yours: pick a theme or choose your own colours, see-through level, font, corners and outline. Press Edit layout to drag widgets anywhere and resize them.`
   },
   {
-    slug: "silent-vault", name: "Silent Vault", category: "Tools", version: "1.0.0",
+    slug: "silent-vault", name: "Silent Vault", category: "Tools", version: "1.0.1",
     summary: "Your own encrypted password vault: logins, cards, 2FA codes and notes, kept only on your PC",
-    setup: "SilentVault-Setup-1.0.0.exe",
+    setup: "SilentVault-Setup-1.0.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-vault/20261018130721-${n}.png`),
     body: `Keep your passwords and private information safe in your own vault. Silent Vault stores your logins, cards, identities and secure notes in one encrypted file on your PC, locked with a master password only you know.
 
@@ -704,9 +760,9 @@ Make every widget yours: pick a theme or choose your own colours, see-through le
 Strong encryption (AES-256), and nothing ever leaves your PC: no account, no cloud, nothing is sent anywhere. Keep your master password and recovery key safe, because nobody else can open your vault, not even us.`
   },
   {
-    slug: "ninja-library", name: "Ninja Library", category: "Gaming", version: "1.0.0",
+    slug: "ninja-library", name: "Ninja Library", category: "Gaming", version: "1.1.0",
     summary: "All your games from every launcher in one place, with cover art and play time, plus your apps, files and sites",
-    setup: "NinjaLibrary-Setup-1.0.0.exe",
+    setup: "NinjaLibrary-Setup-1.1.0.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-library/20261018140917-${n}.png`),
     body: `All your games in one place. Ninja Library finds the games you have installed in Steam, Epic Games, GOG, Ubisoft, EA, Battle.net, Riot, Rockstar and FiveM, and puts them on one shelf with their box art, ready to play with one click.
 
@@ -720,9 +776,9 @@ Strong encryption (AES-256), and nothing ever leaves your PC: no account, no clo
 Ninja Library only reads your launchers' own lists of installed games; it never changes them. Everything stays on your PC: no account, and the only thing it looks up online is box art from Steam's public store (you can switch that off).`
   },
   {
-    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.1",
+    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.2",
     summary: "Make Windows yours: window animations, browser new tab, Task Manager, file explorer and Windows colours, all themeable",
-    setup: "NinjaControl-Setup-1.1.1.exe",
+    setup: "NinjaControl-Setup-1.1.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-control/20261210233000-${n}.png`),
     body: `Make Windows yours, all in one app. Ninja Control brings together window animations, a custom browser new tab, a themed Task Manager, a file explorer and a Settings hub, and every part can be styled your way.
 
@@ -738,9 +794,9 @@ New in 1.1.0: the taskbar and Start menu are now their own app, Ninja Taskbar, w
 Replaces the separate Silent Flow and Ninja Browser apps, and keeps their settings. No account, and nothing is sent anywhere.`
   },
   {
-    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.0",
+    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.1",
     summary: "Your own taskbar and Start menu on every screen, with window previews, widgets and an animated buddy",
-    setup: "NinjaTaskbar-Setup-1.1.0.exe",
+    setup: "NinjaTaskbar-Setup-1.1.1.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-taskbar/20261210233000-${n}.png`),
     body: `Your own taskbar and Start menu for Windows. Ninja Taskbar replaces Windows' taskbar with one you style your way, on every screen, and adds a new Start menu that searches your apps, files, settings and the web. Turn it off or exit any time and Windows' own taskbar comes straight back, exactly as it was.
 
@@ -760,9 +816,9 @@ New in 1.1.0: the taskbar buddy, window previews, widgets, app groups, folder an
 No account. Your settings and pins stay on your PC; only the weather widget (when you turn it on) asks Open-Meteo for your town's weather.`
   },
   {
-    slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.0",
+    slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.1",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
-    setup: "SilentEditing-Setup-1.0.0.exe",
+    setup: "SilentEditing-Setup-1.0.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-editing/20261023111016-${n}.png`),
     body: `Edit your videos the easy way. Silent Editing is a full video editor with a timeline like Premiere: drop your clips in, cut them, add titles, music and effects, and export a finished MP4 for YouTube, TikTok, Shorts or Instagram.
 
@@ -778,9 +834,9 @@ No account. Your settings and pins stay on your PC; only the weather widget (whe
 Your videos never leave your PC: no account and no uploads. The only download is the speech model for auto captions, the first time you use them.`
   },
   {
-    slug: "ninja-cam", name: "Ninja Cam", category: "Media", version: "1.0.0",
+    slug: "ninja-cam", name: "Ninja Cam", category: "Media", version: "1.0.1",
     summary: "Any background, Snapchat-style face stickers, or a realistic character that copies your face, in Discord, OBS, Zoom and more",
-    setup: "NinjaCam-Setup-1.0.0.exe",
+    setup: "NinjaCam-Setup-1.0.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-cam/20261024160618-${n}.png`),
     body: `Change your camera background to anything, add Snapchat-style face stickers, or become a realistic character that copies your face. Ninja Cam adds a camera called "Ninja Cam" that works in Discord, OBS, Zoom, Teams, Google Meet and any browser, and what people see is whatever you set up here.
 
@@ -1025,12 +1081,12 @@ function renderAccount() {
     btn.textContent = "Manage subscription"; btn.dataset.act = "portal";
     status.innerHTML = account.cancelAt
       ? `Cancelled: your All Access ends <b>${esc(fmtDate(account.cancelAt))}</b> and you won't be charged again. Changed your mind? Press Manage subscription to keep it.`
-      : account.periodEnd ? `You're a member. Renews <b>${esc(fmtDate(account.periodEnd))}</b>.` : "You're a member.";
+      : account.periodEnd ? `You're a member${account.billing === "yearly" ? " (yearly)" : ""}. Renews <b>${esc(fmtDate(account.periodEnd))}</b>.` : "You're a member.";
   } else if (account.plan === "free") {
     btn.textContent = "You have free access"; btn.dataset.act = "";
     status.textContent = "Every app is unlocked on your account.";
   } else {
-    btn.textContent = "Subscribe for $5/month"; btn.dataset.act = "checkout";
+    btn.textContent = billingPlan === "yearly" ? "Subscribe for $50/year" : "Subscribe for $5/month"; btn.dataset.act = "checkout";
     if (account.plan === "gift") {
       status.innerHTML = `You have free All Access until <b>${esc(fmtDate(new Date(account.until).toISOString()))}</b> from a gift code. Subscribe any time: billing only starts when it runs out.`;
     } else if (account.plan === "trial") {
@@ -1045,6 +1101,17 @@ function renderAccount() {
     }
   }
 }
+
+// Monthly or yearly ($50/year = 2 months free). Chosen with the switch on the price card.
+let billingPlan = "monthly";
+document.querySelectorAll("[data-billing]").forEach(b => b.addEventListener("click", () => {
+  billingPlan = b.dataset.billing;
+  document.querySelectorAll("[data-billing]").forEach(x => x.classList.toggle("on", x === b));
+  const yearly = billingPlan === "yearly";
+  document.getElementById("plan-amount").innerHTML = yearly ? "$50<span> / year</span>" : "$5<span> / month</span>";
+  document.getElementById("plan-per").textContent = yearly ? "Just $4.17 a month, billed once a year" : "\u00a0";
+  renderAccount();
+}));
 
 async function refreshAccount(body) {
   const a = await api("status", body);
@@ -1062,7 +1129,7 @@ async function onAction(act, el) {
   if (!license) return signIn();
   const old = el.textContent; el.disabled = true; el.textContent = "One moment…";
   try {
-    const { url } = await api(act === "portal" ? "portal" : "checkout", { license });
+    const { url } = await api(act === "portal" ? "portal" : "checkout", act === "portal" ? { license } : { license, plan: billingPlan });
     if (!/^https:\/\/(checkout|billing)\.stripe\.com\//.test(url)) throw new Error("Unexpected payment page.");
     location.href = url;
   } catch (e) {
