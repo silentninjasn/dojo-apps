@@ -89,6 +89,9 @@
       ] }
     ],
     "Ninja Taskbar": [
+      { "version": "1.1.3", "date": "2026-12-12", "items": [
+        { "title": "Four new buddies", "text": "Meet the penguin, the bunny, the baby dragon and the axolotl. Pick one in settings under Taskbar buddy, or right-click your buddy." }
+      ] },
       { "version": "1.1.2", "date": "2026-12-12", "items": [
         { "title": "Stays out of your films and games", "text": "The taskbar now always hides under a full-screen film or game, even when a maximised window sits on the screen next to it." }
       ] },
