@@ -305,7 +305,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>New: Ninja Updater</b> <span>· drivers, Windows and app updates in one place, reticle game packs,ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, settings backups, a taskbar that stays out of your films, and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: Ninja Updater + Ninja Reticle 1.3</b> <span>· drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -322,6 +322,16 @@
           <li><b>Drivers and Windows</b>Tells you when NVIDIA has a newer Game Ready driver than yours, how many Windows updates are waiting, and how old your BIOS is.</li>
           <li><b>Every app's updates</b>Finds the apps on your PC with a newer version and updates them quietly, one at a time or all at once.</li>
           <li><b>Ready for gaming</b>Catches a screen stuck at 60 Hz, memory running below its speed, Game Mode, background recording and your power plan, and fixes the quick ones in one click.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-reticle-130">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-reticle/icon.png" alt="" width="40" height="40"><div><h3>Ninja Reticle <span class="ver">1.3.0</span></h3><span class="tag">Big update</span></div><a class="btn sm" href="#ninja-reticle" data-close>View app</a></div>
+        <ul>
+          <li><b>Hide while aiming</b>The reticle gets out of the way while you hold right click, so the game&apos;s own sight takes over.</li>
+          <li><b>Saved looks</b>Up to three looks per game, like a small dot for snipers and a bigger cross up close, switched in game with a hotkey.</li>
+          <li><b>Spread when firing</b>Opens up while you hold left click, like a real crosshair, and closes again when you stop.</li>
+          <li><b>New shapes and a second layer</b>Chevron, Circle + cross and Square, plus a second shape on top: a dot inside a circle, a cross inside a square.</li>
+          <li><b>Rainbow and Pulse</b>A reticle that slowly goes round every colour or gently fades, and pops in when you switch it on. All of this is in Ninja Toolbox 1.0.3 too.</li>
         </ul>
       </section>
       <section class="upd-app" id="upd-ninja-reticle-120">
@@ -460,7 +470,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-12c:ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-12d:ninja-reticle-1.3.0+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -650,9 +660,9 @@ const DL = `https://github.com/${REPO}/releases/download/`;
 // On load the site also reads the live releases, so new apps, versions and screenshots show up on their own.
 const APPS = [
   {
-    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.2",
+    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.3",
     summary: "Everything for FiveM in one app: launcher, recording, boost, stats and more",
-    setup: "NinjaToolbox-Setup-1.0.2.exe", admin: true,
+    setup: "NinjaToolbox-Setup-1.0.3.exe", admin: true,
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-toolbox/20261006012709-${n}.png`),
     body: `Everything you use for FiveM, in one app. Save your servers and join with one click, or press PLAY to boost your PC, show your stats, start instant replay and connect in one go. Clear FiveM's cache when the game gets stuck loading.
 
@@ -748,13 +758,13 @@ Your login stays on your PC (the password is encrypted). Silent IPTV is a player
 It opens like an app from your phone's home screen (nothing to install from an app store). Every connection needs your access code, wrong guesses lock it out, and the PC shows a pop-up whenever a new phone connects. It can keep the PC awake so it's always reachable, and with a smart plug and Alexa or Google Home you can even turn it on. Remote access stays off until you switch it on.`
   },
   {
-    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.2.0",
+    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.3.0",
     summary: "Your own reticle on any game: on when it opens, off when it closes",
-    setup: "NinjaReticle-Setup-1.2.0.exe",
+    setup: "NinjaReticle-Setup-1.3.0.exe",
     shots: [1,2,3].map(n => `screenshots/ninja-reticle/20261006053412-${n}.png`),
     body: `Put your own reticle on top of any game. Add your games once and Ninja Reticle does the rest: it switches on when a game opens and off when it closes, and hides while you alt-tab to Discord or your browser. Turn it on or off any time with the big switch, the tray icon or a hotkey that works in game.
 
-Every game gets its own reticle. Start from a preset or build one: cross, dot, circle, T or X, any colour, length, thickness, gap and opacity, a black outline and a centre dot. Nudge it for games whose aim point isn't dead centre, and test it on screen without a game. Works with games in borderless or windowed mode.`
+Every game gets its own reticle. Start from a preset or build one: cross, dot, circle, T, X, chevron, circle + cross or square, with an optional second shape on top, any colour, length, thickness, gap and opacity, a black outline and a centre dot. Nudge it for games whose aim point isn't dead centre, and test it on screen without a game. Works with games in borderless or windowed mode.`
   },
   {
     slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.1",
