@@ -23,6 +23,10 @@
       ] }
     ],
     "Ninja Toolbox": [
+      { "version": "1.0.3", "date": "2026-12-12", "items": [
+        { "title": "Reticle that moves with you", "text": "On the Reticle page: hide it while you aim (right click), let it spread while you fire (left click), and save up to three looks per game to switch between with a hotkey." },
+        { "title": "New shapes and colours", "text": "Chevron, Circle + cross and Square, a second shape on top, and Rainbow and Pulse colours." }
+      ] },
       { "version": "1.0.2", "date": "2026-12-12", "items": [
         { "title": "Reticle game packs", "text": "On the Reticle page, press Add game → Game packs to add Call of Duty, Fortnite, Apex, GTA, FiveM and more, each with a reticle made for it. It switches on by itself when the game opens." }
       ] },
@@ -43,6 +47,13 @@
       ] }
     ],
     "Ninja Reticle": [
+      { "version": "1.3.0", "date": "2026-12-12", "items": [
+        { "title": "Hide while aiming", "text": "Turn it on for a game and the reticle gets out of the way while you hold right click, so the game's own sight takes over." },
+        { "title": "Saved looks", "text": "Save up to three looks per game, like a small dot for snipers and a bigger cross up close, and switch in game with the Next look hotkey (set it in Options)." },
+        { "title": "Spread when firing", "text": "The reticle opens up while you hold left click, like a real crosshair, and closes again when you stop." },
+        { "title": "New shapes and a second layer", "text": "Chevron, Circle + cross and Square, plus a second shape on top: a dot inside a circle, a cross inside a square, and more." },
+        { "title": "Rainbow and Pulse", "text": "A reticle that slowly goes round every colour, or gently fades in and out. It also pops in when you switch it on and shrinks away when you switch it off." }
+      ] },
       { "version": "1.2.0", "date": "2026-12-12", "items": [
         { "title": "Game packs", "text": "Press Add game → Game packs and pick your game: Call of Duty, Fortnite, Apex, PUBG, Rust, GTA, FiveM and 10 more. Each one comes with a reticle made for that game and switches on by itself when the game opens." },
         { "title": "Already have the game?", "text": "Pick its pack and it just gets the new look, keeping your aim-point nudge." }
