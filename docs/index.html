@@ -305,7 +305,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>Every Ninja app updated</b> <span>· ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, settings backups, a taskbar that stays out of your films, and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: Ninja Updater</b> <span>· drivers, Windows and app updates in one place, reticle game packs,ratings and settings backups in Dojo Apps, vertical clips in Ninja Recording, FPS history in Ninja Stats, reticle codes, Play with Boost, settings backups, a taskbar that stays out of your films, and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -316,6 +316,21 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-updater-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-updater/icon.png" alt="" width="40" height="40"><div><h3>Ninja Updater <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-updater" data-close>View app</a></div>
+        <ul>
+          <li><b>Drivers and Windows</b>Tells you when NVIDIA has a newer Game Ready driver than yours, how many Windows updates are waiting, and how old your BIOS is.</li>
+          <li><b>Every app's updates</b>Finds the apps on your PC with a newer version and updates them quietly, one at a time or all at once.</li>
+          <li><b>Ready for gaming</b>Catches a screen stuck at 60 Hz, memory running below its speed, Game Mode, background recording and your power plan, and fixes the quick ones in one click.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-reticle-120">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-reticle/icon.png" alt="" width="40" height="40"><div><h3>Ninja Reticle <span class="ver">1.2.0</span></h3><span class="tag">Update</span></div><a class="btn sm" href="#ninja-reticle" data-close>View app</a></div>
+        <ul>
+          <li><b>Game packs</b>Press Add game → Game packs and pick your game: Call of Duty, Fortnite, Apex, PUBG, Rust, GTA, FiveM and 10 more, each with a reticle made for it. It switches on by itself when the game opens.</li>
+          <li><b>In Ninja Toolbox too</b>Ninja Toolbox 1.0.2 gets the same game packs on its Reticle page.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-taskbar-112">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-taskbar/icon.png" alt="" width="40" height="40"><div><h3>Ninja Taskbar <span class="ver">1.1.2</span></h3><span class="tag">Fix</span></div><a class="btn sm" href="#ninja-taskbar" data-close>View app</a></div>
         <ul>
@@ -445,7 +460,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-12b:ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-12c:ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -635,9 +650,9 @@ const DL = `https://github.com/${REPO}/releases/download/`;
 // On load the site also reads the live releases, so new apps, versions and screenshots show up on their own.
 const APPS = [
   {
-    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.1",
+    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.2",
     summary: "Everything for FiveM in one app: launcher, recording, boost, stats and more",
-    setup: "NinjaToolbox-Setup-1.0.1.exe", admin: true,
+    setup: "NinjaToolbox-Setup-1.0.2.exe", admin: true,
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-toolbox/20261006012709-${n}.png`),
     body: `Everything you use for FiveM, in one app. Save your servers and join with one click, or press PLAY to boost your PC, show your stats, start instant replay and connect in one go. Clear FiveM's cache when the game gets stuck loading.
 
@@ -733,9 +748,9 @@ Your login stays on your PC (the password is encrypted). Silent IPTV is a player
 It opens like an app from your phone's home screen (nothing to install from an app store). Every connection needs your access code, wrong guesses lock it out, and the PC shows a pop-up whenever a new phone connects. It can keep the PC awake so it's always reachable, and with a smart plug and Alexa or Google Home you can even turn it on. Remote access stays off until you switch it on.`
   },
   {
-    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.1.0",
+    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.2.0",
     summary: "Your own reticle on any game: on when it opens, off when it closes",
-    setup: "NinjaReticle-Setup-1.1.0.exe",
+    setup: "NinjaReticle-Setup-1.2.0.exe",
     shots: [1,2,3].map(n => `screenshots/ninja-reticle/20261006053412-${n}.png`),
     body: `Put your own reticle on top of any game. Add your games once and Ninja Reticle does the rest: it switches on when a game opens and off when it closes, and hides while you alt-tab to Discord or your browser. Turn it on or off any time with the big switch, the tray icon or a hotkey that works in game.
 
@@ -810,9 +825,9 @@ New in 1.1.0: the taskbar and Start menu are now their own app, Ninja Taskbar, w
 Replaces the separate Silent Flow and Ninja Browser apps, and keeps their settings. No account, and nothing is sent anywhere.`
   },
   {
-    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.1",
+    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.2",
     summary: "Your own taskbar and Start menu on every screen, with window previews, widgets and an animated buddy",
-    setup: "NinjaTaskbar-Setup-1.1.1.exe",
+    setup: "NinjaTaskbar-Setup-1.1.2.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-taskbar/20261210233000-${n}.png`),
     body: `Your own taskbar and Start menu for Windows. Ninja Taskbar replaces Windows' taskbar with one you style your way, on every screen, and adds a new Start menu that searches your apps, files, settings and the web. Turn it off or exit any time and Windows' own taskbar comes straight back, exactly as it was.
 
@@ -830,6 +845,22 @@ Replaces the separate Silent Flow and Ninja Browser apps, and keeps their settin
 New in 1.1.0: the taskbar buddy, window previews, widgets, app groups, folder and website pins, progress and alerts, a look for each screen, Start layouts and smarter search, profiles, share codes and backups, plus a settings window with a side menu that opens where you left it.
 
 No account. Your settings and pins stay on your PC; only the weather widget (when you turn it on) asks Open-Meteo for your town's weather.`
+  },
+  {
+    slug: "ninja-updater", name: "Ninja Updater", category: "Tools", version: "1.0.0",
+    summary: "Drivers, Windows, app updates and gaming settings checked in one place",
+    setup: "NinjaUpdater-Setup-1.0.0.exe",
+    shots: [1,2,3].map(n => `screenshots/ninja-updater/20261212160000-${n}.png`),
+    body: `Keep your PC ready for gaming. Ninja Updater checks everything that keeps your games running smoothly and shows you what to do, all on one page.
+
+- Graphics driver: tells you when NVIDIA has a newer Game Ready driver than yours (for AMD and Intel, how old yours is), and opens the NVIDIA app, AMD Software or the right download page
+- Windows Update: how many updates are waiting, and whether a restart is needed to finish them
+- Every app's updates: finds apps with a newer version and updates them quietly, one at a time or all at once (through winget, Windows' own app installer)
+- BIOS: your motherboard and how old its BIOS is, with a link to your board maker's downloads
+- Ready for gaming: catches a screen stuck at 60 Hz when it can do 144 Hz or more, Game Mode, background recording, your power plan, GPU scheduling, memory running below its rated speed (XMP/EXPO) and drives running out of room
+- One click: Fix the quick ones sorts out the Windows settings in one go
+
+Nothing changes on your PC until you press a button. It only reads your PC; the only things it asks online are NVIDIA's driver list, Windows Update and winget.`
   },
   {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.1",
