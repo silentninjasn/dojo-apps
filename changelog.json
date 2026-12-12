@@ -57,6 +57,9 @@
       ] }
     ],
     "Ninja Taskbar": [
+      { "version": "1.1.2", "date": "2026-12-12", "items": [
+        { "title": "Stays out of your films and games", "text": "The taskbar now always hides under a full-screen film or game, even when a maximised window sits on the screen next to it." }
+      ] },
       { "version": "1.1.1", "date": "2026-12-12", "items": [
         { "title": "Back up your taskbar", "text": "Dojo Apps can now back up your taskbar settings (and every Ninja app's) to your account and restore them on a new PC." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in settings lets you support Ninja Apps." }
