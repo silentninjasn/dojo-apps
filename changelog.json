@@ -82,6 +82,12 @@
         { "title": "Back up your widgets", "text": "Dojo Apps can now back up your widget layouts (and every Ninja app's settings) to your account and restore them on a new PC." }
       ] }
     ],
+    "Ninja Updater": [
+      { "version": "1.1.0", "date": "2026-12-12", "items": [
+        { "title": "Checks every week", "text": "Ninja Updater now waits in the tray and checks once a week. When there's a new NVIDIA driver, Windows update or app update, you get a notification. Click it to see what's new." },
+        { "title": "Only new things", "text": "It won't tell you about the same update twice. Switch weekly checks off any time with the switch at the top." }
+      ] }
+    ],
     "Ninja Taskbar": [
       { "version": "1.1.2", "date": "2026-12-12", "items": [
         { "title": "Stays out of your films and games", "text": "The taskbar now always hides under a full-screen film or game, even when a maximised window sits on the screen next to it." }
