@@ -23,6 +23,9 @@
       ] }
     ],
     "Ninja Toolbox": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Reticle game packs", "text": "On the Reticle page, press Add game → Game packs to add Call of Duty, Fortnite, Apex, GTA, FiveM and more, each with a reticle made for it. It switches on by itself when the game opens." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "Session history", "text": "The stats overlay now remembers how each session ran (FPS, 1% lows, temperatures)." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
@@ -40,6 +43,10 @@
       ] }
     ],
     "Ninja Reticle": [
+      { "version": "1.2.0", "date": "2026-12-12", "items": [
+        { "title": "Game packs", "text": "Press Add game → Game packs and pick your game: Call of Duty, Fortnite, Apex, PUBG, Rust, GTA, FiveM and 10 more. Each one comes with a reticle made for that game and switches on by itself when the game opens." },
+        { "title": "Already have the game?", "text": "Pick its pack and it just gets the new look, keeping your aim-point nudge." }
+      ] },
       { "version": "1.1.0", "date": "2026-12-12", "items": [
         { "title": "Reticle codes", "text": "Copy your reticle as a code and paste it in Discord, or press Paste code to use a friend's. Each game keeps its own aim-point nudge." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
