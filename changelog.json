@@ -1,6 +1,28 @@
 {
   "apps": {
+    "Dojo Apps": [
+      { "version": "1.2.4", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] }
+    ],
+    "Ninja Free Games": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] }
+    ],
+    "Ninja Sensitivity": [
+      { "version": "1.0.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] }
+    ],
     "Ninja Recording": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.0", "date": "2026-12-12", "items": [
         { "title": "Make it vertical", "text": "Turn any clip into a 9:16 video for TikTok, YouTube Shorts and Reels in one click: your game in the middle, a blurred background around it. Find it under Share." },
         { "title": "What's new, right here", "text": "After an update, this window shows what changed. You'll only see it once per update." },
@@ -8,6 +30,10 @@
       ] }
     ],
     "Ninja Boost": [
+      { "version": "1.0.4", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.3", "date": "2026-12-12", "items": [
         { "title": "Works with Ninja Library", "text": "Press Play on a game in Ninja Library and it starts through Ninja Boost with that game's boost, when you've set it up here." },
         { "title": "Ninja Stats knows when you're boosted", "text": "Ninja Stats' new History page compares your FPS with and without a boost." },
@@ -15,6 +41,10 @@
       ] }
     ],
     "Ninja Stats": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.0", "date": "2026-12-12", "items": [
         { "title": "History", "text": "Every gaming session is saved: game, how long, average FPS, 1% lows and top temperatures, with an FPS chart for each one." },
         { "title": "Boost vs no boost", "text": "See how much faster each game runs with Ninja Boost: average FPS with a boost vs without, side by side." },
@@ -23,6 +53,10 @@
       ] }
     ],
     "Ninja Toolbox": [
+      { "version": "1.0.5", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.4", "date": "2026-12-12", "items": [
         { "title": "Works with your controller", "text": "On the Reticle page, Hide while aiming and Spread when firing now follow your controller too: L2 aims, R2 fires. PlayStation and Xbox controllers." },
         { "title": "Instant on and off", "text": "The reticle now switches on or off the moment you press the hotkey." }
@@ -40,17 +74,29 @@
       ] }
     ],
     "Ninja Wallpaper Editor": [
+      { "version": "1.1.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.1", "date": "2026-12-12", "items": [
         { "title": "Wide ninja sets", "text": "The Ninja Realistic and Ninja Loop sets are now made for three landscape screens, so the right screen carries on from your main one." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
       ] }
     ],
     "ShadowDesk": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps." }
       ] }
     ],
     "Ninja Reticle": [
+      { "version": "1.3.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.3.1", "date": "2026-12-12", "items": [
         { "title": "Works with your controller", "text": "Hide while aiming and Spread when firing now follow your controller too: L2 aims, R2 fires. PlayStation (DualSense, DualShock 4) and Xbox controllers, including through Steam. Turn it off with Controller too." },
         { "title": "Instant on and off", "text": "The reticle now switches on or off the moment you press the hotkey." }
@@ -72,23 +118,39 @@
       ] }
     ],
     "Silent IPTV": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps." }
       ] }
     ],
     "Ninja Widget": [
+      { "version": "1.1.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." },
         { "title": "Back up your widgets", "text": "Dojo Apps can now back up your widget layouts (and every Ninja app's settings) to your account and restore them on a new PC." }
       ] }
     ],
     "Ninja Updater": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.0", "date": "2026-12-12", "items": [
         { "title": "Checks every week", "text": "Ninja Updater now waits in the tray and checks once a week. When there's a new NVIDIA driver, Windows update or app update, you get a notification. Click it to see what's new." },
         { "title": "Only new things", "text": "It won't tell you about the same update twice. Switch weekly checks off any time with the switch at the top." }
       ] }
     ],
     "Ninja Taskbar": [
+      { "version": "1.1.4", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.3", "date": "2026-12-12", "items": [
         { "title": "Four new buddies", "text": "Meet the penguin, the bunny, the baby dragon and the axolotl. Pick one in settings under Taskbar buddy, or right-click your buddy." }
       ] },
@@ -101,34 +163,58 @@
       ] }
     ],
     "Silent Vault": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button in the title bar lets you support Ninja Apps. Your vault is never part of backups: it stays on your PC." }
       ] }
     ],
     "Ninja Library": [
+      { "version": "1.1.1", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.0", "date": "2026-12-12", "items": [
         { "title": "Play with Ninja Boost", "text": "Games you've set up in Ninja Boost now start through it when you press Play, so they get their boost, and everything comes back when you're done." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
       ] }
     ],
     "Ninja Control": [
+      { "version": "1.1.3", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.2", "date": "2026-12-12", "items": [
         { "title": "Back up your setup", "text": "Dojo Apps can now back up Ninja Control and window animation settings to your account and restore them on a new PC." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
       ] }
     ],
     "Silent Editing": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "Credits", "text": "FFmpeg's licence and source details now come with the app." },
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
       ] }
     ],
     "Ninja Cam": [
+      { "version": "1.0.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.0.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button lets you support Ninja Apps." }
       ] }
     ],
     "GOXMIXER": [
+      { "version": "1.1.2", "date": "2026-12-12", "items": [
+        { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
+        { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
+      ] },
       { "version": "1.1.1", "date": "2026-12-12", "items": [
         { "title": "What's new and a tip jar", "text": "Updates now show what changed, and a heart button next to Discord lets you support Ninja Apps." }
       ] }
