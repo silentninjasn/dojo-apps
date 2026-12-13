@@ -526,7 +526,7 @@
     <div class="ctas">
       <a class="btn gold" href="#pricing">Start your free trial</a>
       <a class="btn" href="#apps">See the apps</a>
-      <a class="btn" id="hero-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.2.3.exe">
+      <a class="btn" id="hero-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.2.4.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         Get Dojo Apps
       </a>
@@ -626,7 +626,7 @@
         <h2>Get them all with Dojo Apps</h2>
         <p>Dojo Apps is the home of every Ninja app. Install any app in one click, get updates as soon as they're out, and open your apps from a small desktop widget.</p>
       </div>
-      <a class="btn gold" id="store-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.2.3.exe">
+      <a class="btn gold" id="store-dl" href="https://github.com/silentninjasn/dojo-apps/releases/download/dojo-apps/DojoApps-Setup-1.2.4.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
         Download Dojo Apps
       </a>
@@ -696,9 +696,9 @@ const DL = `https://github.com/${REPO}/releases/download/`;
 // On load the site also reads the live releases, so new apps, versions and screenshots show up on their own.
 const APPS = [
   {
-    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.4",
+    slug: "ninja-toolbox", name: "Ninja Toolbox", category: "Gaming", version: "1.0.5",
     summary: "Everything for FiveM in one app: launcher, recording, boost, stats and more",
-    setup: "NinjaToolbox-Setup-1.0.4.exe", admin: true,
+    setup: "NinjaToolbox-Setup-1.0.5.exe", admin: true,
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-toolbox/20261006012709-${n}.png`),
     body: `Everything you use for FiveM, in one app. Save your servers and join with one click, or press PLAY to boost your PC, show your stats, start instant replay and connect in one go. Clear FiveM's cache when the game gets stuck loading.
 
@@ -709,9 +709,9 @@ Keep jobs and locations with screenshots, postals, what you need and every step.
 Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come over automatically. Runs as administrator (needed for the FPS counter).`
   },
   {
-    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.1.0",
+    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.1.1",
     summary: "Record, replay and share your best gaming moments",
-    setup: "NinjaRecording-Setup-1.1.0.exe",
+    setup: "NinjaRecording-Setup-1.1.1.exe",
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-recording/20261006012709-${n}.png`),
     body: `Never miss a moment. Ninja Recording records your games with sound, keeps instant replay running in the background so you can save the last few minutes with a hotkey, and keeps every clip in one tidy library.
 
@@ -725,9 +725,9 @@ Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come ove
 - Starts with Windows, ready for your hotkeys`
   },
   {
-    slug: "ninja-boost", name: "Ninja Boost", category: "Gaming", version: "1.0.3",
+    slug: "ninja-boost", name: "Ninja Boost", category: "Gaming", version: "1.0.4",
     summary: "One-click gaming mode: closes apps, opens your setup",
-    setup: "NinjaBoost-Setup-1.0.3.exe",
+    setup: "NinjaBoost-Setup-1.0.4.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-boost/20261006012709-${n}.png`),
     body: `One click before you play. Ninja Boost gets everything you don't need out of the way, opens your game, Discord and every other program you use, puts each window exactly where you want it, and when you're done it puts your PC back exactly how it was.
 
@@ -747,9 +747,9 @@ Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come ove
 - Support and Discord sign-in built in`
   },
   {
-    slug: "ninja-stats", name: "Ninja Stats", category: "Gaming", version: "1.1.0",
+    slug: "ninja-stats", name: "Ninja Stats", category: "Gaming", version: "1.1.1",
     summary: "Live FPS, frame times, temps and usage on top of your games",
-    setup: "NinjaStats-Setup-1.1.0.exe", admin: true,
+    setup: "NinjaStats-Setup-1.1.1.exe", admin: true,
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-stats/20261006012709-${n}.png`),
     body: `A live performance overlay for your games. See FPS, frame time, 1% lows and a frame time graph, plus CPU and GPU usage, temperatures, clocks and power, RAM and VRAM, and your internet: download and upload speed and ping, right on top of whatever you're playing.
 
@@ -758,18 +758,18 @@ Make it yours: pick which stats show and in what order, rename them, choose font
 Works with DirectX 9 to 12, Vulkan and OpenGL in borderless or windowed mode. Runs as administrator (needed to read frame timings and sensors). CPU temperature uses the signed PawnIO driver, which the installer can add for you.`
   },
   {
-    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.1.1",
+    slug: "ninja-wallpaper-editor", name: "Ninja Wallpaper Editor", category: "Tools", version: "1.1.2",
     summary: "A wallpaper for every screen: pictures, videos, a gallery, an editor and a slideshow",
-    setup: "NinjaWallpaperEditor-Setup-1.1.1.exe",
+    setup: "NinjaWallpaperEditor-Setup-1.1.2.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-wallpaper-editor/20261211190000-${n}.png`),
     body: `Give every screen its own wallpaper. Ninja Wallpaper Editor shows all your monitors (portrait ones too) laid out the way Windows has them. Click a screen, or drop a file on it, and pick a picture, a video or a GIF.
 
 Start from the built-in gallery (animated ninja scenes that line up across three screens), edit any picture (zoom, blur, brightness, colour, tint, dim), spread one picture across all your screens, run a slideshow with a soft fade, or switch wallpapers for day and night. Videos loop behind your desktop icons with your own speed, dim and sound, and pause when a game covers the screen, while you play, on battery or when you're away, so they don't cost you FPS. Put your wallpaper on the lock screen and share your setup with a code.`
   },
   {
-    slug: "silent-iptv", name: "Silent IPTV", category: "Media", version: "1.0.1",
+    slug: "silent-iptv", name: "Silent IPTV", category: "Media", version: "1.0.2",
     summary: "Watch your own IPTV with favorites, a TV guide and reminders",
-    setup: "SilentIPTV-Setup-1.0.1.exe",
+    setup: "SilentIPTV-Setup-1.0.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-iptv/20261006191544-${n}.png`),
     body: `Watch your own IPTV on your PC. Add the Xtream Codes login or M3U link your provider gave you, and your channels show up sorted into their categories, each with what's on now.
 
@@ -784,9 +784,9 @@ For the best picture it always takes the highest quality your provider offers, o
 Your login stays on your PC (the password is encrypted). Silent IPTV is a player: it doesn't come with any channels, it plays what your own IPTV provider gives you.`
   },
   {
-    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.0.1",
+    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.0.2",
     summary: "Control your PC from your phone, from anywhere, like TeamViewer",
-    setup: "ShadowDesk-Setup-1.0.1.exe", admin: true,
+    setup: "ShadowDesk-Setup-1.0.2.exe", admin: true,
     adminNote: "Asks for administrator when it starts. Windows needs this so your phone can end or pause any app and type into admin windows.",
     shots: [],
     body: `Control your PC from your phone, from anywhere, like TeamViewer. Your PC gets a ShadowDesk ID: type it on your phone with your access code and you're in. Pick which monitor to see and control, use the mouse and keyboard, see everything that's running and close, end or pause it, and lock, sleep, restart or shut down the PC.
@@ -794,18 +794,18 @@ Your login stays on your PC (the password is encrypted). Silent IPTV is a player
 It opens like an app from your phone's home screen (nothing to install from an app store). Every connection needs your access code, wrong guesses lock it out, and the PC shows a pop-up whenever a new phone connects. It can keep the PC awake so it's always reachable, and with a smart plug and Alexa or Google Home you can even turn it on. Remote access stays off until you switch it on.`
   },
   {
-    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.3.1",
+    slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.3.2",
     summary: "Your own reticle on any game: on when it opens, off when it closes",
-    setup: "NinjaReticle-Setup-1.3.1.exe",
+    setup: "NinjaReticle-Setup-1.3.2.exe",
     shots: [1,2,3].map(n => `screenshots/ninja-reticle/20261006053412-${n}.png`),
     body: `Put your own reticle on top of any game. Add your games once and Ninja Reticle does the rest: it switches on when a game opens and off when it closes, and hides while you alt-tab to Discord or your browser. Turn it on or off any time with the big switch, the tray icon or a hotkey that works in game.
 
 Every game gets its own reticle. Start from a preset or build one: cross, dot, circle, T, X, chevron, circle + cross or square, with an optional second shape on top, any colour, length, thickness, gap and opacity, a black outline and a centre dot. Nudge it for games whose aim point isn't dead centre, and test it on screen without a game. Works with games in borderless or windowed mode.`
   },
   {
-    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.1",
+    slug: "ninja-widget", name: "Ninja Widget", category: "Tools", version: "1.1.2",
     summary: "Desktop widgets you style your way: clock, weather, PC stats, Discord, Steam games, batteries and more",
-    setup: "NinjaWidget-Setup-1.1.1.exe",
+    setup: "NinjaWidget-Setup-1.1.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-widget/20261007012934-${n}.png`),
     body: `Put the things you check all day right on your desktop: 27 widgets you can style your way, on any screen.
 
@@ -818,9 +818,9 @@ Every game gets its own reticle. Start from a preset or build one: cross, dot, c
 Make every widget yours: pick a theme or choose your own colours, see-through level, font, corners and outline. Press Edit layout to drag widgets anywhere and resize them.`
   },
   {
-    slug: "silent-vault", name: "Silent Vault", category: "Tools", version: "1.0.1",
+    slug: "silent-vault", name: "Silent Vault", category: "Tools", version: "1.0.2",
     summary: "Your own encrypted password vault: logins, cards, 2FA codes and notes, kept only on your PC",
-    setup: "SilentVault-Setup-1.0.1.exe",
+    setup: "SilentVault-Setup-1.0.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-vault/20261018130721-${n}.png`),
     body: `Keep your passwords and private information safe in your own vault. Silent Vault stores your logins, cards, identities and secure notes in one encrypted file on your PC, locked with a master password only you know.
 
@@ -837,9 +837,9 @@ Make every widget yours: pick a theme or choose your own colours, see-through le
 Strong encryption (AES-256), and nothing ever leaves your PC: no account, no cloud, nothing is sent anywhere. Keep your master password and recovery key safe, because nobody else can open your vault, not even us.`
   },
   {
-    slug: "ninja-library", name: "Ninja Library", category: "Gaming", version: "1.1.0",
+    slug: "ninja-library", name: "Ninja Library", category: "Gaming", version: "1.1.1",
     summary: "All your games from every launcher in one place, with cover art and play time, plus your apps, files and sites",
-    setup: "NinjaLibrary-Setup-1.1.0.exe",
+    setup: "NinjaLibrary-Setup-1.1.1.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-library/20261018140917-${n}.png`),
     body: `All your games in one place. Ninja Library finds the games you have installed in Steam, Epic Games, GOG, Ubisoft, EA, Battle.net, Riot, Rockstar and FiveM, and puts them on one shelf with their box art, ready to play with one click.
 
@@ -853,9 +853,9 @@ Strong encryption (AES-256), and nothing ever leaves your PC: no account, no clo
 Ninja Library only reads your launchers' own lists of installed games; it never changes them. Everything stays on your PC: no account, and the only thing it looks up online is box art from Steam's public store (you can switch that off).`
   },
   {
-    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.2",
+    slug: "ninja-control", name: "Ninja Control", category: "Tools", version: "1.1.3",
     summary: "Make Windows yours: window animations, browser new tab, Task Manager, file explorer and Windows colours, all themeable",
-    setup: "NinjaControl-Setup-1.1.2.exe",
+    setup: "NinjaControl-Setup-1.1.3.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-control/20261210233000-${n}.png`),
     body: `Make Windows yours, all in one app. Ninja Control brings together window animations, a custom browser new tab, a themed Task Manager, a file explorer and a Settings hub, and every part can be styled your way.
 
@@ -871,9 +871,9 @@ New in 1.1.0: the taskbar and Start menu are now their own app, Ninja Taskbar, w
 Replaces the separate Silent Flow and Ninja Browser apps, and keeps their settings. No account, and nothing is sent anywhere.`
   },
   {
-    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.3",
+    slug: "ninja-taskbar", name: "Ninja Taskbar", category: "Tools", version: "1.1.4",
     summary: "Your own taskbar and Start menu on every screen, with window previews, widgets and an animated buddy",
-    setup: "NinjaTaskbar-Setup-1.1.3.exe",
+    setup: "NinjaTaskbar-Setup-1.1.4.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/ninja-taskbar/20261210233000-${n}.png`),
     body: `Your own taskbar and Start menu for Windows. Ninja Taskbar replaces Windows' taskbar with one you style your way, on every screen, and adds a new Start menu that searches your apps, files, settings and the web. Turn it off or exit any time and Windows' own taskbar comes straight back, exactly as it was.
 
@@ -893,9 +893,9 @@ New in 1.1.0: the taskbar buddy, window previews, widgets, app groups, folder an
 No account. Your settings and pins stay on your PC; only the weather widget (when you turn it on) asks Open-Meteo for your town's weather.`
   },
   {
-    slug: "ninja-updater", name: "Ninja Updater", category: "Tools", version: "1.1.0",
+    slug: "ninja-updater", name: "Ninja Updater", category: "Tools", version: "1.1.1",
     summary: "Drivers, Windows, app updates and gaming settings checked in one place",
-    setup: "NinjaUpdater-Setup-1.1.0.exe",
+    setup: "NinjaUpdater-Setup-1.1.1.exe",
     shots: [1,2,3].map(n => `screenshots/ninja-updater/20261212160000-${n}.png`),
     body: `Keep your PC ready for gaming. Ninja Updater checks everything that keeps your games running smoothly and shows you what to do, all on one page.
 
@@ -910,9 +910,9 @@ No account. Your settings and pins stay on your PC; only the weather widget (whe
 Nothing changes on your PC until you press a button. It only reads your PC; the only things it asks online are NVIDIA's driver list, Windows Update and winget.`
   },
   {
-    slug: "ninja-free-games", name: "Ninja Free Games", category: "Gaming", version: "1.0.0",
+    slug: "ninja-free-games", name: "Ninja Free Games", category: "Gaming", version: "1.0.1",
     summary: "Every free game from Epic, Steam, GOG and more in one list, with a heads-up when new ones turn up",
-    setup: "NinjaFreeGames-Setup-1.0.0.exe",
+    setup: "NinjaFreeGames-Setup-1.0.1.exe",
     shots: [1,2].map(n => `screenshots/ninja-free-games/20261212190000-${n}.png`),
     body: `Never miss a free game. Ninja Free Games puts every game you can claim for free right now in one list, from Epic, Steam, GOG, itch.io, Ubisoft and more, and tells you when new ones turn up. Claim them before they end and they're yours to keep.
 
@@ -926,9 +926,9 @@ Nothing changes on your PC until you press a button. It only reads your PC; the 
 Free games data from GamerPower (gamerpower.com). Coming next from the Epic Games Store.`
   },
   {
-    slug: "ninja-sensitivity", name: "Ninja Sensitivity", category: "Gaming", version: "1.0.0",
+    slug: "ninja-sensitivity", name: "Ninja Sensitivity", category: "Gaming", version: "1.0.1",
     summary: "Convert your sensitivity between games and DPIs, and test your mouse's real DPI and polling rate",
-    setup: "NinjaSensitivity-Setup-1.0.0.exe",
+    setup: "NinjaSensitivity-Setup-1.0.1.exe",
     shots: [1].map(n => `screenshots/ninja-sensitivity/20261212190000-${n}.png`),
     body: `Same aim in every game. Put in the sensitivity you're used to and Ninja Sensitivity gives you the one that feels exactly the same in another game, even if you change your mouse DPI.
 
@@ -940,9 +940,9 @@ Free games data from GamerPower (gamerpower.com). Coming next from the Epic Game
 
 Mouse numbers are exact. Controller sensitivity can't be carried between games (each game uses its own stick curve), and the app says so.`
   },  {
-    slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.1",
+    slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.2",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
-    setup: "SilentEditing-Setup-1.0.1.exe",
+    setup: "SilentEditing-Setup-1.0.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/silent-editing/20261023111016-${n}.png`),
     body: `Edit your videos the easy way. Silent Editing is a full video editor with a timeline like Premiere: drop your clips in, cut them, add titles, music and effects, and export a finished MP4 for YouTube, TikTok, Shorts or Instagram.
 
@@ -958,9 +958,9 @@ Mouse numbers are exact. Controller sensitivity can't be carried between games (
 Your videos never leave your PC: no account and no uploads. The only download is the speech model for auto captions, the first time you use them.`
   },
   {
-    slug: "ninja-cam", name: "Ninja Cam", category: "Media", version: "1.0.1",
+    slug: "ninja-cam", name: "Ninja Cam", category: "Media", version: "1.0.2",
     summary: "Any background, Snapchat-style face stickers, or a realistic character that copies your face, in Discord, OBS, Zoom and more",
-    setup: "NinjaCam-Setup-1.0.1.exe",
+    setup: "NinjaCam-Setup-1.0.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-cam/20261024160618-${n}.png`),
     body: `Change your camera background to anything, add Snapchat-style face stickers, or become a realistic character that copies your face. Ninja Cam adds a camera called "Ninja Cam" that works in Discord, OBS, Zoom, Teams, Google Meet and any browser, and what people see is whatever you set up here.
 
