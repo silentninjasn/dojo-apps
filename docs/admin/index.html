@@ -145,7 +145,7 @@
     <a href="https://bsky.app/" target="_blank" rel="noopener"><b>🦋</b>Bluesky</a>
   </div>
 
-  <h2>WHO DOWNLOADED</h2>
+  <h2>PEOPLE · DOWNLOADS &amp; TIME USED</h2>
   <div class="list" id="who"><div class="empty">Loading…</div></div>
 
   <h2>LATEST ACTIVITY</h2>
@@ -245,8 +245,9 @@ function render(d) {
   if (!apps.children.length) empty(apps, "No downloads yet (yours aren't counted).");
 }
 
-// Who downloaded what: one row per person with their apps as chips; tap for each app's date and where it came from.
+// Everyone (never you): one row per person with their apps as chips; tap for each app's time used, days and download.
 let showAllWho = false;
+const hm = (m) => (m < 60 ? `${m} min` : m % 60 === 0 || m >= 600 ? `${Math.floor(m / 60)} h` : `${Math.floor(m / 60)} h ${m % 60} min`);
 function chip(icon, text) {
   const c = document.createElement("span"); c.className = "chip";
   if (icon && icon.startsWith("https://")) { const i = document.createElement("img"); i.src = icon; i.alt = ""; c.append(i); }
@@ -257,7 +258,8 @@ function renderWho(dl) {
   const who = dl?.who || [];
   for (const p of showAllWho ? who : who.slice(0, 8)) {
     const wrap = document.createElement("div"); wrap.className = "person";
-    const r = row(avatar(p.avatar, "download"), p.name, `${plural(p.apps.length, "app")} · ${plural(p.count, "download")}`, "k-download", ago(p.last), "when");
+    const inUse = p.apps.reduce((n, a) => n + (a.activeMinutes || 0), 0);
+    const r = row(avatar(p.avatar, "download"), p.name, `${plural(p.apps.length, "app")} · ${plural(p.count, "download")}` + (inUse ? ` · ${hm(inUse)} in use` : ""), "k-download", p.last ? ago(p.last) : "", "when");
     const chips = document.createElement("div"); chips.className = "chips";
     for (const a of p.apps) chips.append(chip(a.icon, a.name));
     const detail = document.createElement("div"); detail.className = "detail";
@@ -265,7 +267,9 @@ function renderWho(dl) {
       const line = document.createElement("div");
       if (a.icon && a.icon.startsWith("https://")) { const i = document.createElement("img"); i.src = a.icon; i.alt = ""; line.append(i); }
       const b = document.createElement("b"); b.textContent = a.name + (a.version ? ` v${a.version}` : "");
-      const s = document.createElement("span"); s.textContent = `${a.via} · ${ago(a.at)}` + (a.times > 1 ? ` · ${a.times}×` : "");
+      const used = a.lastUsed ? (a.openMinutes ? `in use ${hm(a.activeMinutes || 0)} · open ${hm(a.openMinutes)} · ` : "") + `${plural(a.daysUsed || 0, "day")} · last used ${ago(a.lastUsed)}` : "not opened yet";
+      const got = a.times ? `downloaded ${a.times > 1 ? a.times + "×, last " : ""}${ago(a.lastDownload || a.at)} · ${a.via}` : "download not logged";
+      const s = document.createElement("span"); s.textContent = `${used} — ${got}`;
       line.append(b, s); detail.append(line);
     }
     r.onclick = () => wrap.classList.toggle("open");
@@ -277,10 +281,10 @@ function renderWho(dl) {
   }
   if (dl?.unnamed) {
     const n = document.createElement("div"); n.className = "empty";
-    n.textContent = `+ ${plural(dl.unnamed, "download")} without a name (straight from GitHub, or not signed in).`;
+    n.textContent = `+ ${plural(dl.unnamed, "download")} from people who weren't signed in.`;
     box.append(n);
   }
-  if (!who.length && !dl?.unnamed) empty(box, "Nobody yet. Everyone who downloads from Dojo Apps or the website shows here with their apps. Your own downloads never count.");
+  if (!who.length && !dl?.unnamed) empty(box, "Nobody yet. Everyone who downloads or opens your apps shows here, with time used per app. You never show.");
 }
 
 $("lockForm").addEventListener("submit", (e) => {
