@@ -420,7 +420,8 @@ async function loadGifts() {
 
 // ---------- Hidden app codes: unlock a free hidden app (e.g. JobWire) in Dojo Apps ----------
 let appSlug = null, appNames = {};
-const appShareText = (c, slug) => `Here's your code for ${appNames[slug] || "the app"}: ${c}\n\n1. Get Dojo Apps (free): ${SITE}#store\n2. Sign in with Discord (top right)\n3. Click your name → "Enter an app code…" and type ${c}\n\nIt's free, no subscription needed.`;
+const ORBIT = "https://silentninjasn.github.io/orbit/";
+const appShareText = (c, slug) => `Here's ${appNames[slug] || "your app"}, free! 🪐 Tap to unlock it on your phone: ${ORBIT}?code=${c}\n\nOr open ${ORBIT} and type ${c}. No account needed.`;
 async function appApi(body) {
   const r = await fetch(API, { method: "POST", headers: { "x-admin-key": localStorage.getItem(KEY) || "", "content-type": "application/json" }, body: JSON.stringify({ appCodes: body }) });
   const d = await r.json().catch(() => ({}));
@@ -444,9 +445,9 @@ $("appMake").onclick = async () => {
     for (const c of r.codes) {
       const card = document.createElement("div"); card.className = "newcode";
       const code = document.createElement("code"); code.textContent = c;
-      const sub = document.createElement("div"); sub.className = "k-used"; sub.style.fontSize = "12.5px"; sub.textContent = `${appNames[r.slug]} · free · works once · entered in Dojo Apps`;
+      const sub = document.createElement("div"); sub.className = "k-used"; sub.style.fontSize = "12.5px"; sub.textContent = `${appNames[r.slug]} · free · works once · unlocks in Orbit (or Dojo Apps)`;
       const acts = document.createElement("div"); acts.className = "acts";
-      acts.append(gbtn("Share", (x) => shareApp(c, r.slug, x)), gbtn("Copy code", (x) => copyText(c, x)));
+      acts.append(gbtn("Share", (x) => shareApp(c, r.slug, x)), gbtn("Copy link", (x) => copyText(`${ORBIT}?code=${c}`, x)), gbtn("Copy code", (x) => copyText(c, x)));
       card.append(code, sub, acts); box.append(card);
     }
     loadAppCodes();
@@ -496,7 +497,7 @@ $("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); gif
 $("refreshBtn").addEventListener("click", () => { load(); if (giftsLoaded) { loadGifts(); loadAppCodes(); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { load(); checkForUpdate(); } });
 // The home-screen app keeps an old copy open; when a newer page is published, reload into it.
-const BUILD = "2026-12-15c";
+const BUILD = "2026-12-15d";
 async function checkForUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
