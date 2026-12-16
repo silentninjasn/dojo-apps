@@ -1409,6 +1409,11 @@ if (!store.get(LS_LICENSE)) renderAccount();
     history.replaceState(null, "", SITE + (location.hash || "#pricing"));
     if (!store.get(LS_LICENSE)) toast("A friend invited you! Sign in with Discord to get 14 days of every Ninja app free.");
   }
+  // A free-access code link (?code=NINJA-XXXX-XXXX): keep it until they've signed in, then fill it in for them.
+  if (/^NINJA-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(params.get("code") || "")) {
+    store.set("dojo.giftcode", params.get("code").toUpperCase());
+    history.replaceState(null, "", SITE + "#pricing");
+  }
   const clean = ret => history.replaceState(null, "", SITE + (ret || ""));
   if (params.get("thanks") === "1") {
     history.replaceState(null, "", SITE + "#support-us");
@@ -1451,6 +1456,18 @@ if (!store.get(LS_LICENSE)) renderAccount();
     if (e.status === 401) signOut(); else renderAccount();
   }
   renderAccount();
+  const pendingCode = store.get("dojo.giftcode");
+  if (pendingCode) {
+    document.getElementById("pricing")?.scrollIntoView();
+    if (!account) toast("You've got a free Ninja Apps code! Sign in with Discord to claim it.");
+    else {
+      store.set("dojo.giftcode", null);
+      const f = document.getElementById("redeem-form");
+      f.hidden = false; document.getElementById("redeem-code").value = pendingCode;
+      f.querySelector("button").focus();
+      toast("Your free code is filled in. Tap Redeem to unlock every app!");
+    }
+  }
 })();
 </script>
 </body>
