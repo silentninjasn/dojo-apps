@@ -183,19 +183,6 @@
   </div>
   <div class="list" id="giftList" style="margin-top:10px"><div class="empty">Loading…</div></div>
 
-  <h2>🔓 HIDDEN APP CODES</h2>
-  <div class="gift">
-    <div class="presets" id="appPick"></div>
-    <div class="gift-fields">
-      <label>Codes<input id="appCount" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
-      <label>Who's it for?<input id="appNote" maxlength="100" placeholder="optional"></label>
-    </div>
-    <button type="button" class="gift-make" id="appMake">Make app code</button>
-    <div class="gift-err" id="appErr"></div>
-    <div id="appNew"></div>
-  </div>
-  <div class="list" id="appList" style="margin-top:10px"><div class="empty">Loading…</div></div>
-
   <h2>PEOPLE · DOWNLOADS &amp; TIME USED</h2>
   <div class="list" id="who"><div class="empty">Loading…</div></div>
 
@@ -227,7 +214,7 @@ function ago(iso) {
   if (s < 7 * 86400) return `${Math.floor(s / 86400)} d`;
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
-const glyph = { app: "🔓", gift: "🎁", signup: "✨", subscribed: "💰", paid: "💵", cancelled: "✖️", joined: "👋", download: "⬇️" };
+const glyph = { gift: "🎁", signup: "✨", subscribed: "💰", paid: "💵", cancelled: "✖️", joined: "👋", download: "⬇️" };
 function avatar(url, kind, cls = "") {
   const box = document.createElement("div"); box.className = "av " + cls;
   if (url && url.startsWith("https://")) { const img = document.createElement("img"); img.src = url; img.alt = ""; img.onerror = () => { img.remove(); box.textContent = glyph[kind] || "•"; }; box.append(img); }
@@ -257,7 +244,7 @@ async function load() {
     const d = await r.json();
     document.body.classList.remove("locked");
     render(d);
-    if (!giftsLoaded) { giftsLoaded = true; loadGifts(); loadAppCodes(); }
+    if (!giftsLoaded) { giftsLoaded = true; loadGifts(); }
     $("problem").hidden = true; $("dot").classList.add("live");
     $("updated").textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   } catch (e) {
@@ -418,85 +405,15 @@ async function loadGifts() {
   } catch (e) { empty(list, "Couldn't load codes: " + e.message); }
 }
 
-// ---------- Hidden app codes: unlock a free hidden app (e.g. JobWire) in Dojo Apps ----------
-let appSlug = null, appNames = {};
-const appShareText = (c, slug) => `Here's your code for ${appNames[slug] || "the app"}: ${c}\n\n1. Get Dojo Apps (free): ${SITE}#store\n2. Sign in with Discord (top right)\n3. Click your name → "Enter an app code…" and type ${c}\n\nIt's free, no subscription needed.`;
-async function appApi(body) {
-  const r = await fetch(API, { method: "POST", headers: { "x-admin-key": localStorage.getItem(KEY) || "", "content-type": "application/json" }, body: JSON.stringify({ appCodes: body }) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || `Server error (${r.status})`);
-  return d;
-}
-function shareApp(c, slug, btn) {
-  if (navigator.share) navigator.share({ text: appShareText(c, slug) }).catch(() => {});
-  else copyText(appShareText(c, slug), btn);
-}
-$("appMake").onclick = async () => {
-  const count = Math.round(Number($("appCount").value) || 1);
-  $("appErr").textContent = "";
-  if (!appSlug) { $("appErr").textContent = "No hidden apps yet."; return; }
-  if (!(count >= 1 && count <= 20)) { $("appErr").textContent = "You can make 1 to 20 codes at a time."; return; }
-  const b = $("appMake"); b.disabled = true; b.textContent = "Making…";
-  try {
-    const r = await appApi({ action: "create", slug: appSlug, count, note: $("appNote").value.trim() });
-    $("appNote").value = "";
-    const box = $("appNew"); box.replaceChildren();
-    for (const c of r.codes) {
-      const card = document.createElement("div"); card.className = "newcode";
-      const code = document.createElement("code"); code.textContent = c;
-      const sub = document.createElement("div"); sub.className = "k-used"; sub.style.fontSize = "12.5px"; sub.textContent = `${appNames[r.slug]} · free · works once · entered in Dojo Apps`;
-      const acts = document.createElement("div"); acts.className = "acts";
-      acts.append(gbtn("Share", (x) => shareApp(c, r.slug, x)), gbtn("Copy code", (x) => copyText(c, x)));
-      card.append(code, sub, acts); box.append(card);
-    }
-    loadAppCodes();
-  } catch (e) { $("appErr").textContent = e.message; }
-  b.disabled = false; b.textContent = "Make app code";
-};
-async function loadAppCodes() {
-  const list = $("appList");
-  try {
-    const { apps, codes } = await appApi({ action: "list" });
-    appNames = Object.fromEntries((apps || []).map((a) => [a.slug, a.name]));
-    const pick = $("appPick"); pick.replaceChildren();
-    if (!appSlug || !appNames[appSlug]) appSlug = apps?.[0]?.slug || null;
-    for (const a of apps || []) {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = a.name; b.classList.toggle("on", a.slug === appSlug);
-      b.onclick = () => { appSlug = a.slug; pick.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); };
-      pick.append(b);
-    }
-    list.replaceChildren();
-    for (const g of (codes || []).slice(0, 30)) {
-      const used = !!g.redeemed_at;
-      const what = (appNames[g.slug] || g.slug) + (g.note ? ` · ${g.note}` : "");
-      const status = used ? `unlocked by ${g.redeemed_name || "someone"} · ${ago(g.redeemed_at)}` : `not used yet · made ${ago(g.created_at)}`;
-      const r = row(avatar(null, "app"), g.code, `${what} — ${status}`, used ? "k-used" : "k-unused", "", "when");
-      r.querySelector("b").classList.add("gcode");
-      const right = r.lastChild;
-      if (!used) {
-        right.append(gbtn("Share", (x) => shareApp(g.code, g.slug, x)));
-        const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Cancel code");
-        x.onclick = async () => {
-          if (!confirm(`Cancel ${g.code}? It will stop working.`)) return;
-          try { await appApi({ action: "delete", code: g.code }); loadAppCodes(); } catch (e) { alert(e.message); }
-        };
-        right.style.display = "flex"; right.style.gap = "6px"; right.append(x);
-      }
-      list.append(r);
-    }
-    if (!list.children.length) empty(list, "No app codes yet. Pick an app above and make one.");
-  } catch (e) { empty(list, "Couldn't load app codes: " + e.message); }
-}
-
 $("lockForm").addEventListener("submit", (e) => {
   e.preventDefault(); const k = $("keyInput").value.trim(); if (!k) return;
   localStorage.setItem(KEY, k); $("keyInput").value = ""; $("lockErr").textContent = ""; load();
 });
-$("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); giftsLoaded = false; $("giftNew").replaceChildren(); $("appNew").replaceChildren(); document.body.classList.add("locked"); });
-$("refreshBtn").addEventListener("click", () => { load(); if (giftsLoaded) { loadGifts(); loadAppCodes(); } });
+$("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); giftsLoaded = false; $("giftNew").replaceChildren(); document.body.classList.add("locked"); });
+$("refreshBtn").addEventListener("click", () => { load(); if (giftsLoaded) { loadGifts(); } });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { load(); checkForUpdate(); } });
 // The home-screen app keeps an old copy open; when a newer page is published, reload into it.
-const BUILD = "2026-12-15e";
+const BUILD = "2026-12-15f";
 async function checkForUpdate() {
   try {
     const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
