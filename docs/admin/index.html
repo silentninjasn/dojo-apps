@@ -411,7 +411,17 @@ $("lockForm").addEventListener("submit", (e) => {
 });
 $("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); giftsLoaded = false; $("giftNew").replaceChildren(); document.body.classList.add("locked"); });
 $("refreshBtn").addEventListener("click", () => { load(); if (giftsLoaded) loadGifts(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { load(); checkForUpdate(); } });
+// The home-screen app keeps an old copy open; when a newer page is published, reload into it.
+const BUILD = "2026-12-15b";
+async function checkForUpdate() {
+  try {
+    const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
+    const m = t.match(/const BUILD = "([^"]+)"/);
+    if (m && m[1] !== BUILD) location.reload();
+  } catch {}
+}
+checkForUpdate();
 setInterval(() => { if (!document.hidden) load(); }, 60_000);
 if (!standalone && /iPhone|iPad/.test(navigator.userAgent)) $("install").hidden = false;
 load();
