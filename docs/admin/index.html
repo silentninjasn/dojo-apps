@@ -87,6 +87,25 @@
   #lock button { width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px; border: 0; background: linear-gradient(180deg, #E3C07E, #B8914F); color: #1A1306; font-weight: 800; font-size: 16px; }
   #lock .err { color: var(--red); min-height: 1.4em; margin-top: 10px; font-size: 14px; }
   .locked #app { display: none; } .locked #lock { display: block; }
+  /* Free access codes */
+  .gift { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; }
+  .presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .presets button, .gbtn { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 9px 4px; font: inherit; font-size: 13px; font-weight: 700; }
+  .presets button.on { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+  .gift-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .gift-fields label { font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--sub); text-transform: uppercase; }
+  .gift input { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+  .gift-note { margin-top: 10px !important; }
+  .gift-make { width: 100%; margin-top: 10px; padding: 13px; border-radius: 13px; border: 0; background: linear-gradient(180deg, #E3C07E, #B8914F); color: #1A1306; font-weight: 800; font-size: 16px; }
+  .gift-make:disabled { opacity: .6; }
+  .gift-err { color: var(--red); font-size: 13.5px; margin-top: 6px; min-height: 0; }
+  .newcode { margin-top: 10px; background: var(--gold-soft); border: 1px solid #3A2F1E; border-radius: 13px; padding: 10px 12px; }
+  .newcode code { display: block; font: 800 19px ui-monospace, Menlo, monospace; letter-spacing: .04em; color: var(--gold); }
+  .newcode .acts { display: flex; gap: 6px; margin-top: 8px; }
+  .newcode .acts .gbtn { flex: 1; padding: 8px 4px; }
+  .gcode { font-family: ui-monospace, Menlo, monospace; }
+  .x { background: none; border: 1px solid var(--border); color: var(--sub); border-radius: 9px; width: 32px; height: 32px; font-size: 14px; flex: none; }
+  .k-used { color: var(--sub); } .k-unused { color: var(--green); }
 </style>
 </head>
 <body class="locked">
@@ -145,6 +164,25 @@
     <a href="https://bsky.app/" target="_blank" rel="noopener"><b>🦋</b>Bluesky</a>
   </div>
 
+  <h2>🎁 FREE ACCESS CODES</h2>
+  <div class="gift">
+    <div class="presets" id="giftPresets">
+      <button type="button" data-days="7">1 week</button>
+      <button type="button" data-days="30" class="on">1 month</button>
+      <button type="button" data-days="90">3 months</button>
+      <button type="button" data-days="365">1 year</button>
+    </div>
+    <div class="gift-fields">
+      <label>Days<input id="giftDays" type="number" inputmode="numeric" min="1" max="365" value="30"></label>
+      <label>Codes<input id="giftCount" type="number" inputmode="numeric" min="1" max="20" value="1"></label>
+    </div>
+    <input id="giftNote" class="gift-note" maxlength="100" placeholder="Who's it for? (optional, only you see this)">
+    <button type="button" class="gift-make" id="giftMake">Make code</button>
+    <div class="gift-err" id="giftErr"></div>
+    <div id="giftNew"></div>
+  </div>
+  <div class="list" id="giftList" style="margin-top:10px"><div class="empty">Loading…</div></div>
+
   <h2>PEOPLE · DOWNLOADS &amp; TIME USED</h2>
   <div class="list" id="who"><div class="empty">Loading…</div></div>
 
@@ -176,7 +214,7 @@ function ago(iso) {
   if (s < 7 * 86400) return `${Math.floor(s / 86400)} d`;
   return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 }
-const glyph = { signup: "✨", subscribed: "💰", paid: "💵", cancelled: "✖️", joined: "👋", download: "⬇️" };
+const glyph = { gift: "🎁", signup: "✨", subscribed: "💰", paid: "💵", cancelled: "✖️", joined: "👋", download: "⬇️" };
 function avatar(url, kind, cls = "") {
   const box = document.createElement("div"); box.className = "av " + cls;
   if (url && url.startsWith("https://")) { const img = document.createElement("img"); img.src = url; img.alt = ""; img.onerror = () => { img.remove(); box.textContent = glyph[kind] || "•"; }; box.append(img); }
@@ -194,7 +232,7 @@ function row(av, title, detail, detailClass, right, rightClass) {
 }
 function empty(el, text) { el.replaceChildren(Object.assign(document.createElement("div"), { className: "empty", textContent: text })); }
 
-let busy = false;
+let busy = false, giftsLoaded = false;
 async function load() {
   const key = localStorage.getItem(KEY);
   if (!key) { document.body.classList.add("locked"); return; }
@@ -206,6 +244,7 @@ async function load() {
     const d = await r.json();
     document.body.classList.remove("locked");
     render(d);
+    if (!giftsLoaded) { giftsLoaded = true; loadGifts(); }
     $("problem").hidden = true; $("dot").classList.add("live");
     $("updated").textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   } catch (e) {
@@ -287,12 +326,91 @@ function renderWho(dl) {
   if (!who.length && !dl?.unnamed) empty(box, "Nobody yet. Everyone who downloads or opens your apps shows here, with time used per app. You never show.");
 }
 
+// ---------- Free access codes: each one gives a friend All Access for N days (redeemed on the website) ----------
+const SITE = "https://silentninjasn.github.io/dojo-apps/";
+const span = (d) => d === 7 ? "1 week" : d === 14 ? "2 weeks" : d === 365 ? "1 year" : d % 30 === 0 ? plural(d / 30, "month") : plural(d, "day");
+const codeLink = (c) => `${SITE}?code=${c}#pricing`;
+const shareText = (c, d) => `Here's ${span(d)} of every Ninja app, free! 🎁 Tap to claim it (sign in with Discord): ${codeLink(c)}\nOr type ${c} under "Have a gift code?" on ${SITE}`;
+async function giftApi(body) {
+  const r = await fetch(API, { method: "POST", headers: { "x-admin-key": localStorage.getItem(KEY) || "", "content-type": "application/json" }, body: JSON.stringify({ giftCodes: body }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || `Server error (${r.status})`);
+  return d;
+}
+async function copyText(t, btn) {
+  try { await navigator.clipboard.writeText(t); const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = o), 1500); }
+  catch { prompt("Copy this:", t); }
+}
+function shareCode(c, d, btn) {
+  if (navigator.share) navigator.share({ text: shareText(c, d) }).catch(() => {});
+  else copyText(shareText(c, d), btn);
+}
+function gbtn(text, fn) { const b = document.createElement("button"); b.type = "button"; b.className = "gbtn"; b.textContent = text; b.onclick = () => fn(b); return b; }
+
+document.querySelectorAll("#giftPresets button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#giftPresets button").forEach((x) => x.classList.toggle("on", x === b));
+  $("giftDays").value = b.dataset.days;
+});
+$("giftDays").addEventListener("input", () => document.querySelectorAll("#giftPresets button").forEach((x) => x.classList.toggle("on", x.dataset.days === $("giftDays").value)));
+
+$("giftMake").onclick = async () => {
+  const days = Math.round(Number($("giftDays").value)), count = Math.round(Number($("giftCount").value) || 1);
+  $("giftErr").textContent = "";
+  if (!(days >= 1 && days <= 365)) { $("giftErr").textContent = "Days must be 1 to 365."; return; }
+  if (!(count >= 1 && count <= 20)) { $("giftErr").textContent = "You can make 1 to 20 codes at a time."; return; }
+  const b = $("giftMake"); b.disabled = true; b.textContent = "Making…";
+  try {
+    const r = await giftApi({ action: "create", days, count, note: $("giftNote").value.trim() });
+    $("giftNote").value = "";
+    const box = $("giftNew"); box.replaceChildren();
+    for (const c of r.codes) {
+      const card = document.createElement("div"); card.className = "newcode";
+      const code = document.createElement("code"); code.textContent = c;
+      const sub = document.createElement("div"); sub.className = "k-used"; sub.style.fontSize = "12.5px"; sub.textContent = `${span(r.days)} free · works once`;
+      const acts = document.createElement("div"); acts.className = "acts";
+      acts.append(gbtn("Share", (x) => shareCode(c, r.days, x)), gbtn("Copy link", (x) => copyText(codeLink(c), x)), gbtn("Copy code", (x) => copyText(c, x)));
+      card.append(code, sub, acts); box.append(card);
+    }
+    loadGifts();
+  } catch (e) { $("giftErr").textContent = e.message; }
+  b.disabled = false; b.textContent = "Make code";
+};
+
+async function loadGifts() {
+  const list = $("giftList");
+  try {
+    const { codes } = await giftApi({ action: "list" });
+    list.replaceChildren();
+    for (const g of (codes || []).slice(0, 30)) {
+      const used = !!g.redeemed_at;
+      const what = (g.bought_by ? "bought gift · " : "") + span(g.days) + (g.note ? ` · ${g.note}` : "");
+      const status = used ? (g.redeemed_name === "(refunded)" ? "refunded" : `used by ${g.redeemed_name || "someone"} · ${ago(g.redeemed_at)}`) : `not used yet · made ${ago(g.created_at)}`;
+      const r = row(avatar(null, "gift"), g.code, `${what} — ${status}`, used ? "k-used" : "k-unused", "", "when");
+      r.querySelector("b").classList.add("gcode");
+      const right = r.lastChild;
+      if (!used) {
+        right.append(gbtn("Share", (x) => shareCode(g.code, g.days, x)));
+        if (!g.bought_by) {
+          const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Cancel code");
+          x.onclick = async () => {
+            if (!confirm(`Cancel ${g.code}? It will stop working.`)) return;
+            try { await giftApi({ action: "delete", code: g.code }); loadGifts(); } catch (e) { alert(e.message); }
+          };
+          right.style.display = "flex"; right.style.gap = "6px"; right.append(x);
+        }
+      }
+      list.append(r);
+    }
+    if (!list.children.length) empty(list, "No codes yet. Make one above and send it to a friend.");
+  } catch (e) { empty(list, "Couldn't load codes: " + e.message); }
+}
+
 $("lockForm").addEventListener("submit", (e) => {
   e.preventDefault(); const k = $("keyInput").value.trim(); if (!k) return;
   localStorage.setItem(KEY, k); $("keyInput").value = ""; $("lockErr").textContent = ""; load();
 });
-$("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); document.body.classList.add("locked"); });
-$("refreshBtn").addEventListener("click", load);
+$("lockBtn").addEventListener("click", () => { localStorage.removeItem(KEY); giftsLoaded = false; $("giftNew").replaceChildren(); document.body.classList.add("locked"); });
+$("refreshBtn").addEventListener("click", () => { load(); if (giftsLoaded) loadGifts(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 setInterval(() => { if (!document.hidden) load(); }, 60_000);
 if (!standalone && /iPhone|iPad/.test(navigator.userAgent)) $("install").hidden = false;
