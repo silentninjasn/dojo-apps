@@ -311,7 +311,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>New: Ninja Mini Games</b> <span>· 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: Silent Streamer</b> <span>· chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -322,6 +322,14 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-silent-streamer-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/silent-streamer/icon.png" alt="" width="40" height="40"><div><h3>Silent Streamer <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#silent-streamer" data-close>View app</a></div>
+        <ul>
+          <li><b>Your whole stream in one app</b>Chat overlay, alerts, starting soon screens, goals, polls, subathon timers and webcam frames for Twitch and Kick.</li>
+          <li><b>A chatbot and text to speech</b>Your own commands, timed messages, thank-yous for raids and subs, and chat read out loud.</li>
+          <li><b>OBS on autopilot</b>Scene switching, replays, schedules, mic muted warnings, hotkeys, Stream Deck links and a report after every stream.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-mini-games-100">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-mini-games/icon.png" alt="" width="40" height="40"><div><h3>Ninja Mini Games <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-mini-games" data-close>View app</a></div>
         <ul>
@@ -527,7 +535,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-19b:ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-19c:silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -1016,6 +1024,23 @@ Every pick uses a secure random number generator, so nothing is rigged.`
 - OBS and Streamlabs overlay: the game you have open shows on stream, live
 - Reading chat needs no login. Mods can type !start, !next and !stop
 - Try it without a stream: type as a test viewer or let pretend viewers play`
+  },  {
+    slug: "silent-streamer", name: "Silent Streamer", category: "Streaming", version: "1.0.0",
+    summary: "Chat overlay, alerts, widgets, chatbot and OBS control for Twitch and Kick, all in one app",
+    setup: "SilentStreamer-Setup-1.0.0.exe",
+    shots: [1,2,3,4,5,6].map(n => `screenshots/silent-streamer/20261219233000-${n}.png`),
+    body: `Everything for your stream in one app. Silent Streamer gives you a chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick, all running from your own PC with nothing to sign up for.
+
+- Chat overlay: Twitch and Kick chat together in OBS, with badges, emotes, colours, a fade-out timer and a blocked words list
+- Alerts: follows, subs, gift subs, raids, bits, Kicks and channel point redeems, with built-in sounds, emoji, three styles and confetti for the big ones
+- Chat triggers and text to speech: words like !hype play a sound on stream, and viewers can have their message read out (subs only, cooldowns and a length limit)
+- Widgets: starting soon, be right back and ending screens, countdowns, subathon timers that add time on their own, goal bars that fill from follows, subs or bits, polls, webcam frames, live stream stats and now playing
+- Theme packs: restyle the chat, widgets, frames and alerts in one click
+- Chatbot: your own commands, timed messages, thank-yous for raids, subs and gifts, plus !uptime and !song
+- OBS control: switch scenes, save replays, record, go-live intro, away mode, scenes on a schedule or on rotation, and game rules that change scene when a game opens
+- Warnings: a red bar when your mic is muted while live or when your stream starts dropping frames
+- Hotkeys and Stream Deck: global hotkeys and simple Stream Deck links for scenes, replays, highlights, timers, polls and more
+- Highlights and reports: mark moments by hand or let the hype finder spot them from chat, then get a report after every stream with your numbers and clips`
   },  {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.2",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
