@@ -96,6 +96,12 @@
   .card .body img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
   .card h3 { margin: 0; font-size: 18px; }
   .card p { margin: 4px 0 0; color: var(--sub); font-size: 14px; line-height: 1.5; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+  .cats button { font: inherit; font-size: 14px; font-weight: 700; color: var(--sub); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .cats button:hover { color: var(--text); border-color: #6B5428; }
+  .cats button.on { color: #1A1306; background: var(--gold-grad); border-color: #6B5428; }
+  .cats button span { opacity: .65; font-weight: 600; margin-left: 4px; }
+  .card.hide { display: none; }
   .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: var(--gold-soft); padding: 3px 8px; border-radius: 6px; margin-top: 10px; }
 
   /* App detail */
@@ -305,7 +311,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>New: Silent Decider</b> <span>· spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: Ninja Mini Games</b> <span>· 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -316,6 +322,14 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-mini-games-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-mini-games/icon.png" alt="" width="40" height="40"><div><h3>Ninja Mini Games <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-mini-games" data-close>View app</a></div>
+        <ul>
+          <li><b>24 games for your chat</b>Trivia, emoji riddles, tug of war, a fishing derby, boss raids, stream bingo and more, played right from Twitch or Kick chat.</li>
+          <li><b>Points that matter</b>Levels and badges, a leaderboard, prediction bets and pets that grow, plus an OBS overlay.</li>
+          <li><b>New Streaming category</b>Every app made for streamers is now in one place on the site and in Dojo Apps.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-silent-decider-100">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/silent-decider/icon.png" alt="" width="40" height="40"><div><h3>Silent Decider <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#silent-decider" data-close>View app</a></div>
         <ul>
@@ -513,7 +527,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-19a:silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-19b:ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -547,6 +561,7 @@
     <div class="eyebrow">The apps</div>
     <h2 class="title">Pick an app to see it in action</h2>
     <p class="lead">Click any app for screenshots and everything it can do.</p>
+    <div class="cats" id="cats" role="tablist" aria-label="App categories"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -716,7 +731,7 @@ Keep jobs and locations with screenshots, postals, what you need and every step.
 Already use Ninja Recording, Ninja Boost or Ninja Stats? Their settings come over automatically. Runs as administrator (needed for the FPS counter).`
   },
   {
-    slug: "ninja-recording", name: "Ninja Recording", category: "Media", version: "1.1.1",
+    slug: "ninja-recording", name: "Ninja Recording", category: "Media", also: ["Streaming"], version: "1.1.1",
     summary: "Record, replay and share your best gaming moments",
     setup: "NinjaRecording-Setup-1.1.1.exe",
     shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-recording/20261006012709-${n}.png`),
@@ -966,7 +981,7 @@ Common misspellings list from Wikipedia (CC BY-SA 4.0). English word list from S
 
 Mouse numbers are exact. Controller sensitivity can't be carried between games (each game uses its own stick curve), and the app says so.`
   },  {
-    slug: "silent-decider", name: "Silent Decider", category: "Gaming", version: "1.0.0",
+    slug: "silent-decider", name: "Silent Decider", category: "Streaming", also: ["Gaming"], version: "1.0.0",
     summary: "Spin wheels, raffles, party games and loadout roulette, with Twitch and Kick chat built in",
     setup: "SilentDecider-Setup-1.0.0.exe",
     shots: [1,2,3,4,5].map(n => `screenshots/silent-decider/20261219150000-${n}.png`),
@@ -984,6 +999,23 @@ Mouse numbers are exact. Controller sensitivity can't be carried between games (
 - History of every result, and Space to spin, flip, roll or draw
 
 Every pick uses a secure random number generator, so nothing is rigged.`
+  },  {
+    slug: "ninja-mini-games", name: "Ninja Mini Games", category: "Streaming", also: ["Gaming"], version: "1.0.0",
+    summary: "24 mini games your Twitch and Kick chat plays live, with points, levels, pets and an OBS overlay",
+    setup: "NinjaMiniGames-Setup-1.0.0.exe",
+    shots: [1,2,3,4,5].map(n => `screenshots/ninja-mini-games/20261219230000-${n}.png`),
+    body: `Play games with your stream chat. Ninja Mini Games has 24 quick games, team battles and big events that your Twitch and Kick viewers play right from chat, with points, levels and pets that keep them coming back.
+
+- Quick games: trivia, word scramble, fast fingers, number hunt, higher or lower, crack the vault, emoji riddles, odd one out, closest guess, fill the blank, math sprint and spot the lie
+- Chat vs chat: tug of war (red vs blue), hot seat, last one standing, king of the hill and duels where viewers bet their points
+- Big events: Ninja Dash races, boss raids, a fishing derby, a treasure hunt map and stream bingo
+- Prediction pot: chat bets points on what happens next, and the winners split the pot
+- Monster pets: viewers adopt a pet that grows every time they earn points
+- Points, levels and badges for every viewer, a leaderboard for all time or just this stream, and !points and !top in chat
+- Add your own trivia questions, emoji riddles, lies, hot seat questions and bingo moments
+- OBS and Streamlabs overlay: the game you have open shows on stream, live
+- Reading chat needs no login. Mods can type !start, !next and !stop
+- Try it without a stream: type as a test viewer or let pretend viewers play`
   },  {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.2",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
@@ -1003,7 +1035,7 @@ Every pick uses a secure random number generator, so nothing is rigged.`
 Your videos never leave your PC: no account and no uploads. The only download is the speech model for auto captions, the first time you use them.`
   },
   {
-    slug: "ninja-cam", name: "Ninja Cam", category: "Media", version: "1.0.2",
+    slug: "ninja-cam", name: "Ninja Cam", category: "Streaming", also: ["Media"], version: "1.0.2",
     summary: "Any background, Snapchat-style face stickers, or a realistic character that copies your face, in Discord, OBS, Zoom and more",
     setup: "NinjaCam-Setup-1.0.2.exe",
     shots: [1,2,3,4].map(n => `screenshots/ninja-cam/20261024160618-${n}.png`),
@@ -1038,9 +1070,25 @@ function renderBody(text) {
 
 const dlIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>`;
 
+// An app's categories: its store category first, then any extra ones ("also").
+const cats = a => [a.category, ...(a.also || [])].filter((c, i, l) => c && l.indexOf(c) === i);
+const CAT_ORDER = ["Gaming", "Streaming", "Media", "Tools"];
+let currentCat = "All";
+function renderCats(apps) {
+  const count = c => c === "All" ? apps.length : apps.filter(a => cats(a).includes(c)).length;
+  const all = [...new Set(apps.flatMap(cats))].sort((x, y) => ((CAT_ORDER.indexOf(x) + 1) || 99) - ((CAT_ORDER.indexOf(y) + 1) || 99));
+  if (currentCat !== "All" && !all.includes(currentCat)) currentCat = "All";
+  const el = document.getElementById("cats");
+  el.innerHTML = ["All", ...all].map(c =>
+    `<button type="button" role="tab" data-cat="${esc(c)}" class="${c === currentCat ? "on" : ""}" aria-selected="${c === currentCat}">${esc(c)}<span>${count(c)}</span></button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { currentCat = b.dataset.cat; renderCats(apps); });
+  document.querySelectorAll("#grid .card").forEach(card =>
+    card.classList.toggle("hide", currentCat !== "All" && !card.dataset.cats.split("|").includes(currentCat)));
+}
+
 function render(apps) {
   document.getElementById("grid").innerHTML = apps.map(a => `
-    <a class="card" href="#${a.slug}">
+    <a class="card" href="#${a.slug}" data-cats="${esc(cats(a).join("|"))}">
       ${a.shots.length
         ? `<div class="shot" style="background-image:url('${RAW + a.shots[0]}')"></div>`
         : `<div class="shot empty"><img src="${icon(a)}" alt=""></div>`}
@@ -1061,7 +1109,7 @@ function render(apps) {
           <img src="${icon(a)}" alt="">
           <div>
             <h2>${esc(a.name)}</h2>
-            <div class="meta">${esc(a.category)} &middot; Version ${esc(a.version)} &middot; Windows</div>
+            <div class="meta">${esc(cats(a).join(" · "))} &middot; Version ${esc(a.version)} &middot; Windows</div>
           </div>
           <div class="actions">
             <a class="btn" href="apps/${esc(a.slug)}.html">App page</a>
@@ -1085,6 +1133,7 @@ function render(apps) {
     </section>`).join("");
 
   wireGallery(apps);
+  renderCats(apps);
 }
 
 // Galleries + lightbox
@@ -1139,6 +1188,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases?per_page=50`)
         slug: rel.tag_name,
         name: rel.name || base.name || rel.tag_name,
         category: meta.category || base.category || "",
+        also: meta.also || base.also || [],
         version: meta.version || base.version || "",
         summary: base.summary || meta.summary || "",
         shots: meta.screenshots || base.shots || [],
