@@ -1,7 +1,7 @@
 // ShadowDesk phone page: lets the page be installed as an app and open without a connection (it then says the
 // PC can't be found). Always tries the network first, so updates show up straight away. Only this page's own files
 // are cached; the lookup service and the PC are never cached.
-const CACHE = "shadowdesk-v1";
+const CACHE = "shadowdesk-v2";
 const FILES = ["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
