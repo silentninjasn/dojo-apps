@@ -311,7 +311,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>New: Silent Streamer</b> <span>· chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: ShadowDesk 1.1</b> <span>· smooth live video, PC sound, files both ways, game mode and view-only share links; chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -322,6 +322,14 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-link-110">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-link/icon.png" alt="" width="40" height="40"><div><h3>ShadowDesk <span class="ver">1.1.0</span></h3><span class="tag">Big update</span></div></div>
+        <ul>
+          <li><b>Smooth live video</b>Your PC's screen as video on your phone, with Auto, Data saver, Sharp and 60 fps Game quality, a trackpad mode and a special keys bar.</li>
+          <li><b>Sound, files and clipboard</b>Hear the PC, change the volume or speakers, send files both ways and copy and paste between phone and PC.</li>
+          <li><b>Game mode, stats and more</b>Play with on-screen or Bluetooth controllers, check temperatures live, trust your own phone, share your screen view-only and wake a PC through another one.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-silent-streamer-100">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/silent-streamer/icon.png" alt="" width="40" height="40"><div><h3>Silent Streamer <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#silent-streamer" data-close>View app</a></div>
         <ul>
@@ -535,7 +543,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-19c:silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-20a:ninja-link-1.1.0+silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -814,14 +822,29 @@ For the best picture it always takes the highest quality your provider offers, o
 Your login stays on your PC (the password is encrypted). Silent IPTV is a player: it doesn't come with any channels, it plays what your own IPTV provider gives you.`
   },
   {
-    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.0.2",
+    slug: "ninja-link", name: "ShadowDesk", category: "Tools", version: "1.1.0",
     summary: "Control your PC from your phone, from anywhere, like TeamViewer",
-    setup: "ShadowDesk-Setup-1.0.2.exe", admin: true,
+    setup: "ShadowDesk-Setup-1.1.0.exe", admin: true,
     adminNote: "Asks for administrator when it starts. Windows needs this so your phone can end or pause any app and type into admin windows.",
     shots: [],
-    body: `Control your PC from your phone, from anywhere, like TeamViewer. Your PC gets a ShadowDesk ID: type it on your phone with your access code and you're in. Pick which monitor to see and control, use the mouse and keyboard, see everything that's running and close, end or pause it, and lock, sleep, restart or shut down the PC.
+    body: `Control your PC from your phone, from anywhere, like TeamViewer. Your PC gets a ShadowDesk ID: type it on your phone with your access code and you're in. Watch any monitor as smooth live video, use the mouse and keyboard, hear the PC's sound, send files and the clipboard both ways, and lock, sleep, restart or shut down the PC.
 
-It opens like an app from your phone's home screen (nothing to install from an app store). Every connection needs your access code, wrong guesses lock it out, and the PC shows a pop-up whenever a new phone connects. It can keep the PC awake so it's always reachable, and with a smart plug and Alexa or Google Home you can even turn it on. Remote access stays off until you switch it on.`
+- Smooth video with Auto, Data saver, Balanced, Sharp and 60 fps Game quality
+- Trackpad mode, a special keys bar (F-keys, shortcuts) and "type this for me" for long text
+- PC sound on your phone, volume, mute, mic mute, and switch between speakers and headset
+- Files both ways: browse the PC's folders and download, or send photos and files to the PC
+- Shared clipboard: copy on one, paste on the other (text and pictures)
+- Live PC stats: CPU, graphics card, temperatures, memory and network, with an overheating warning
+- Quick action buttons: open apps and websites, press shortcuts, or call Silent Streamer links
+- Game mode: on-screen controller or a Bluetooth controller paired with your phone (shows up as an Xbox controller when the ViGEmBus driver is installed)
+- Trust your own phone for up to 90 days, so it connects without the code
+- Share your screen view only with a link that stops by itself
+- Several PCs with online dots, faster reconnects, and Wake-on-LAN through another of your PCs
+- Connection history and alerts to Discord or your phone (ntfy) when someone connects
+
+It opens like an app from your phone's home screen (nothing to install from an app store), on Android and iPhone. Every connection needs your access code (or a phone you trusted), wrong guesses lock it out, and the PC shows a pop-up whenever a phone connects. Remote access stays off until you switch it on. (ShadowDesk was called Ninja Link.)
+
+New in 1.1.0: live video, PC sound, files and clipboard both ways, game mode, trusted phones, view-only share links, quick actions, PC stats, Wake-on-LAN, connection history and alerts.`
   },
   {
     slug: "ninja-reticle", name: "Ninja Reticle", category: "Gaming", version: "1.3.2",
