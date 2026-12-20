@@ -84,6 +84,12 @@
       ] }
     ],
     "ShadowDesk": [
+      { "version": "1.1.0", "date": "2026-12-20", "items": [
+        { "title": "Smooth live video", "text": "The screen now comes to your phone as video, with Auto, Data saver, Sharp and 60 fps Game quality. Plus a trackpad mode, a special keys bar and \"type this for me\"." },
+        { "title": "Sound, files and clipboard", "text": "Hear the PC on your phone, change the volume or the speakers, send files both ways and copy and paste between them." },
+        { "title": "Game mode and PC stats", "text": "Play with on-screen controls or a Bluetooth controller, and check your CPU, graphics card and temperatures live." },
+        { "title": "Trust, share and wake", "text": "Trust your own phone so it skips the code, share your screen view-only with a link, add quick action buttons, wake a PC through another one, and get a Discord or phone alert when someone connects." }
+      ] },
       { "version": "1.0.2", "date": "2026-12-12", "items": [
         { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
         { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
