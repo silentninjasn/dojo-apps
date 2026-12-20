@@ -34,6 +34,8 @@
   #idInput { font-size: 26px; font-weight: 800; letter-spacing: 2px; text-align: center; font-variant-numeric: tabular-nums; }
   .muted { color: var(--sub); font-size: 14px; }
   .err { color: #FF8A80; font-size: 14px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4A4640; margin-right: 6px; vertical-align: 1px; }
+  .dot.on { background: #5CE65C; box-shadow: 0 0 8px #5CE65C88; } .dot.idle { background: #E6B85C; }
 </style>
 </head>
 <body>
@@ -92,21 +94,45 @@ async function rpc(fn, args) {
 // Paired with the QR: the private lookup (includes the Turn on links). Otherwise: by the ID.
 const where = pc => pc.d && pc.k ? rpc("link_lookup", { p_device: pc.d, p_lookup: pc.k }) : rpc("shadowdesk_find", { p_short_id: pc.id });
 
-async function open(pc, pairCode) {
+// Asks a PC's last known address "are you there, and which PC are you?" (answers in well under a second when it is).
+async function ping(url, id) {
+  if (!url) return null;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 2500);
+  try {
+    const r = await fetch(url + "/api/ping", { signal: stop.signal, cache: "no-store", referrerPolicy: "no-referrer" });
+    const j = r.ok ? await r.json() : null;
+    return j && j.ok && (!id || j.id === id) ? j : null;
+  } catch { return null; } finally { clearTimeout(timer); }
+}
+function update(pc, changes) {
+  const list = load(), x = list.find(p => p.t === pc.t);
+  if (x) { Object.assign(x, changes); save(list); }
+  Object.assign(pc, changes);
+}
+function enter(pc, url, extra) {
+  localStorage.setItem("shadowDeskLast", pc.t);
+  location.replace(url + "/#" + (extra ? extra + "&" : "") + "t=" + encodeURIComponent(pc.t) + "&n=" + encodeURIComponent(phoneName()));
+}
+
+async function open(pc, pairCode, extra) {
   $("connect").style.display = "none";
   out.style.display = "";
   out.innerHTML = `<div class="muted">Finding <b>${esc(pc.n)}</b>…</div>`;
+  // Quick way: the address it had last time still answers (it changes only when remote access restarts).
+  if (!pairCode && pc.id && pc.u) {
+    const p = await ping(pc.u, pc.id);
+    if (p) { if (p.macs && p.macs.length) update(pc, { macs: p.macs }); return enter(pc, pc.u, extra); }
+  }
   let found;
   try { found = await where(pc); } catch (e) { return home(e.message); }
   if (!found) return home(pc.d ? `${esc(pc.n)} isn't known any more. Pair this phone again.` : `No PC has the ID ${fmtId(pc.id)} any more.`);
   const name = esc(found.name || pc.n), seen = new Date(found.updated_at);
-  if (found.name && found.name !== pc.n) { const list = load(), x = list.find(p => p.t === pc.t); if (x) { x.n = found.name; save(list); } }
+  if (found.name && found.name !== pc.n) update(pc, { n: found.name });
   // The PC checks in every 5 minutes while ShadowDesk runs, and says goodbye when Windows shuts down.
   const running = found.online && Date.now() - seen.getTime() < STALE_MS;
   if (running && found.url) {
-    location.replace(found.url + "/#" + (pairCode ? "pair=" + encodeURIComponent(pairCode) + "&" : "") +
-      "t=" + encodeURIComponent(pc.t) + "&n=" + encodeURIComponent(phoneName()));
-    return;
+    update(pc, { u: found.url });
+    return enter(pc, found.url, pairCode ? "pair=" + encodeURIComponent(pairCode) : extra);
   }
   if (running) return home(`<b>${name}</b> is on, but remote access is switched off in ShadowDesk.<br><span class="muted">Switch it on at the PC (ShadowDesk → Remote access).</span>`);
   offline(pc, found, name, seen);
@@ -114,6 +140,18 @@ async function open(pc, pairCode) {
 
 function wakeLinks(found) {
   try { return JSON.parse(found.wake_links || "[]").filter(w => /^https:\/\//.test(w.url)); } catch { return []; }
+}
+// Its wired network addresses, for Wake-on-LAN: from the private lookup (QR-paired) or remembered from its ping.
+function wakeMacs(pc, found) {
+  let list = [];
+  try { list = JSON.parse(found.wake_links || "[]").filter(w => w.mac).map(w => w.mac); } catch {}
+  return [...new Set(list.concat(pc.macs || []))].filter(m => /^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$/.test(m)).slice(0, 4);
+}
+// Which of the other saved PCs are on right now (they can send the wake-up on their network).
+async function othersOn(pc) {
+  const pcs = load().filter(p => p.t !== pc.t);
+  const states = await Promise.all(pcs.map(async p => { try { return await state(p); } catch { return null; } }));
+  return pcs.filter((p, i) => states[i] === "on");
 }
 
 // The PC is off (or ShadowDesk stopped checking in): offer the user's turn-on links (they power-cycle its smart plug).
@@ -126,9 +164,25 @@ function offline(pc, found, name, seen) {
       ? links.map((w, j) => `<button class="gold" onclick="wake(${i},${j})">⏻ Turn on with ${esc(w.name)}</button>`).join("") +
         `<div class="muted">Switches the PC's smart plug off and on. It takes a minute or two to start.</div>`
       : pc.d ? `<div class="muted">To turn it on from here, set up a smart plug and add its link in ShadowDesk on the PC (Turn on from your phone).</div>` : "") +
-    `<button onclick="go(${i})">Check again</button><button onclick="home()">Back</button>`;
+    `<div id="wol"></div><button onclick="go(${i})">Check again</button><button onclick="home()">Back</button>`;
   window._found = found;
+  // Wake-on-LAN: another of your PCs, on and on the same network, sends the wake-up.
+  const macs = wakeMacs(pc, found);
+  if (!macs.length) return;
+  $("wol").innerHTML = `<div class="muted">Looking for another of your PCs that's on, to wake it with…</div>`;
+  othersOn(pc).then(on => {
+    if (!$("wol")) return;
+    window._wol = { macs, on, name: found.name || pc.n };
+    $("wol").innerHTML = on.length
+      ? on.map((o, j) => `<button class="gold" onclick="wol(${j})">⏰ Wake it with ${esc(o.n)}</button>`).join("") +
+        `<div class="muted">Wake-on-LAN: works when both PCs are on the same network and the sleeping PC is wired.</div>`
+      : `<div class="muted">Wake-on-LAN is on for this PC, but none of your other PCs is on to send the wake-up. Add another PC (running ShadowDesk on the same network) to this phone to use it.</div>`;
+  });
 }
+window.wol = j => {
+  const w = window._wol, other = w.on[j];
+  open(other, null, "wake=" + encodeURIComponent(w.macs.join(",")) + "&wn=" + encodeURIComponent(w.name));
+};
 
 window.wake = async (i, j) => {
   const pc = load()[i], w = wakeLinks(window._found)[j];
@@ -156,11 +210,35 @@ function home(problem) {
   out.style.display = pcs.length || problem ? "" : "none";
   out.innerHTML = (problem ? `<div class="err">${problem}</div>` : "") + (pcs.length ? `<div class="title">Your PCs</div>` : "") +
     pcs.map((pc, i) => `
-    <div class="pc"><div class="name"><div>🖥 ${esc(pc.n)}</div>${pc.id ? `<div class="muted">ID ${fmtId(pc.id)}</div>` : ""}</div>
+    <div class="pc"><div class="name"><div>🖥 ${esc(pc.n)}</div><div class="muted"><span class="dot" id="dot${i}"></span><span id="st${i}">Checking…</span>${pc.id ? ` · ID ${fmtId(pc.id)}` : ""}</div></div>
       <button class="small" onclick="forget(${i})">Remove</button>
       <button class="gold" onclick="go(${i})">Open</button></div>`).join("");
   $("connect").style.display = "";
   $("connectTitle").textContent = pcs.length ? "Connect to another PC" : "Connect to a PC";
+  // Every PC's dot at once: green = ready, amber = on but remote access off, grey = off.
+  pcs.forEach(async (pc, i) => {
+    let s = null;
+    try { s = await state(pc); } catch {}
+    const dot = $("dot" + i), st = $("st" + i);
+    if (!dot) return;
+    dot.className = "dot" + (s === "on" ? " on" : s === "idle" ? " idle" : "");
+    st.textContent = s === "on" ? "Online" : s === "idle" ? "On · remote access off" : s === "off" ? "Off" : "Can't check";
+  });
+}
+// "on" (ready to connect), "idle" (running, remote access off) or "off". Remembers its address and network card.
+async function state(pc) {
+  if (pc.id && pc.u) {
+    const p = await ping(pc.u, pc.id);
+    if (p) { update(pc, { macs: p.macs && p.macs.length ? p.macs : pc.macs }); return "on"; }
+  }
+  const found = await where(pc);
+  if (!found) return "off";
+  const running = found.online && Date.now() - new Date(found.updated_at).getTime() < STALE_MS;
+  if (!running) return "off";
+  if (!found.url) return "idle";
+  update(pc, { u: found.url });
+  if (!pc.macs && pc.id) { const p = await ping(found.url, pc.id); if (p && p.macs && p.macs.length) update(pc, { macs: p.macs }); }
+  return "on";
 }
 window.home = home;
 window.go = i => open(load()[i]);
@@ -224,15 +302,33 @@ if (!standalone) {
     save(pcs);
     return open(pc, h.get("p"));
   }
+  if (/^\d{9}$/.test(h.get("id") || "") && /^[A-Za-z0-9_-]{16,64}$/.test(h.get("watch") || "")) return watch(h.get("id"), h.get("watch"));
   if (/^\d{9}$/.test(h.get("id") || "")) {
     // Scanned the "open on your phone" QR: the ID is filled in. Add the page to the home screen first, then Connect.
     home();
     $("idInput").value = fmtId(h.get("id"));
     return;
   }
-  if (pcs.length === 1 && standalone) return open(pcs[0]);
+  // Opened from the home-screen icon: straight into the PC used last (once per launch, so Back still shows the list).
+  if (standalone && pcs.length && !sessionStorage.getItem("autoOpened")) {
+    sessionStorage.setItem("autoOpened", "1");
+    const last = pcs.find(p => p.t === localStorage.getItem("shadowDeskLast")) || (pcs.length === 1 ? pcs[0] : null);
+    if (last) return open(last);
+  }
   home();
 })();
+
+// Someone shared their screen with you (view only): find that PC and watch. Nothing is saved on this phone.
+async function watch(id, key) {
+  $("connect").style.display = "none";
+  out.style.display = "";
+  out.innerHTML = `<div class="muted">Finding the shared screen…</div>`;
+  let found = null;
+  try { found = await rpc("shadowdesk_find", { p_short_id: id }); } catch (e) { out.innerHTML = `<div class="err">${esc(e.message)}</div>`; return; }
+  const running = found && found.online && found.url && Date.now() - new Date(found.updated_at).getTime() < STALE_MS;
+  if (!running) { out.innerHTML = `<div class="title">This share isn't on right now</div><div class="muted">The PC that shared its screen is off, or stopped sharing. Ask for a new link.</div>`; return; }
+  location.replace(found.url + "/#watch=" + encodeURIComponent(key));
+}
 </script>
 </body>
 </html>
