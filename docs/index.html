@@ -311,7 +311,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>New: ShadowDesk 1.1</b> <span>· smooth live video, PC sound, files both ways, game mode and view-only share links; chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>5 new apps</b> <span>· Ninja Session tracks your gaming time, Ninja Schedule posts your stream schedule, Stream Recap recaps every stream, Ninja Clipper clips your best moments and Ninja Squad gets your friends together; smooth live video, PC sound, files both ways, game mode and view-only share links; chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -322,6 +322,41 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-session-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-session/icon.png" alt="" width="40" height="40"><div><h3>Ninja Session <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-session" data-close>View app</a></div>
+        <ul>
+          <li><b>Your gaming time, counted for you</b>Every game, every day, with weekly and monthly totals and a report card picture to share.</li>
+          <li><b>Goals and healthy habits</b>Play less, play more or finish a game, plus breaks, water and late-night nudges.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-schedule-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-schedule/icon.png" alt="" width="40" height="40"><div><h3>Ninja Schedule <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-schedule" data-close>View app</a></div>
+        <ul>
+          <li><b>Your schedule, everywhere</b>A schedule picture, automatic Discord and Bluesky posts, X and Threads, and your Twitch Schedule tab.</li>
+          <li><b>OBS ready</b>A countdown to your next stream and a switch to your main scene at stream time.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-stream-recap-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/stream-recap/icon.png" alt="" width="40" height="40"><div><h3>Stream Recap <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#stream-recap" data-close>View app</a></div>
+        <ul>
+          <li><b>A recap after every stream</b>Viewers, chat, new chatters and who to thank, with a picture and a Discord post.</li>
+          <li><b>Learn what works</b>Hype moments that open your VOD at the right spot, monthly recaps and insights on your best games and times.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-clipper-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-clipper/icon.png" alt="" width="40" height="40"><div><h3>Ninja Clipper <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-clipper" data-close>View app</a></div>
+        <ul>
+          <li><b>Never miss a moment</b>The last 30 seconds always ready: a hotkey, Stream Deck, !clip in chat, or automatic clips on hype, raids and gifts.</li>
+          <li><b>Vertical videos in one click</b>Facecam layouts, titles and captions from your voice for TikTok, Shorts and Reels.</li>
+        </ul>
+      </section>
+      <section class="upd-app" id="upd-ninja-squad-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-squad/icon.png" alt="" width="40" height="40"><div><h3>Ninja Squad <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-squad" data-close>View app</a></div>
+        <ul>
+          <li><b>Get the squad together</b>See who's on and what they're playing, find when everyone's free and ping everyone to play.</li>
+          <li><b>Game nights</b>Plan ahead with reminders, Squad up from the tray, and pings in your Discord channel.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-link-110">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-link/icon.png" alt="" width="40" height="40"><div><h3>ShadowDesk <span class="ver">1.1.0</span></h3><span class="tag">Big update</span></div></div>
         <ul>
@@ -543,7 +578,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-20a:ninja-link-1.1.0+silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-20b:ninja-session-1.0.0+ninja-schedule-1.0.0+stream-recap-1.0.0+ninja-clipper-1.0.0+ninja-squad-1.0.0+ninja-link-1.1.0+silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -1064,6 +1099,72 @@ Every pick uses a secure random number generator, so nothing is rigged.`
 - Warnings: a red bar when your mic is muted while live or when your stream starts dropping frames
 - Hotkeys and Stream Deck: global hotkeys and simple Stream Deck links for scenes, replays, highlights, timers, polls and more
 - Highlights and reports: mark moments by hand or let the hype finder spot them from chat, then get a report after every stream with your numbers and clips`
+  },  {
+    slug: "ninja-session", name: "Ninja Session", category: "Gaming", version: "1.0.0",
+    summary: "Tracks your gaming time by itself, with goals, break reminders and a monthly report card",
+    setup: "NinjaSession-Setup-1.0.0.exe",
+    shots: [1,2,3,4].map(n => `screenshots/ninja-session/20261220230000-${n}.png`),
+    body: `Know how much you really play. Ninja Session counts your gaming time by itself, game by game, and helps you keep it healthy with breaks, goals and a nudge when it's getting late.
+
+- Counts every game by itself: Steam, Epic, GOG, Xbox, Riot, Battle.net, EA, Ubisoft and anything full screen. Time away from the keyboard isn't counted
+- Today, this week and history: hours each day, every game, and how it compares to the week before
+- Monthly report card: a picture of your month with total hours, top games, your longest session and a streak calendar, ready to share
+- Goals: keep a week under some hours, play enough of a game you're practising, or finally finish that game, with progress bars and a heads-up when you're close
+- Reminders: breaks, water, daily limits per game, and late-night nudges that get firmer the longer you keep playing
+- Weekly summary, quiet mode while OBS is open, and everything stays on your PC`
+  },  {
+    slug: "ninja-schedule", name: "Ninja Schedule", category: "Streaming", version: "1.0.0",
+    summary: "Stream schedule pictures, automatic posts, OBS countdowns and Twitch schedule sync",
+    setup: "NinjaSchedule-Setup-1.0.0.exe",
+    shots: [1,2,3,4].map(n => `screenshots/ninja-schedule/20261220230000-${n}.png`),
+    body: `Plan your streams once and let Ninja Schedule do the rest: a schedule picture, automatic posts, an OBS countdown and your Twitch Schedule tab, all kept in sync.
+
+- Weekly streams and one-off changes (days off, extra streams), shown in your time zone and a second one for viewers abroad
+- Schedule picture in three styles and three sizes (Wide, Tall for stories, Square), with your logo, background and colours
+- Automatic posts to Discord and Bluesky: the week's picture, a "going live soon" reminder and a "live now" post when you're really live
+- X and Threads: a pop-up opens them with the post already written, ready to send
+- Twitch Schedule tab: puts your streams on your channel's Schedule tab and keeps it up to date (needs a free Twitch app ID)
+- OBS: a next-stream countdown card, bar and list, and an automatic switch from your starting soon scene to your main scene at stream time`
+  },  {
+    slug: "stream-recap", name: "Stream Recap", category: "Streaming", version: "1.0.0",
+    summary: "Automatic stream recaps with hype moments, VOD links, insights and a picture to share",
+    setup: "StreamRecap-Setup-1.0.0.exe",
+    shots: [1,2,3,4].map(n => `screenshots/stream-recap/20261220230000-${n}.png`),
+    body: `See how every stream really went. Stream Recap records your Twitch and Kick streams by itself and gives you a recap you can learn from and share.
+
+- Records by itself when you go live: viewers every minute, chat, new chatters, subs, gifts, raids, bits and Kicks
+- Hype moments: spots when chat goes wild, raids and big support, with a button that opens your VOD right at that moment
+- Thank-you list of everyone who supported the stream, ready to copy into chat
+- Recap picture and a Discord post after every stream, plus a monthly recap picture
+- Insights: which games, days, start times and stream lengths bring you the most viewers
+- History of every stream, compared with the one before. Works with Ninja Schedule and Ninja Clipper`
+  },  {
+    slug: "ninja-clipper", name: "Ninja Clipper", category: "Streaming", also: ["Gaming"], version: "1.0.0",
+    summary: "Clip the last 30 seconds with a key, chat or big moments, then make captioned vertical videos",
+    setup: "NinjaClipper-Setup-1.0.0.exe",
+    shots: [1,2,3].map(n => `screenshots/ninja-clipper/20261220230000-${n}.png`),
+    body: `Never miss a moment. Ninja Clipper keeps the last 30 seconds ready all the time, so one key, a chat command or a big moment saves the clip, and one click turns it into a vertical video.
+
+- Replay buffer built in (or use OBS's): your screen and sound, ready to save at any time
+- Clip with a hotkey, a Stream Deck button, the tray, or let chat type !clip (you choose who can)
+- Automatic clips when chat goes wild, when someone raids, or when someone gifts subs or sends big bits or Kicks
+- Vertical videos for TikTok, YouTube Shorts and Reels: blurred fill, zoom or facecam + game layouts, your title and watermark
+- Captions from your voice, made on your PC and burned into the video
+- Trim, favourite, and quick upload to YouTube Shorts or TikTok. Works with Stream Recap and Ninja Schedule`
+  },  {
+    slug: "ninja-squad", name: "Ninja Squad", category: "Gaming", version: "1.0.0",
+    summary: "See who's on, find when everyone's free and ping your squad to play",
+    setup: "NinjaSquad-Setup-1.0.0.exe",
+    shots: [1,2,3,4].map(n => `screenshots/ninja-squad/20261220230000-${n}.png`),
+    body: `Get the squad together without the group chat chaos. Ninja Squad shows who's on and what they're playing, finds when everyone's free, and pings everyone to play.
+
+- Squads by invite code: see who's online, away or playing (and what)
+- Free times: paint when you can usually play and see the best times for the whole squad, in everyone's own time zone
+- Shared games: the games everyone has, found from Steam and Epic by themselves
+- Pings: "VALORANT now?" or later today, everyone answers In, Maybe or Can't
+- Game nights: plan one up to a week ahead and everyone who's in gets a reminder
+- Squad up from the tray pings everyone with the game you're in, and pings can also go to your squad's Discord channel
+- Everyone in a squad needs All Access and Ninja Squad`
   },  {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.2",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
