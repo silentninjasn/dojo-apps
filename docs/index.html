@@ -311,7 +311,7 @@
 <div class="update-bar" id="update-bar" hidden>
   <div class="wrap">
     <span class="pill">New updates</span>
-    <div class="msg"><b>5 new apps</b> <span>· Ninja Session tracks your gaming time, Ninja Schedule posts your stream schedule, Stream Recap recaps every stream, Ninja Clipper clips your best moments and Ninja Squad gets your friends together; smooth live video, PC sound, files both ways, game mode and view-only share links; chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
+    <div class="msg"><b>New: Ninja Organizer</b> <span>· Ninja Organizer sorts your Downloads, desktop and any folder by itself, with your own rules and undo; Ninja Session tracks your gaming time, Ninja Schedule posts your stream schedule, Stream Recap recaps every stream, Ninja Clipper clips your best moments and Ninja Squad gets your friends together; smooth live video, PC sound, files both ways, game mode and view-only share links; chat overlay, alerts, widgets, a chatbot and OBS control for Twitch and Kick in one app; 24 games your Twitch and Kick chat plays live, and a new Streaming category; spin wheels, raffles and party games that work with your Twitch and Kick chat; every free game in one list, your sens in every game; drivers, Windows and app updates in one place; hide while aiming, saved looks and rainbow reticles; ratings and backups in Dojo Apps, vertical clips, FPS history and a yearly plan (2 months free).</span></div>
     <button class="see" type="button" id="update-see">See what's new</button>
     <button class="x" type="button" id="update-close" aria-label="Hide these updates">×</button>
   </div>
@@ -322,6 +322,13 @@
     <div class="eyebrow">What's new</div>
     <h2 id="update-title">December updates</h2>
     <p class="date">December 2026 · Free for All Access members. Open Dojo Apps and press Update on each app, or download them from the website.</p>
+      <section class="upd-app" id="upd-ninja-organizer-100">
+        <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-organizer/icon.png" alt="" width="40" height="40"><div><h3>Ninja Organizer <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-organizer" data-close>View app</a></div>
+        <ul>
+          <li><b>A tidy PC by itself</b>Downloads, the desktop, screenshots, clips or any folder sorted into neat folders as files arrive, with undo for everything.</li>
+          <li><b>Your own rules</b>Sort by name, size or the website it came from, tidy names, skip copies, clear the desktop in one click and fix broken shortcuts.</li>
+        </ul>
+      </section>
       <section class="upd-app" id="upd-ninja-session-100">
         <div class="upd-head"><img src="https://github.com/silentninjasn/dojo-apps/releases/download/ninja-session/icon.png" alt="" width="40" height="40"><div><h3>Ninja Session <span class="ver">1.0.0</span></h3><span class="tag">New app</span></div><a class="btn sm" href="#ninja-session" data-close>View app</a></div>
         <ul>
@@ -578,7 +585,7 @@
 </dialog>
 <script>
 (() => {
-  const KEY = "dojo.update.hidden", ID = "2026-12-20b:ninja-session-1.0.0+ninja-schedule-1.0.0+stream-recap-1.0.0+ninja-clipper-1.0.0+ninja-squad-1.0.0+ninja-link-1.1.0+silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
+  const KEY = "dojo.update.hidden", ID = "2026-12-27a:ninja-organizer-1.0.0+ninja-session-1.0.0+ninja-schedule-1.0.0+stream-recap-1.0.0+ninja-clipper-1.0.0+ninja-squad-1.0.0+ninja-link-1.1.0+silent-streamer-1.0.0+ninja-mini-games-1.0.0+silent-decider-1.0.0+ninja-free-games-1.0.0+ninja-sensitivity-1.0.0+dojo-apps-1.2.2+ninja-taskbar-1.1.3+dojo-apps-1.2.1+dojo-apps-1.2.0+ninja-updater-1.1.0+ninja-reticle-1.3.1+ninja-updater-1.0.0+ninja-reticle-1.2.0+ninja-taskbar-1.1.2+more+every-app+dojo-apps-1.1.0+ninja-wallpaper-editor-1.1.0+ninja-taskbar-1.1.0+ninja-control-1.1.1+ninja-recording-1.0.2+goxmixer-1.1.0+ninja-boost-1.0.2+dojo-apps-1.0.1";
   const bar = document.getElementById("update-bar"), dlg = document.getElementById("update-details");
   let hidden = ""; try { hidden = localStorage.getItem(KEY) || ""; } catch {}
   if (hidden !== ID) bar.hidden = false;
@@ -1165,6 +1172,25 @@ Every pick uses a secure random number generator, so nothing is rigged.`
 - Game nights: plan one up to a week ahead and everyone who's in gets a reminder
 - Squad up from the tray pings everyone with the game you're in, and pings can also go to your squad's Discord channel
 - Everyone in a squad needs All Access and Ninja Squad`
+  },  {
+    slug: "ninja-organizer", name: "Ninja Organizer", category: "Tools", version: "1.0.0",
+    summary: "Auto-sorts Downloads, the desktop and any folder, with your own rules, undo and a one-click desktop clear",
+    setup: "NinjaOrganizer-Setup-1.0.0.exe",
+    shots: [1,2,3,4,5,6].map(n => `screenshots/ninja-organizer/20261227200000-${n}.png`),
+    body: `Keep your PC tidy without thinking about it. Ninja Organizer sorts your Downloads, your desktop and any other folder into neat folders as files arrive, and every sort can be undone.
+
+- Auto-sort Downloads: installers, pictures, videos, music, documents, zips, code and fonts each get their own folder, as soon as a download has finished
+- Tidy desktop: files that have sat on the desktop for a day move into one Sorted folder, and your shortcuts stay put
+- Clear the desktop: one click moves everything except shortcuts into a dated folder. Undo puts it all back
+- More folders: sort your screenshots by month, Game Bar clips by game, a camera roll or any messy folder, each with its own settings
+- Your own rules: sort by part of the name, the file ending, size, or the website it came from. Templates for bills, phone photos, big files and game mods (Nexus Mods, CurseForge and Thunderstore mods go into a folder for each game)
+- Tidy names: "resume (1).docx" becomes "resume.docx" and camera names become dates
+- Copies you already have are found by their contents, then left alone or sent to the Recycle Bin
+- Old installers and zips you've already unpacked go to the Recycle Bin, by hand or once a day
+- Shortcuts: remove broken shortcuts and empty Start menu folders, and put desktop shortcuts into Games and Apps folders
+- Find a file: "where did my file go?" shows where anything went, even if it was renamed
+- Preview first, undo anything, a weekly tidy report, and a setup code to share your rules with a friend
+- Nothing moves until you switch auto-sort on`
   },  {
     slug: "silent-editing", name: "Silent Editing", category: "Media", version: "1.0.2",
     summary: "Edit your videos the easy way: timeline, titles, auto captions, transitions, colour looks, motion and fast 4K export",
