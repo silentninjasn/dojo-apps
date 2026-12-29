@@ -142,6 +142,13 @@
       ] }
     ],
     "Ninja Widget": [
+      { "version": "1.3.0", "date": "2026-12-29", "items": [
+        { "title": "New on streaming", "text": "New shows, new seasons and films on Netflix, Prime Video, Disney+, Hulu, HBO Max, Apple TV, Paramount+, Peacock and Crunchyroll, plus what's coming this week. Click one to open it. For films, paste a free TMDB key in the widget's settings." },
+        { "title": "16 more new widgets", "text": "Stream stats, Spin the wheel, Crosshair, Home network, All my games, Steam friends, Service status, Coming soon, Game deals, Quick settings, Screen time, Breaks, Sports scores, News, Sun & moon and Speed test." },
+        { "title": "Widget stacks", "text": "Put several widgets in one spot and switch with the dots or the mouse wheel, or let them rotate." },
+        { "title": "Lock widgets", "text": "Clicks go through every widget. Turn it on from the tray menu, a Stream Deck button (--lock) or Settings." },
+        { "title": "Layout schedules", "text": "Switch layouts by day and time, for example a Work layout on weekdays 9 to 5. Set them up in Settings." }
+      ] },
       { "version": "1.2.0", "date": "2026-12-29", "items": [
         { "title": "16 new widgets", "text": "Tidy, Free games, Game time, Next stream, Squad, Clip & record, Updates waiting, Mic status, Game server ping, Wishlist sales, Patch notes, Clipboard history, Colour picker & screenshot, Calculator & converter, Water & habits and World clocks. Press Add widget to try them." },
         { "title": "Search in Add widget", "text": "Type a word like ping, clips or water to find a widget fast." },
