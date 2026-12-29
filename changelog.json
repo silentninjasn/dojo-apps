@@ -1,6 +1,15 @@
 {
   "apps": {
-    "Dojo Apps": [
+    "Ninja Organizer": [
+      { "version": "1.0.1", "date": "2026-12-29", "items": [
+        { "title": "Tidy widget", "text": "Works with the new Tidy widget in Ninja Widget: see what's loose and press Sort now, Clear desktop or Undo right from your desktop." }
+      ] }
+    ],
+    "Ninja Squad": [
+      { "version": "1.0.1", "date": "2026-12-29", "items": [
+        { "title": "Squad widget", "text": "Your squad now shows on the new Squad widget in Ninja Widget, so you can see who's on and what they're playing from your desktop." }
+      ] }
+    ],    "Dojo Apps": [
       { "version": "1.2.4", "date": "2026-12-12", "items": [
         { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
         { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
@@ -133,7 +142,11 @@
       ] }
     ],
     "Ninja Widget": [
-      { "version": "1.1.2", "date": "2026-12-12", "items": [
+      { "version": "1.2.0", "date": "2026-12-29", "items": [
+        { "title": "16 new widgets", "text": "Tidy, Free games, Game time, Next stream, Squad, Clip & record, Updates waiting, Mic status, Game server ping, Wishlist sales, Patch notes, Clipboard history, Colour picker & screenshot, Calculator & converter, Water & habits and World clocks. Press Add widget to try them." },
+        { "title": "Search in Add widget", "text": "Type a word like ping, clips or water to find a widget fast." },
+        { "title": "Fixed", "text": "The X on the Add widget panel closes it again. Esc or a click outside the panel closes it too." }
+      ] },      { "version": "1.1.2", "date": "2026-12-12", "items": [
         { "title": "Your name in the title bar", "text": "When you're signed in to All Access, your Discord name now shows at the top instead of a Sign in button. No extra sign-in needed." },
         { "title": "Helping us improve", "text": "Once a day the app tells us which app and version you're using, so we know what to work on next. Nothing about what you do inside the app is sent." }
       ] },
