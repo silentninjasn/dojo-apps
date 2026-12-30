@@ -1,0 +1,19 @@
+{"resets":[
+{"key":"fortnite","game":"Fortnite","name":"Item shop","zone":"UTC","hour":0,"minute":0,"weekday":-1},
+{"key":"valorant","game":"Valorant","name":"Store","zone":"UTC","hour":0,"minute":0,"weekday":-1},
+{"key":"valorant","game":"Valorant","name":"Weekly missions","zone":"UTC","hour":0,"minute":0,"weekday":1},
+{"key":"apex","game":"Apex Legends","name":"Daily challenges","zone":"Pacific Standard Time","hour":10,"minute":0,"weekday":-1},
+{"key":"apex","game":"Apex Legends","name":"Weekly challenges","zone":"Pacific Standard Time","hour":10,"minute":0,"weekday":2},
+{"key":"destiny2","game":"Destiny 2","name":"Daily reset","zone":"UTC","hour":17,"minute":0,"weekday":-1},
+{"key":"destiny2","game":"Destiny 2","name":"Weekly reset","zone":"UTC","hour":17,"minute":0,"weekday":2},
+{"key":"genshin","game":"Genshin Impact","name":"Daily commissions","zone":"{server}","hour":4,"minute":0,"weekday":-1},
+{"key":"genshin","game":"Genshin Impact","name":"Weekly bosses","zone":"{server}","hour":4,"minute":0,"weekday":1},
+{"key":"hsr","game":"Honkai: Star Rail","name":"Daily training","zone":"{server}","hour":4,"minute":0,"weekday":-1},
+{"key":"hsr","game":"Honkai: Star Rail","name":"Weekly reset","zone":"{server}","hour":4,"minute":0,"weekday":1},
+{"key":"warframe","game":"Warframe","name":"Daily reset","zone":"UTC","hour":0,"minute":0,"weekday":-1},
+{"key":"warframe","game":"Warframe","name":"Weekly reset","zone":"UTC","hour":0,"minute":0,"weekday":1},
+{"key":"wow","game":"World of Warcraft","name":"Weekly reset (US)","zone":"Pacific Standard Time","hour":8,"minute":0,"weekday":2},
+{"key":"wow","game":"World of Warcraft","name":"Weekly reset (EU)","zone":"Romance Standard Time","hour":5,"minute":0,"weekday":3},
+{"key":"overwatch","game":"Overwatch 2","name":"Weekly challenges","zone":"Pacific Standard Time","hour":11,"minute":0,"weekday":2},
+{"key":"lol","game":"League of Legends","name":"Missions (most)","zone":"UTC","hour":0,"minute":0,"weekday":-1}
+]}
