@@ -1,0 +1,9 @@
+{
+  "sales": [
+    { "name": "Steam Winter Sale", "start": "2026-12-17", "end": "2027-01-04", "approx": true },
+    { "name": "Steam Spring Sale", "start": "2027-03-18", "end": "2027-03-25", "approx": true },
+    { "name": "Steam Summer Sale", "start": "2027-06-24", "end": "2027-07-08", "approx": true },
+    { "name": "Steam Autumn Sale", "start": "2027-11-24", "end": "2027-12-01", "approx": true },
+    { "name": "Steam Winter Sale", "start": "2027-12-16", "end": "2028-01-03", "approx": true }
+  ]
+}
