@@ -50,6 +50,9 @@
       ] }
     ],
     "Ninja Stats": [
+      { "version": "1.1.3", "date": "2026-12-29", "items": [
+        { "title": "Fan speeds", "text": "Ninja Stats now also shares your CPU, case and GPU fan speeds with the new Fans widget in Ninja Widget." }
+      ] },
       { "version": "1.1.2", "date": "2026-12-29", "items": [
         { "title": "Works with Ninja Widget", "text": "Ninja Stats now shares your live FPS, temperatures and power with Ninja Widget, for the new FPS graph, Temperature history and Power use widgets." }
       ] },
@@ -145,6 +148,16 @@
       ] }
     ],
     "Ninja Widget": [
+      { "version": "1.5.0", "date": "2026-12-29", "items": [
+        { "title": "49 new widgets", "text": "Ninja Widget now has 149 widgets. The new ones are at the top of Add widget with a NEW tag." },
+        { "title": "For gamers", "text": "Game reset timers (Fortnite, Valorant, Apex, Destiny 2, Genshin, Star Rail and more), Fortnite item shop with alerts, Game Pass & PS Plus, Esports scores, Steam downloads, a Backlog picker and Game night." },
+        { "title": "For streamers", "text": "Ad break timer, a Follows/subs/raids feed, Chat poll, Song requests, Sound buttons and Who to raid." },
+        { "title": "For your PC", "text": "Disk health, Camera & mic in use, Network by app, Brightness & night light, Wi-Fi & VPN, Crash history in plain words, Windows Security, Fan speeds (with Ninja Stats 1.1.3), Keyboard & mouse counts, a Website up/down checker and GitHub." },
+        { "title": "For every day", "text": "Calendar (Google, Outlook, iCloud links), Email, Internet radio, Background sounds, Weather warnings (US and Europe), Northern lights, Earthquakes, Planes overhead, Plant & pet care, Medicine reminders, Chores rota, a One line a day journal and Flash cards." },
+        { "title": "For fun", "text": "On this day, Joke & fact, Daily chess puzzle, Daily word game, Mini sudoku, Typing & reaction test, Dice roller, an Aquarium and a Focus plant. The desktop pet can now be a cat, fox, frog or robot, with hats." },
+        { "title": "Make your own", "text": "Show any website, any value from a web link with a little graph, or bring over a simple Rainmeter skin." },
+        { "title": "Groups, Open big and sharing one widget", "text": "Give widgets the same group and they move together. Right-click any widget to open it big, open its settings or copy a share code for just that widget." }
+      ] },
       { "version": "1.4.0", "date": "2026-12-29", "items": [
         { "title": "40 new widgets", "text": "Ninja Widget now has 100 widgets. The new ones are at the top of Add widget with a NEW tag. (Earlier notes said new widgets were at the top, but they were at the bottom. That is fixed now.)" },
         { "title": "For gamers", "text": "Achievements, Next big Steam sale, FPS graph and Temperature history (with Ninja Stats running), Game server status, Minecraft servers, Ranked stats, How long to beat, Controller test and Deal of the day." },
